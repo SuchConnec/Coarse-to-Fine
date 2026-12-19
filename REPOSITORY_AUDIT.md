@@ -136,4 +136,18 @@ F:/c2f_gitlab_submission/
 - `docs/EVIDENCE_CHAIN_ASSESSMENT.md`：逐模块证据链判定，回答 handoff 的"投稿前最高优先级"问题。
 - `docs/evidence/`（9 个）：48 例同恢复器对照、全场探针汇总与逐例值、纯数据驱动对照、直接预测对照、粗网格积分增量价值。原散落于 `tmp/`、`output/`，初次审计时按"历史实验数据"排除；因是判定结论的唯一可复现依据，且总体积很小，补入仓库。
 
-追加后：文件总数 **10,009**，总体积约 **168 MB**。这 10 个文件当前为未跟踪状态（`git status` 显示为 `?? docs/EVIDENCE_CHAIN_ASSESSMENT.md`、`?? docs/evidence/`），**未提交、未推送**，等待项目负责人 review。两个远程（GitLab `origin`、GitHub `github`）仍停在 `d867da3`。
+追加后：文件总数 **10,009**，总体积约 **168 MB**。这 10 个文件已提交（`686ce7a3`）并推送到 GitLab 与 GitHub 两个远程。
+
+## 11. 纳入 extlib v75（2026-12-19，已授权）
+
+项目负责人明确授权后，把 extlib 历史副本纳入仓库，使其他机器 clone 后无需联网即可获得构建依赖：
+
+- **内容**：`FEM/Fortran/OpenRadioss/extlib/`，144 MB / 3,353 文件，含 `EXTLIB_VERSION.json`（v75，与顶层版本标记一致）、14 份第三方许可证、`liblapack.a`/`librefblas.a`/`libtmglib.a`（linux64_gf）、`libmetis_linux64_gcc.a`、`libz.a`、`md5`、`hm_reader` 等。
+- **来源**：原项目 `D:/2026Spring/Coarse-to-Fine/FEM/Fortran/OpenRadioss/extlib/` 的历史副本；6 个关键库 SHA-256 与原始副本逐项一致。
+- **验证**：`load_extlib.py` 检测到 `extlib/EXTLIB_VERSION.json` 版本匹配 v75，会跳过失效的联网下载。
+- **许可证**：`extlib/license/` 自带 boost/exprtk/LAPACK/METIS/zlib/md5/APR 等许可证；`hm_reader` 与 `h3d` 为 Siemens "仅用于 OpenRadioss" 的有限许可，本仓库正是随 OpenRadioss 分发，符合许可范围。
+- **.gitignore 调整**：上游 `.gitignore` 中的 `extlib/**` 规则加了本地例外（明确标注为偏离上游），否则构建库会被静默忽略；根目录 `.gitignore` 同步加了例外。
+- **未纳入**：`extlib.zip` 压缩包（45.9 MB，内容与已纳入的 `extlib/` 重复）。
+- **剩余构建障碍**：需目标机器自备 gfortran ≥ 11；`hm_reader` 仅有 `.so` 无静态 `.a`，且为闭源库、ABI 与编译器版本绑定，链接时可能需调整；W01 还需 `panel_impact_v157` 扩展 Engine（非完整可构建工程）。
+
+**最终规模**：文件总数约 **13,362**，总体积约 **312 MB**。最大单文件 17.24 MiB（`liblapack.a`），**无需 Git LFS**。

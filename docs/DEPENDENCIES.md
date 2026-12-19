@@ -11,7 +11,11 @@
 | 构建 | CMake；Linux x86-64 使用 `gfortran`/GCC，Windows 见 `build_windows.bat`、`CMakeSettings.json` |
 | 许可证 | GNU AGPL-3.0-or-later（`LICENSE.md`、`COPYRIGHT.md`） |
 
-构建说明见 `FEM/Fortran/OpenRadioss/INSTALL.md` 与 `HOWTO.md`。本仓库**不含** extlib 压缩包、编译产物和求解器二进制；需按上游说明自行获取 extlib v75。
+构建说明见 `FEM/Fortran/OpenRadioss/INSTALL.md` 与 `HOWTO.md`。
+
+**extlib v75 已随仓库提供**：`FEM/Fortran/OpenRadioss/extlib/`（144 MB / 3,353 文件，含 `EXTLIB_VERSION.json` 版本标记）。`load_extlib.py` 检测到版本匹配（v75）会跳过下载，因此**无需联网**即可拿到依赖库。上游 `OpenRadioss/OpenRadioss` 已不可达（API 返回 `Not Found`）、官方 extlib v75 下载链失效，这份历史副本是构建依赖的唯一来源。
+
+仓库**不含**求解器二进制和编译产物；需按上游说明自行编译。唯一需留意：`extlib/hm_reader/linux64/` 只有 `libhm_reader_linux64.so`（无静态 `.a`），且该库为 Altair 闭源库，ABI 与编译器版本绑定，链接时可能需要调整或替换。
 
 ## 2. Python 依赖
 
@@ -32,7 +36,7 @@ Python 版本：3.9+（脚本使用 `from __future__ import annotations`、`path
 ## 3. 第三方源码再分发审计
 
 - **OpenRadioss 本体**：AGPL-3.0-or-later。Copyright (C) 2026 SISW Siemens Industry Software Inc. 及上游贡献者。上游许可证文本、版权声明、`CODE_OF_CONDUCT.md`、`CONTRIBUTING.md` 均随源码保留。
-- **extlib**：未入库。extlib v75 由上游单独发布，使用前须阅读其自身许可；常见组件含 LAPACK（BSD 风格）、hm_reader 等，不得假定与 OpenRadioss 同许可。
+- **extlib v75**：已入库（`FEM/Fortran/OpenRadioss/extlib/`）。自带 14 份许可证文件（`extlib/license/`），涵盖 boost（Boost 1.0）、exprtk、LAPACK（BSD 风格）、METIS、zlib、md5、APR、cpp-btree、dtoa、fdlibm、openthreads、phmap 等；`hm_reader` 与 `h3d` 的许可为 Siemens（SISW）授予"仅用于 OpenRadioss"的有限许可——本仓库正是随 OpenRadioss 分发，符合该许可范围。再分发时请保留 `extlib/license/` 全部文本。
 - **hm_cfg_files**：OpenRadioss 分发中的 LS-DYNA 关键字配置（约 2,492 个文件），按上游许可随源码保留。
 - **Python 包**：均未随仓库打包，通过 pip 安装，遵循各自许可证。
 - **NURBS/GPTS 桥接**：`c2f/learning/boundary_gp_v57/code/` 与 `c2f/feedback/w01/runs/` 中的 `*.cpp/*.hpp` 为项目自有代码，含历史冻结源码。

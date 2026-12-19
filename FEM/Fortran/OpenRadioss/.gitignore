@@ -42,3 +42,8 @@ extlib.zip
 *.s
 *.backup
 .code_index.db*
+
+# ---- 本地偏离上游：纳入 extlib v75 历史副本（已获项目负责人授权）----
+# 上游默认忽略 extlib/**；本仓库为保证可复现构建而保留完整依赖库及许可证。
+!extlib/**
+!extlib/

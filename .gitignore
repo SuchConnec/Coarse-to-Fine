@@ -66,6 +66,11 @@ force_correct_mode.on
 # ---- 例外：入库的少量代表样本 ----
 !examples/palp01/sample.npz
 
+# ---- 例外：extlib v75 历史副本（已授权纳入，构建必需；自带 14 份许可证）----
+# 注意：必须取消对二进制扩展名的忽略，否则 CMake 构建时找不到静态/动态库
+!FEM/Fortran/OpenRadioss/extlib/
+!FEM/Fortran/OpenRadioss/extlib/**
+
 # ---- 编辑器 / 系统 ----
 .DS_Store
 Thumbs.db

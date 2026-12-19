@@ -19,7 +19,7 @@
 │   └── CURATED_FILE_LIST.txt      入库源码文件清单（9,618 项）
 ├── FEM/
 │   ├── Fortran/
-│   │   ├── OpenRadioss/           修改后的 OpenRadioss 完整源码（AGPL-3.0）
+│   │   ├── OpenRadioss/           修改后的 OpenRadioss 完整源码（AGPL-3.0）+ extlib v75 依赖库
 │   │   └── force_correction_pipeline/
 │   │       ├── *.py               粗细网格自由度映射、真实修正力生成、误差对比
 │   │       └── force_correction_workflow.md   修正力框架说明
@@ -59,7 +59,7 @@
 
 ## 环境配置
 
-- **求解器**：Linux x86-64，CMake + Fortran/C++ 编译器，构建见 `FEM/Fortran/OpenRadioss/INSTALL.md` 与 `HOWTO.md`。外部库版本见 `EXTLIB_VERSION.json`（extlib v75）。
+- **求解器**：Linux x86-64，CMake + Fortran/C++ 编译器，构建见 `FEM/Fortran/OpenRadioss/INSTALL.md` 与 `HOWTO.md`。外部库 **extlib v75 已随仓库提供**（`FEM/Fortran/OpenRadioss/extlib/`，144 MB），版本匹配时构建脚本跳过联网下载。
 - **Python**：3.9+，依赖 `numpy`、`scipy`、`joblib`、`psutil`、`matplotlib`、`Pillow`、`threadpoolctl`；详见 `docs/DEPENDENCIES.md`。
 - **许可**：OpenRadioss 部分为 **AGPL-3.0**（见 `FEM/Fortran/OpenRadioss/LICENSE.md`、`COPYRIGHT.md`）；第三方依赖再分发要求见 `docs/DEPENDENCIES.md`。入库前请项目负责人确认 AGPL 合规。
 
@@ -70,7 +70,7 @@
 cd examples/radioss/w01_preload_v02 && sha256sum -c SHA256SUMS
 cd ../../../ && python examples/palp01/read_sample.py     # 读取 PALP01 样本
 
-# 2) 构建 OpenRadioss（参考上游文档，需自行准备 extlib v75）
+# 2) 构建 OpenRadioss（extlib v75 已随仓库提供；需 gfortran ≥ 11）
 cd FEM/Fortran/OpenRadioss && cmake -B build && cmake --build build -j
 
 # 3) 复算 W01：见 examples/radioss/w01_preload_v02/README.md
@@ -80,7 +80,7 @@ cd FEM/Fortran/OpenRadioss && cmake -B build && cmake --build build -j
 
 ## 说明与边界
 
-- 本仓库**不含**全量历史轨迹、GP 模型缓存、大规模求解输出、求解器二进制；清单见 `docs/DATA_INVENTORY.md`。
+- 本仓库**不含**全量历史轨迹、GP 模型缓存、大规模求解输出、求解器二进制；但**包含** extlib v75 依赖库（构建必需，已授权纳入）。清单见 `docs/DATA_INVENTORY.md`。
 - 部分历史脚本含绝对路径（`D:/2026Spring/...`、`/mnt/f/...`），为保留原始程序逻辑未改写；复现时需按 `docs/REPRODUCTION.md` 调整，详见 `handoff.md` 与 `REPOSITORY_AUDIT.md`。
 - 本仓库**未引入 Git LFS**。
 

@@ -47,7 +47,8 @@
 - 5 个修改文件、6 个新增文件均存在，且与源工程逐文件 SHA-256 一致。
 - 入库副本中 OpenRadioss 目录无嵌套 `.git`、无 `.gitmodules`、无符号链接。
 - `LICENSE.md`、`COPYRIGHT.md`、`EXTLIB_VERSION.json` 及上游文档均保留。
-- 已排除：`qa-tests/miniqa/`（920 个测试参考数据）、`extlib.zip`、`exec/` 与 `cbuild_*` 二进制、编译产物。
+- 已排除：`qa-tests/miniqa/`（920 个测试参考数据）、`exec/` 与 `cbuild_*` 编译产物、`extlib.zip` 压缩包（其内容已解压纳入 `extlib/`）。
+- **extlib v75 已纳入**（2026-12-19 追加）：`extlib/` 144 MB / 3,353 文件，含版本标记 `EXTLIB_VERSION.json`（v75）与 14 份第三方许可证；6 个关键库 SHA-256 与原始副本一致。因上游已不可达，这是唯一可用的依赖来源。上游自带 `.gitignore` 中的 `extlib/**` 规则已加本地例外（明确标注为偏离上游），否则构建库会被忽略。
 
 ## 待确认
 
