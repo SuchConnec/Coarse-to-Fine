@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-07",
+  "status": "completed_pending_theory_confirmation",
+  "candidate_sha256": "2f4b189c9f2731b448c48cf3a25bb346890acebf7b429cfe36aad87eae64ad1f",
+  "handoff_before_sha256": "59e15227b9e8bddcdd18f473cde4ec27171692cb55e0b2eb512fc57d53d0c0b2",
+  "handoff_after_sha256": "af13a6f331b56addedb4cca497a464d97f86023081a93df5df4a6ccf41f87e71",
+  "download_before_sha256": "9babc878f04654b8aa536c8cd5471736e0bd369c6ccbd180cd8fd9d891c08ae4",
+  "download_after_sha256": "2f4b189c9f2731b448c48cf3a25bb346890acebf7b429cfe36aad87eae64ad1f",
+  "handoff_prefix_bytes_unchanged": 495934,
+  "handoff_section8_bytes_unchanged": 1807,
+  "handoff_section8_sha256": "b419d13c01536ded7ff46326b135cd0139e4f2619ab8b145d5b40c1e0566a850",
+  "handoff_backup": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\handoff.md.bak_20261207_before_openradioss_theory",
+  "download_backup": "C:\\Users\\win10\\Downloads\\unified_FEM_error_dynamics_PD_framework.md.bak_20261207_before_openradioss_theory",
+  "scope": "Documentation only; prior chapters and existing experiment record preserved byte-for-byte; no solver or experiment rerun.",
+  "checks": {
+    "equations_numbered_1_to_21": true,
+    "local_source_links_exist": 15,
+    "independent_math_review": "passed_with_clarifications_applied",
+    "download_matches_project_copy": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "upstream": "https://github.com/OpenRadioss/OpenRadioss",
+  "commit": "2a24677398e934e5cd38b5fde1e6c9c37ac1d07a",
+  "omitted_upstream_data_directory": "qa-tests/miniqa/",
+  "omitted_file_count": 920,
+  "included_file_count": 9618,
+  "modified_files": [
+    "common_source/modules/cpp_python_funct.cpp",
+    "engine/source/engine/resol.F",
+    "engine/source/interfaces/int07/i7ass3.F",
+    "engine/source/interfaces/int07/i7for3.F",
+    "engine/source/time_step/dtnoda.F"
+  ],
+  "local_new_files": [
+    "engine/source/user_interface/apply_target_state.F",
+    "engine/source/user_interface/correct.F",
+    "engine/source/user_interface/dump_coarse_force.F",
+    "engine/source/user_interface/dump_dt_diagnostic_stage.F",
+    "engine/source/user_interface/dump_node_trajectory.F",
+    "engine/source/user_interface/limit_target_time_step.F"
+  ],
+  "externals": "See EXTLIB_VERSION.json (version 75)"
+}

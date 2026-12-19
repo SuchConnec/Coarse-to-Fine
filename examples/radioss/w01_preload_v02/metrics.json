@@ -1,0 +1,198 @@
+{
+  "mesh": "C",
+  "matched_flat_hub_x_window_mm": [
+    -52.0,
+    -42.0
+  ],
+  "matched_bump_hub_x_window_mm": [
+    -24.0,
+    24.0
+  ],
+  "peak_force_sampling": "Original native samples. No resampling, smoothing, or peak exclusion.",
+  "state_extrema_sampling": "Saved native state samples plus linearly interpolated window boundaries.",
+  "undamped_static": {
+    "start_s": 0.05,
+    "end_s": 0.055,
+    "x_range_mm": [
+      -65.0,
+      -65.0
+    ],
+    "force_y_n": {
+      "mean": 29.998294766416276,
+      "min": 29.97411866008982,
+      "max": 30.017223964321822,
+      "peak_to_peak": 0.04310530423200021,
+      "std": 0.012029928660121363,
+      "last_minus_first_half_mean": 0.015932578280053462
+    },
+    "hub_height_mm": {
+      "mean": 48.451502384408734,
+      "min": 48.450979450535016,
+      "max": 48.45197627628702,
+      "peak_to_peak": 0.0009968257520043267,
+      "std": 0.0003064155537709776,
+      "last_minus_first_half_mean": -0.0005418893779918223
+    },
+    "hub_vy_m_s": {
+      "mean": -0.00019936419270443636,
+      "min": -0.0002922690409892941,
+      "max": -0.00012441489483681464,
+      "peak_to_peak": 0.00016785414615247946,
+      "std": 4.5362258267812854E-05,
+      "last_minus_first_half_mean": -1.8824228045607545E-05
+    },
+    "tread_radial_compression_mm": {
+      "mean": 1.5459940720238008,
+      "min": 1.5455207759276712,
+      "max": 1.546516826667466,
+      "peak_to_peak": 0.000996050739794807,
+      "std": 0.00030625966583583777,
+      "last_minus_first_half_mean": 0.0005415368725742583
+    },
+    "ring_displacement_after_rigid_motion_removed_mm": {
+      "mean": 1.5459940720238008,
+      "min": 1.5455207759276712,
+      "max": 1.546516826667466,
+      "peak_to_peak": 0.000996050739794807,
+      "std": 0.00030625966583583777,
+      "last_minus_first_half_mean": 0.0005415368725742583
+    },
+    "full_window": true,
+    "mean_force_relative_error": 5.684111945747361E-05,
+    "passes_mean_force_5_percent": true,
+    "contact_active_time_fraction": 1.0,
+    "continuous_sampled_contact": true,
+    "hub_vy_max_abs_m_s": 0.0002922690409892941,
+    "nominal_radius_minus_mean_hub_height_mm": 1.5484976155912662,
+    "precompression_2_to_5_mm_target_met": false
+  },
+  "flat_approach": {
+    "start_s": 0.06649999999989663,
+    "end_s": 0.07149999999975784,
+    "x_range_mm": [
+      -51.99999999999999,
+      -42.00000000000001
+    ],
+    "force_y_n": {
+      "mean": 30.086925499801108,
+      "min": 9.503285609143092,
+      "max": 60.47416218330816,
+      "peak_to_peak": 50.97087657416507,
+      "std": 8.470972808301207,
+      "last_minus_first_half_mean": -0.07994729928715173
+    },
+    "hub_height_mm": {
+      "mean": 48.446167905536285,
+      "min": 48.44248641598801,
+      "max": 48.451237561098665,
+      "peak_to_peak": 0.008751145110657887,
+      "std": 0.0025402119444503757,
+      "last_minus_first_half_mean": 0.0040652523245495046
+    },
+    "hub_vy_m_s": {
+      "mean": 0.0017502144179276557,
+      "min": 6.3594758836840966E-06,
+      "max": 0.0037171094097859453,
+      "peak_to_peak": 0.0037107499339022612,
+      "std": 0.0009719165068982699,
+      "last_minus_first_half_mean": 0.0013892453713235495
+    },
+    "tread_radial_compression_mm": {
+      "mean": 1.5316154397511643,
+      "min": 1.4876592143514764,
+      "max": 1.555302393495224,
+      "peak_to_peak": 0.06764317914374751,
+      "std": 0.0187599996612007,
+      "last_minus_first_half_mean": -0.004394104628856217
+    },
+    "ring_displacement_after_rigid_motion_removed_mm": {
+      "mean": 1.5322325321367463,
+      "min": 1.4884118525072774,
+      "max": 1.5563858078637465,
+      "peak_to_peak": 0.0679739553564691,
+      "std": 0.018823699996077976,
+      "last_minus_first_half_mean": -0.0040065876055822396
+    },
+    "full_window": true,
+    "mean_force_relative_error": 0.0028975166600369324,
+    "passes_mean_force_5_percent": true,
+    "contact_active_time_fraction": 1.0,
+    "continuous_sampled_contact": true,
+    "hub_vy_max_abs_m_s": 0.0037171094097859453,
+    "nominal_radius_minus_mean_hub_height_mm": 1.553832094463715,
+    "precompression_2_to_5_mm_target_met": false
+  },
+  "bump": {
+    "full_window": true,
+    "start_ms": 80.49999999950805,
+    "end_ms": 104.49999999885223,
+    "x_range_mm": [
+      -23.999999999999993,
+      23.99999999999999
+    ],
+    "hub_height_max_mm": {
+      "value": 57.19495626214198,
+      "time_ms": 95.50799999917419,
+      "hub_x_mm": 6.0160000001478515
+    },
+    "hub_height_min_mm": {
+      "value": 48.864727775994645,
+      "time_ms": 80.49999999950805,
+      "hub_x_mm": -23.999999999999993
+    },
+    "hub_height_peak_to_peak_mm": 8.330228486147334,
+    "hub_rise_above_own_flat_mean_mm": 8.748788356605694,
+    "max_ring_residual_mm": {
+      "value": 3.0950256960416533,
+      "time_ms": 82.75999999951526,
+      "hub_x_mm": -19.47999999986011
+    },
+    "max_tread_radial_compression_mm": {
+      "value": 3.093366973762675,
+      "time_ms": 82.75999999951526,
+      "hub_x_mm": -19.47999999986011
+    },
+    "tread_compression_increase_vs_flat_peak_mm": 1.538064580267451,
+    "vertical_contact_impulse_ns": 0.3722008689922079,
+    "raw_vertical_contact_peak_n": {
+      "value": 128.14291149693437,
+      "time_ms": 80.82474999956705,
+      "hub_x_mm": -23.35049999986398
+    },
+    "peak_force_native_samples": 96000,
+    "contact_free_intervals": [
+      {
+        "first_zero_ms": 90.88524999929787,
+        "last_zero_ms": 106.37549999888341,
+        "first_later_contact_ms": 106.3757499988834,
+        "minimum_duration_ms": 15.49024999958555,
+        "hub_x_at_first_zero_mm": -3.229499999851221,
+        "hub_x_at_last_zero_mm": 27.75100000016647
+      }
+    ]
+  },
+  "whole_run_raw_vertical_contact_peak_n": {
+    "value": 758.0135993835257,
+    "time_ms": 110.51999999877253,
+    "hub_x_mm": 36.04000000017476
+  },
+  "diagnostics": {
+    "actual_dt_min_s": 2.5E-07,
+    "actual_dt_max_s": 2.5E-07,
+    "native_rows": 520001,
+    "state_rows": 130001,
+    "last_native_time_s": 0.12999999999852888,
+    "last_state_s": 0.12999999999852888,
+    "target_end_s": 0.13,
+    "max_contact_penetration_mm": 0.01513580985858981,
+    "min_element_area_ratio": 0.7926930206152448,
+    "max_fixed_road_motion_mm": 0.0,
+    "max_road_action_reaction_error_n": 6.821210263296962E-13,
+    "max_inner_ring_rigid_fit_residual_mm": 7.935651474367539E-11,
+    "final_hub_x_mm": 75.00000000021372,
+    "exit_code": 0,
+    "positive_areas": true,
+    "penetration_within_0_02_mm": true,
+    "fixed_road_stationary": true
+  }
+}

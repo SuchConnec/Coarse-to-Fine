@@ -1,0 +1,27 @@
+{
+  "schema": "research_baseline_selection_v1",
+  "selected_version": "v93",
+  "decision_date": "2026-10-22",
+  "timezone": "Asia/Shanghai",
+  "decision_by": "user",
+  "source": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\eccentric_coverage_gp_v93",
+  "model_root": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\eccentric_coverage_gp_v93\\models",
+  "frozen": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\backups\\frozen\\eccentric_coverage_gp_v93_20261021",
+  "dataset": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_dataset\\eccentric_coverage_gp_v93",
+  "explanation": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\baseline_selection_20261022\\README.md",
+  "evidence": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\baseline_selection_20261022\\evidence.json",
+  "model_hashes": {
+    "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\eccentric_coverage_gp_v93\\models\\circle\\model.joblib": "8630f202be5baf0039afc6a66bd7e1c7319e45ac5a53d71de4eb47c5cea5d722",
+    "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\eccentric_coverage_gp_v93\\models\\circle\\normalization.json": "d1eb230c387dc1a0321046d77956f70e5811ac62ffbf338611bf61f675f11aa6",
+    "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\eccentric_coverage_gp_v93\\models\\circle\\fit.json": "d68b0cb1ce08ab1bebf5e459e39e3a0ffbf71984d5aa1d7d160ce81558415d79",
+    "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\eccentric_coverage_gp_v93\\models\\square\\model.joblib": "3afdf8c29dd8574ef720093e1854d25ddc8193c939112a08171e00d4fa6189ec",
+    "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\eccentric_coverage_gp_v93\\models\\square\\normalization.json": "ddfcc4ab16501bf57aa22cf101cac70e3ecab111b9ad9759dd58a3bcf101f7b4",
+    "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\eccentric_coverage_gp_v93\\models\\square\\fit.json": "5648f83792a9e3f5f04812879ad75ee49d648226a03f449dd7c43c8401e5c3e8"
+  },
+  "selection_reason": "User selected original unmixed GP as the next research baseline",
+  "later_experiments_retained": true,
+  "historical_run_paths_changed": false,
+  "approved_next_direction": "Train correction with autonomous short-horizon dynamics error alongside force fidelity",
+  "next_trainer_implemented": false,
+  "new_training_launched": false
+}

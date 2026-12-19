@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "campaign": "palpation_deep_20261215_r01",
+  "case": "x3500_a5000",
+  "role": "train",
+  "offset_mm": 3.5,
+  "stroke_mm": 5.0,
+  "solver_dt_us": 1,
+  "field_stride_us": 4,
+  "probe_radius_m": 0.004,
+  "penalty_N_m3": 4000000000.0,
+  "thickness_m": 0.01,
+  "materials": {
+    "matrix": {
+      "mu_Pa": 60000,
+      "nu": 0.45,
+      "rho_kg_m3": 1080
+    },
+    "inclusion": {
+      "mu_Pa": 300000,
+      "nu": 0.4,
+      "rho_kg_m3": 1200
+    }
+  },
+  "frame": [
+    0,
+    1,
+    250,
+    350,
+    500,
+    501,
+    550,
+    600,
+    850,
+    1100,
+    1200
+  ],
+  "sources_sha256": {
+    "training_v1/dataset.json": "e2fda607452304e97f185943f04f2be3a16ab1e4a67c5d8d08c1db98f7b5564a",
+    "training_v1/x3500_a5000/receipt.json": "cd1025a229829d674b01c0ac61657406f861965b417988f3768e48b22fc13190",
+    "training_v1/x3500_a5000/label.npz": "1b0628ed5f23c0075aa3cc4f57629c26d08b5061077f0ff4027d54bde91d43db",
+    "native/x3500_a5000/receipt.json": "f724628ce8d69d7f06cb9f9bc0eba1ce096893fa16e0e4477d954b6be3c4e36e",
+    "native/x3500_a5000/native.npz": "fa25ff24e5e52b0649975b18e0cd104087c53569c8ef2991524a8f1cc6660dd2"
+  },
+  "mesh_source_sha256": "25acfee8c74b0bf0d33f09a00f06150aa6bbb76e15ab08ea470ebc545fff13f1",
+  "sample_sha256": "a50eb51e4a14d24213236537d3f5423891d4d486cd6ca22f3396c9702ccaaa5a"
+}

@@ -1,0 +1,77 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ---- 编译产物 / 二进制 ----
+*.o
+*.obj
+*.mod
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.bin
+build/
+cbuild_*/
+CMakeFiles/
+cmake_install.cmake
+CMakeCache.txt
+# 例外：feedback/w01/runs 下 build/ 内是历史冻结源码，不是编译产物
+!c2f/feedback/w01/runs/**/build/
+!c2f/feedback/w01/runs/**/build/**
+
+# ---- 求解器运行输出 ----
+[0-9][0-9][0-9][0-9]/
+*.rad.out
+*.h3d
+*.anim
+*.abf
+*.sta
+*.rst
+*.mtn
+*.T01
+*.001
+*.dmp
+*_history.csv
+nodal_trajectory.txt
+coarse_total_force.txt
+target_kinematics.txt
+correction_force.txt
+force_probe_mode.on
+force_correct_mode.on
+
+# ---- 大型数据 / 模型缓存（按策略不入库）----
+*.npz
+*.npy
+*.joblib
+*.pkl
+*.pickle
+*.tar
+*.tar.gz
+*.zip
+*.7z
+*.gif
+*.mp4
+# 例外：OpenRadioss 上游自带的 scripts.tar 属于源码清单
+!FEM/Fortran/OpenRadioss/scripts.tar
+
+# ---- 例外：入库的少量代表样本 ----
+!examples/palp01/sample.npz
+
+# ---- 编辑器 / 系统 ----
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+# 例外：OpenRadioss 上游自带的 .vscode/mcp.json 属于源码清单
+!FEM/Fortran/OpenRadioss/.vscode/
+!FEM/Fortran/OpenRadioss/.vscode/mcp.json

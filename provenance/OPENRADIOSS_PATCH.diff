@@ -1,0 +1,755 @@
+diff --git a/common_source/modules/cpp_python_funct.cpp b/common_source/modules/cpp_python_funct.cpp
+index d4538adda..212a34575 100644
+--- a/common_source/modules/cpp_python_funct.cpp
++++ b/common_source/modules/cpp_python_funct.cpp
+@@ -33,6 +33,13 @@
+ #include <regex>
+ #include <iomanip>
+ #include <limits>
++#ifdef MYREAL8
++// double precision define my_real as double
++typedef double my_real;
++#else
++typedef float my_real;
++#endif
++
+ #ifndef PYTHON_DISABLED
+ #ifdef _WIN32
+ /* Windows includes */
+@@ -43,13 +50,6 @@
+ #include <dirent.h>
+ #endif
+ 
+-#ifdef MYREAL8
+-// double precision define my_real as double
+-typedef double my_real;
+-#else
+-typedef float my_real;
+-#endif
+-
+ #include "cpp_python_funct.h"
+ #include "cpp_python_sampling.h"
+ #include "python_signal.h"
+diff --git a/engine/source/engine/resol.F b/engine/source/engine/resol.F
+index 77fbcd79b..19763580d 100644
+--- a/engine/source/engine/resol.F
++++ b/engine/source/engine/resol.F
+@@ -2919,6 +2919,12 @@ C-------------------------------------------------------------------
+               ENDIF
+               IF (IMONM > 0) CALL STOPTIME(TIMERS,49)
+ 
++C-------------------------------------------------------------------
++C       COARSE/FINE FORCE-CORRECTION PROBE
++C-------------------------------------------------------------------
++              CALL APPLY_TARGET_STATE(NUMNOD,NCYCLE,TT,
++     .                                NODES%X,NODES%D,NODES%V)
++
+ C-------------------------------------------------------------------
+ C       EXTERNAL FORCES
+ C-------------------------------------------------------------------
+@@ -6352,6 +6358,19 @@ C processes in charge of the FVMBAGS know NPOLH)
+               IF (GLOB_THERM%IDT_THERM == 0) DT2= MIN(DT2,1.1*DT2OLD,DTMX)
+               IF (IMPL_S==1)  CALL IMP_DT2(DT2)
+ 
++C-------------------------------------------------------------------
++C       COARSE/FINE FORCE-CORRECTION TARGET TIME GRID
++C-------------------------------------------------------------------
++              CALL DUMP_DT_DIAGNOSTIC_STAGE(NUMNOD,NCYCLE,TT,DT2,
++     .                                      1,NELTS,ITYPTS,
++     .                                      NODES%MS,NODES%STIFN,
++     .                                      NODES%A)
++              CALL LIMIT_TARGET_TIME_STEP(NCYCLE,TT,DT2)
++              CALL DUMP_DT_DIAGNOSTIC_STAGE(NUMNOD,NCYCLE,TT,DT2,
++     .                                      2,NELTS,ITYPTS,
++     .                                      NODES%MS,NODES%STIFN,
++     .                                      NODES%A)
++
+               IF (IMONM > 0) CALL STOPTIME(TIMERS,53)
+               
+ C --------------------------
+@@ -6897,6 +6916,20 @@ C===============================================================================
+                   !NODES%FORCES(1:3,1:NUMNOD) = nodes%A(1:3,1:NUMNOD) - NODES%FORCES(1:3,1:NUMNOD) 
+                   CALL COUPLING_SYNC(coupling,DT2,nodes,COUPLING_FORCES)
+                 ENDIF
++
++                CALL DUMP_DT_DIAGNOSTIC_STAGE(NUMNOD,NCYCLE,TT,DT2,
++     .                                        3,NELTS,ITYPTS,
++     .                                        NODES%MS,NODES%STIFN,
++     .                                        NODES%A)
++                CALL DUMP_COARSE_FORCE(NUMNOD,NCYCLE,TT,
++     .                                 NODES%MS,NODES%A)
++
++                CALL CORRECT(NUMNOD,NCYCLE,TT,DT2,DT1,NODES%X,
++     .                       NODES%D,NODES%V,NODES%MS,NODES%A)
++                CALL DUMP_DT_DIAGNOSTIC_STAGE(NUMNOD,NCYCLE,TT,DT2,
++     .                                        4,NELTS,ITYPTS,
++     .                                        NODES%MS,NODES%STIFN,
++     .                                        NODES%A)
+ C========================================================================================
+ C                                     PARALLEL SECTION (SMP)
+ C========================================================================================
+@@ -6917,6 +6950,8 @@ C-----------------------------------------------
+                 IF(ALEFVM_Param%IEnabled>0)THEN
+                   CALL ALEFVM_ACCELE(NODES%A, NODES%AR, NODFTSK, NODLTSK, ALE_CONNECTIVITY%NALE)
+                 ENDIF
++                
++
+ 
+                 CALL ACCELE(NODES%A       ,NODES%AR      ,NODES%V    ,NODES%MS     ,NODES%IN     ,
+      2                      ALE%GLOBAL%SNALE ,ALE_CONNECTIVITY%NALE   ,MS_2D  ,
+@@ -6969,6 +7004,10 @@ C-----------------------------------------------
+                 call spmd_profile_end(PROF_ACCELE)
+                 CALL PYTHON_END_OPENMP(PYTHON)
+ 
++                CALL DUMP_NODE_TRAJECTORY(NUMNOD,NCYCLE,TT,
++     .                                    NODES%X,NODES%D,
++     .                                    NODES%V,NODES%A)
++
+ C------------------------------------------
+ C       DT_DC for thick-shell
+ C-----------------------------------------------
+@@ -9986,3 +10025,4 @@ C                Deallocate indexing arrays
+ c-----------
+               RETURN
+             END
++
+diff --git a/engine/source/interfaces/int07/i7ass3.F b/engine/source/interfaces/int07/i7ass3.F
+index 60a6a1229..d7e204217 100644
+--- a/engine/source/interfaces/int07/i7ass3.F
++++ b/engine/source/interfaces/int07/i7ass3.F
+@@ -75,6 +75,7 @@ C   C o m m o n   B l o c k s
+ C-----------------------------------------------
+ #include      "com01_c.inc"
+ #include      "com04_c.inc"
++#include      "com08_c.inc"
+ #include      "scr14_c.inc"
+ #include      "scr16_c.inc"
+ #include      "scr18_c.inc"
+@@ -116,9 +117,9 @@ C-----------------------------------------------
+ C-----------------------------------------------
+ C   L o c a l   V a r i a b l e s
+ C-----------------------------------------------
+-      INTEGER I,K,JG,K0,NBINTER,K1S,J,TAGIGEO
++      INTEGER I,K,JG,K0,NBINTER,K1S,J,TAGIGEO,NI
+       my_real
+-     .   DTI
++     .   DTI,DKS,DK1,DK2,DK3,DK4,DCS,DC1,DC2,DC3,DC4
+ C-------------------------------------------------------------------------------
+ C
+       IF(IDTMINS==2.OR.IDTMINS_INT/=0)THEN
+@@ -229,6 +230,44 @@ c     7               RIGE  ,FCONT,H3D_DATA,KNOTLOCPC,KNOTLOCEL)
+      9                  PHI4 ,CONDNSKYI,CONDINT,IFORM,NODADT_THERM)
+         ENDIF
+       ENDIF
++C
++      DO I=1,JLT
++        JG = NSVG(I)
++        IF(JG.GT.0)THEN
++          NI = ITAB(JG)
++        ELSE
++          NI = -JG
++        ENDIF
++        IF(KDTINT.EQ.0)THEN
++          DKS = STIF(I)
++          DK1 = STIF(I)*ABS(H1(I))
++          DK2 = STIF(I)*ABS(H2(I))
++          DK3 = STIF(I)*ABS(H3(I))
++          DK4 = STIF(I)*ABS(H4(I))
++          DCS = ZERO
++          DC1 = ZERO
++          DC2 = ZERO
++          DC3 = ZERO
++          DC4 = ZERO
++        ELSE
++          DKS = KS(I)
++          DK1 = K1(I)
++          DK2 = K2(I)
++          DK3 = K3(I)
++          DK4 = K4(I)
++          DCS = CS(I)
++          DC1 = C1(I)
++          DC2 = C2(I)
++          DC3 = C3(I)
++          DC4 = C4(I)
++        ENDIF
++        CALL DUMP_TYPE7_STIFFNESS_DIAG(NCYCLE,TT,NOINT,I,
++     .       NI,ITAB(IX1(I)),ITAB(IX2(I)),
++     .       ITAB(IX3(I)),ITAB(IX4(I)),
++     .       DKS,DK1,DK2,DK3,DK4,
++     .       DCS,DC1,DC2,DC3,DC4,
++     .       H1(I),H2(I),H3(I),H4(I))
++      ENDDO
+ C
+       IF(ANIM_V(4)+OUTP_V(4)+H3D_DATA%N_VECT_CONT >0)THEN
+         IF (INCONV==1) THEN
+diff --git a/engine/source/interfaces/int07/i7for3.F b/engine/source/interfaces/int07/i7for3.F
+index eff77aff8..bce4abe85 100644
+--- a/engine/source/interfaces/int07/i7for3.F
++++ b/engine/source/interfaces/int07/i7for3.F
+@@ -176,8 +176,12 @@ C-----------------------------------------------
+ C   L o c a l   V a r i a b l e s
+ C-----------------------------------------------
+       INTEGER I, J1, IG, J, JG,K,IE, NN, NI, II,
+-     .        NA1,NA2,IPROJ,IDTM,PP,PPL,ITYPSUB
++     .        NA1,NA2,IPROJ,IDTM,PP,PPL,ITYPSUB,I_TYPE7_REG
+       LOGICAL :: ISS1,ISS2,IMS1,IMS2
++      LOGICAL CF_ACTIVE
++      my_real CF_ALPHA,CF_ZETA,CF_BASE,CF_U,CF_F,CF_DAMP
++      my_real CF_K(MVSIZ)
++
+       INTEGER JSUB,KSUB,JJ,KK,IN,NSUB
+       my_real
+      .   FXT(MVSIZ),FYT(MVSIZ),FZT(MVSIZ),
+@@ -187,6 +191,7 @@ C-----------------------------------------------
+      .   VX(MVSIZ), VY(MVSIZ), VZ(MVSIZ), VN(MVSIZ),
+      .   XP(MVSIZ), YP(MVSIZ), ZP(MVSIZ),EFRIC_L(MVSIZ),
+      .   VNX, VNY, VNZ, AA,S2,DIST,RDIST,
++     .   TYPE7_DIST_REG,
+      .   V2, FM2, DT1INV, VISCA, FAC,FF,ALPHI,ALPHA,BETA,
+      .   FX, FY, FZ, F2, MAS2, DTMI0,DTI,FT,FN,FTN,
+      .   FACM1, ECONTT, ECONVT, H0, LA1, LA2, LA3, LA4,
+@@ -219,6 +224,11 @@ C      1 .. JLT : all impacts
+ C          1 .. JLT-JLT_TIED     : Standard TYPE7 formulation
+ C          JLT-JLT_TIED+1 .. JLT : Modified formulation (tied nodes with possible rebound)
+ C-----------------------------------------------
++      CALL CF_CONTACT_CONFIG(CF_ACTIVE,CF_ALPHA,CF_ZETA)
++      IF (CF_ACTIVE) THEN
++        IF (IMPL_S.NE.0.OR.ITIED.NE.0.OR.KDTINT.NE.0)
++     .    STOP 'CF C1 contact: explicit non-tied KDTINT=0 only'
++      ENDIF
+       IF (IRESP==1) THEN
+         PREC = FIVEEM4
+       ELSE
+@@ -765,8 +775,20 @@ C
+         DTI = 1.E20
+ C
+         DO 600 I=1,JLT
+-          DIST=GAPV(I)-PENE(I)
++          DIST=TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),
++     .       I_TYPE7_REG)
+           RDIST  = HALF*DIST / MAX(EM30,-VN(I))
++          NN = NSVG(I)
++          IF(NN>0)THEN
++            NI = ITAB(NN)
++          ELSE
++            NI = ITAFI(NIN)%P(-NN)
++          ENDIF
++          CALL DUMP_TYPE7_CONTACT_DIAG(NCYCLE,TT,1,NOINT,I,
++     .       INDEX(I),NI,ITAB(IX1(I)),ITAB(IX2(I)),
++     .       ITAB(IX3(I)),ITAB(IX4(I)),GAPV(I),PENE(I),
++     .       DIST,VN(I),STIF(I),ZERO,ZERO,ZERO,RDIST,EP20,
++     .       DT2T,H1(I),H2(I),H3(I),H4(I),MSI(I))
+           DTI = MIN(RDIST,DTI)
+   600   CONTINUE
+ C
+@@ -782,7 +804,8 @@ C Force to DEL
+         IF(DTI<=DTM)THEN
+           DTI = 1.E20
+           DO I=1,JLT
+-            DIST =GAPV(I)-PENE(I)
++            DIST=TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),
++     .       I_TYPE7_REG)
+             DTI2   = HALF*DIST / MAX(EM30,-VN(I))
+             IF(DTI2<=DTM)THEN
+ #include "lockon.inc"
+@@ -878,7 +901,7 @@ C   2:const,1:linear,0:nonlinear
+           ENDDO
+         ELSE
+           DO I=1,JLT
+-            FAC = GAPV(I)/MAX( EM10,( GAPV(I)-PENE(I) ) )
++            FAC = GAPV(I)/MAX(EM10,TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG))
+             FACM1 = 1./FAC
+             IF( (GAPV(I)-PENE(I))/GAPV(I) <PREC .AND.
+      .        STIF(I)>0. ) THEN
+@@ -934,7 +957,16 @@ C   2:const,1:linear,0:nonlinear
+         ENDIF
+       ELSE              ! fin impl_s>0
+         DO I=1,JLT-JLT_TIED
+-          FAC = GAPV(I)/MAX( EM10,( GAPV(I)-PENE(I) ) )
++          IF (CF_ACTIVE) THEN
++            CF_BASE=HALF*STIF(I)
++            IF (STIGLO.GT.ZERO.AND.STIF(I).GT.ZERO) CF_BASE=STIGLO
++            CALL CF_CONTACT_LAW(CF_BASE,GAPV(I),PENE(I),CF_ALPHA,
++     .                          CF_F,CF_K(I),CF_U)
++            FNI(I)=-CF_F
++            STIF(I)=CF_K(I)
++            ECONTT=ECONTT+CF_U
++          ELSE
++          FAC = GAPV(I)/MAX(EM10,TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG))
+           FACM1 = ONE/FAC
+           IF( (GAPV(I)-PENE(I))/GAPV(I) <PREC .AND.
+      .         STIF(I)>ZERO ) THEN
+@@ -981,6 +1013,7 @@ C   2:const,1:linear,0:nonlinear
+             STIF(I) = STIGLO * FAC
+           ENDIF
+           FNI(I)= -STIF(I) * PENE(I)
++          ENDIF
+         END DO
+       ENDIF
+ C---------------------------------
+@@ -1011,7 +1044,7 @@ C--------------------------------------
+       DO I=JLT-JLT_TIED+1,JLT
+         II=INDEX(I)
+ 
+-        FAC = GAPV(I)/MAX( EM10,( GAPV(I)-MIN(PENE(I),CAND_F(7,II)) ) )
++        FAC = GAPV(I)/MAX(EM10,TYPE7_DIST_REG(GAPV(I),MIN(PENE(I),CAND_F(7,II)),VN(I),I_TYPE7_REG))
+         STIF(I) = HALF*STIF0(I) * FAC**2 ! Tangent Stiffness
+ 
+         ECONTTIED = ECONTTIED + CAND_F(1,II) * VN(I)  * DT05
+@@ -1075,7 +1108,26 @@ C     DAMPING + FRIC
+ C---------------------------------
+ C     goto 999
+ 
+-      IF(VISC/=ZERO)THEN
++      IF (CF_ACTIVE) THEN
++        DO I=1,JLT-JLT_TIED
++          CF_DAMP=2*CF_ZETA*SQRT(MAX(ZERO,MSI(I)*CF_K(I)))
++          FF=CF_DAMP*MIN(ZERO,VN(I))
++          FNI(I)=FNI(I)+FF
++          ECONTDT=ECONTDT+FF*VN(I)*DT1
++          VIS2(I)=TWO*CF_K(I)*MSI(I)
++          STIF(I)=CF_K(I)+CF_DAMP*DT1INV
++C         Include the penetration derivative of the damping force.
++          IF (PENE(I).LE.(ONE-CF_ALPHA)*GAPV(I)) THEN
++            STIF(I)=STIF(I)+CF_DAMP*MAX(ZERO,-VN(I))/
++     .        MAX(CF_ALPHA*GAPV(I),GAPV(I)-PENE(I),EM30)
++          ENDIF
++          STIF(I)=MAX(STIF(I),
++     .      SQRT(MAX(ZERO,VISCFFRIC(I)*VIS2(I)))*DT1INV)
++          KT(I)=CF_K(I)
++          C(I)=CF_DAMP
++          CF(I)=SQRT(MAX(ZERO,VISCFFRIC(I)*VIS2(I)))
++        ENDDO
++      ELSEIF(VISC/=ZERO)THEN
+         IF(IVIS2==0.OR.IVIS2==1)THEN
+ C---------------------------------
+ C         VISC QUAD TYPE V227
+@@ -1083,7 +1135,7 @@ C---------------------------------
+           DO I=1,JLT-JLT_TIED
+             VIS2(I) = TWO * STIF(I) * MSI(I)
+             IF(VN(I)<ZERO) VIS2(I) = VIS2(I) /
+-     .         ( MAX(EM10,(GAPV(I)-PENE(I))/GAPV(I)) )
++     .         ( MAX(EM10,TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG)/GAPV(I)) )
+           ENDDO
+ C---------------------------------
+           VISCA = ZEP4
+@@ -1094,8 +1146,8 @@ C---------------------------------
+               FF  = FAC * (
+      .         VISC * VIS +
+      .         VISCA**2 * TWO* MSI(I) * MAX(ZERO,-VN(I)) /
+-     .               MAX((GAPV(I) - PENE(I)),EM10)    )
+-              STIF(I) = STIF(I) * GAPV(I) / MAX((GAPV(I) - PENE(I)),EM10)
++     .               MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)    )
++              STIF(I) = STIF(I) * GAPV(I) / MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+               STIF(I) = STIF(I) + FF * DT1INV
+               STIF(I) = MAX(STIF(I) ,FAC*SQRT(VISCFFRIC(I))*VIS*DT1INV)
+               FFO = FF
+@@ -1109,8 +1161,8 @@ C---------------------------------
+               C(I)= FAC * (
+      .         VISC * VIS +
+      .         VISCA**2 * TWO * MSI(I) * MAX(ZERO,-VN(I)) /
+-     .                 MAX((GAPV(I) - PENE(I)),EM10)    )
+-              STIF(I) = STIF(I) * GAPV(I) / MAX((GAPV(I) - PENE(I)),EM10)
++     .                 MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)    )
++              STIF(I) = STIF(I) * GAPV(I) / MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+               KT(I)= STIF(I)
+               STIF(I) = STIF(I) + C(I) * DT1INV
+               FF = C(I) * VN(I)
+@@ -1126,7 +1178,7 @@ C---------------------------------
+           DO I=1,JLT-JLT_TIED
+             VIS2(I) = TWO* STIF(I) * MSI(I)
+             VIS2(I) = VIS2(I) /
+-     .           ( MAX(EM10,(GAPV(I)-PENE(I))/GAPV(I)) )
++     .           ( MAX(EM10,TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG)/GAPV(I)) )
+           ENDDO
+ C---------------------------------
+           VISCA = HALF
+@@ -1136,8 +1188,8 @@ C---------------------------------
+             FF  = FAC * (
+      .        VISC * VIS +
+      .        VISCA**2 * TWO * MSI(I) * ABS(VN(I)) /
+-     .                MAX((GAPV(I) - PENE(I)),EM10)    )
+-            STIF(I) = STIF(I) * GAPV(I) / MAX((GAPV(I) - PENE(I)),EM10)
++     .                MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)    )
++            STIF(I) = STIF(I) * GAPV(I) / MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+             STIF(I) = STIF(I) + TWO * FF * DT1INV
+             STIF(I) = MAX(STIF(I) ,FAC*SQRT(VISCFFRIC(I))*VIS*DT1INV)
+             FF = FF * VN(I)
+@@ -1155,9 +1207,9 @@ C---------------------------------
+             FAC = STIF(I) / MAX(EM30,STIF(I))
+             VIS = SQRT(VIS2(I))
+             FF  = FAC * ( VISC * VIS ) /
+-     .                MAX((GAPV(I) - PENE(I)),EM10)
++     .                MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+             STIF(I) = STIF(I) * GAPV(I) /
+-     .                MAX((GAPV(I) - PENE(I)),EM10)
++     .                MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+             STIF(I) = STIF(I) + TWO* FF * DT1INV
+             STIF(I) = MAX(STIF(I) ,FAC*SQRT(VISCFFRIC(I))*VIS*DT1INV)
+             FF = FF * VN(I)
+@@ -1171,7 +1223,7 @@ C---------------------------------
+             VIS2(I) = TWO* STIF(I) * MSI(I)
+             VIS = SQRT(VIS2(I))
+             STIF(I) = STIF(I) * GAPV(I) /
+-     .           MAX((GAPV(I) - PENE(I)),EM10)
++     .           MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+             STIF(I) = MAX(STIF(I) ,FAC*SQRT(VISCFFRIC(I))*VIS*DT1INV)
+           ENDDO
+         ELSEIF(IVIS2==5)THEN
+@@ -1189,7 +1241,7 @@ C---------------------------------
+             VIS = 2. * VISC * DT1INV * MSI(I) * MAS2 /
+      .           MAX(EM30,MSI(I)+MAS2)
+             STIF(I) = STIF(I) * GAPV(I) /
+-     .           MAX((GAPV(I) - PENE(I)),EM10)
++     .           MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+             STIF(I) = MAX(STIF(I) ,FAC*SQRT(VISCFFRIC(I)*VIS2(I))*DT1INV)
+             FF = VIS * VN(I)
+             ECONTDT = ECONTDT + MIN(ZERO,FF-FNI(I)) * VN(I) * DT1
+@@ -1206,7 +1258,7 @@ C         VISC QUAD TYPE V227
+ C---------------------------------
+               VIS2(I) = TWO * STIF(I) * MSI(I)
+               IF(VN(I)<ZERO) VIS2(I) = VIS2(I) /
+-     .          ( MAX(EM10,(GAPV(I)-PENE(I))/GAPV(I)) )
++     .          ( MAX(EM10,TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG)/GAPV(I)) )
+ C---------------------------------
+ C---------------------------------
+               VISCA = ZEP4
+@@ -1216,8 +1268,8 @@ C---------------------------------
+                 FF  = FAC * (
+      .          VISC * VIS +
+      .          VISCA**2 * TWO* MSI(I) * MAX(ZERO,-VN(I)) /
+-     .                MAX((GAPV(I) - PENE(I)),EM10)    )
+-                STIF(I) = STIF(I) * GAPV(I) / MAX((GAPV(I) - PENE(I)),EM10)
++     .                MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)    )
++                STIF(I) = STIF(I) * GAPV(I) / MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+                 STIF(I) = STIF(I) + FF * DT1INV
+ !
+                 STIF(I) = MAX(STIF(I) ,FAC*SQRT(VISCFFRIC(I))*VIS*DT1INV)
+@@ -1230,8 +1282,8 @@ C---------------------------------
+                 C(I)= FAC * (
+      .                VISC * VIS +
+      .                VISCA**2 * TWO * MSI(I) * MAX(ZERO,-VN(I)) /
+-     .                MAX((GAPV(I) - PENE(I)),EM10)    )
+-                STIF(I) = STIF(I) * GAPV(I) / MAX((GAPV(I) - PENE(I)),EM10)
++     .                MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)    )
++                STIF(I) = STIF(I) * GAPV(I) / MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+                 KT(I)= STIF(I)
+                 STIF(I) = STIF(I) + C(I) * DT1INV
+                 FF = C(I) * VN(I)
+@@ -1245,7 +1297,7 @@ C         VISC QUAD TYPE
+ C---------------------------------
+               VIS2(I) = TWO* STIF(I) * MSI(I)
+               VIS2(I) = VIS2(I) /
+-     .               ( MAX(EM10,(GAPV(I)-PENE(I))/GAPV(I)) )
++     .               ( MAX(EM10,TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG)/GAPV(I)) )
+ C---------------------------------
+               VISCA = HALF
+               FAC = STIF(I) / MAX(EM30,STIF(I))
+@@ -1253,8 +1305,8 @@ C---------------------------------
+               FF  = FAC * (
+      .             VISC * VIS +
+      .             VISCA**2 * TWO * MSI(I) * ABS(VN(I)) /
+-     .                 MAX((GAPV(I) - PENE(I)),EM10)    )
+-              STIF(I) = STIF(I) * GAPV(I) / MAX((GAPV(I) - PENE(I)),EM10)
++     .                 MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)    )
++              STIF(I) = STIF(I) * GAPV(I) / MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+               STIF(I) = STIF(I) + TWO * FF * DT1INV
+               STIF(I) = MAX(STIF(I) ,FAC*SQRT(VISCFFRIC(I))*VIS*DT1INV)
+               FF = FF * VN(I)
+@@ -1268,9 +1320,9 @@ C---------------------------------
+               FAC = STIF(I) / MAX(EM30,STIF(I))
+               VIS = SQRT(VIS2(I))
+               FF  = FAC * ( VISC * VIS ) /
+-     .              MAX((GAPV(I) - PENE(I)),EM10)
++     .              MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+               STIF(I) = STIF(I) * GAPV(I) /
+-     .              MAX((GAPV(I) - PENE(I)),EM10)
++     .              MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+               STIF(I) = STIF(I) + TWO* FF * DT1INV
+               STIF(I) = MAX(STIF(I) ,FAC*SQRT(VISCFFRIC(I))*VIS*DT1INV)
+               FF = FF * VN(I)
+@@ -1282,7 +1334,7 @@ C---------------------------------
+               VIS2(I) = TWO* STIF(I) * MSI(I)
+               VIS = SQRT(VIS2(I))
+               STIF(I) = STIF(I) * GAPV(I) /
+-     .          MAX((GAPV(I) - PENE(I)),EM10)
++     .          MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+               STIF(I) = MAX(STIF(I) ,FAC*SQRT(VISCFFRIC(I))*VIS*DT1INV)
+             ELSEIF(IVIS2==5)THEN
+ C---------------------------------
+@@ -1298,7 +1350,7 @@ C---------------------------------
+               VIS = 2. * VISC * DT1INV * MSI(I) * MAS2 /
+      .              MAX(EM30,MSI(I)+MAS2)
+               STIF(I) = STIF(I) * GAPV(I) /
+-     .         MAX((GAPV(I) - PENE(I)),EM10)
++     .         MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+               STIF(I) = MAX(STIF(I) ,FAC*SQRT(VISCFFRIC(I)*VIS2(I))*DT1INV)
+               FF = VIS * VN(I)
+               ECONTDT = ECONTDT + MIN(ZERO,FF-FNI(I)) * VN(I) * DT1
+@@ -1309,7 +1361,7 @@ C---------------------------------
+ cbb initialization of the VIS2 array to avoid problems
+             VIS2(I) = ZERO
+             STIF(I) = STIF(I) * GAPV(I) /
+-     .             MAX((GAPV(I) - PENE(I)),EM10)
++     .             MAX(TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),I_TYPE7_REG),EM10)
+           ENDIF
+         ENDDO
+       ENDIF
+@@ -1324,7 +1376,7 @@ C         VISC QUAD TYPE V227
+ C---------------------------------
+             IF(KDTINT==0.AND.(IDTMINS/=2.AND.IDTMINS_INT==0))THEN
+               DO I=JLT-JLT_TIED+1,JLT
+-                FAC = GAPV(I)/MAX( EM10,( GAPV(I)-MIN(PENE(I),CAND_F(7,INDEX(I))) ) )
++                FAC = GAPV(I)/MAX(EM10,TYPE7_DIST_REG(GAPV(I),MIN(PENE(I),CAND_F(7,INDEX(I))),VN(I),I_TYPE7_REG))
+                 STIF(I) = HALF*STIF0(I) * FAC
+ 
+                 VIS = VISC * SQRT(TWO * STIF(I) * MSI(I))
+@@ -1341,7 +1393,7 @@ C---------------------------------
+ 
+             ELSE
+               DO I=JLT-JLT_TIED+1,JLT
+-                FAC = GAPV(I)/MAX( EM10,( GAPV(I)-MIN(PENE(I),CAND_F(7,INDEX(I))) ) )
++                FAC = GAPV(I)/MAX(EM10,TYPE7_DIST_REG(GAPV(I),MIN(PENE(I),CAND_F(7,INDEX(I))),VN(I),I_TYPE7_REG))
+                 STIF(I) = HALF*STIF0(I) * FAC
+ 
+                 VIS = VISC * SQRT(TWO * STIF(I) * MSI(I))
+@@ -1363,7 +1415,7 @@ C---------------------------------
+ C         VISC QUAD TYPE
+ C---------------------------------
+             DO I=JLT-JLT_TIED+1,JLT
+-              FAC = GAPV(I)/MAX( EM10,( GAPV(I)-MIN(PENE(I),CAND_F(7,INDEX(I))) ) )
++              FAC = GAPV(I)/MAX(EM10,TYPE7_DIST_REG(GAPV(I),MIN(PENE(I),CAND_F(7,INDEX(I))),VN(I),I_TYPE7_REG))
+               STIF(I) = HALF*STIF0(I) * FAC
+ 
+               VIS = SQRT(TWO* STIF(I) * MSI(I))
+@@ -1382,7 +1434,7 @@ C---------------------------------
+ C         VISC QUAD = 0
+ C---------------------------------
+             DO I=JLT-JLT_TIED+1,JLT
+-              FAC = GAPV(I)/MAX( EM10,( GAPV(I)-MIN(PENE(I),CAND_F(7,INDEX(I))) ) )
++              FAC = GAPV(I)/MAX(EM10,TYPE7_DIST_REG(GAPV(I),MIN(PENE(I),CAND_F(7,INDEX(I))),VN(I),I_TYPE7_REG))
+               STIF(I) = HALF*STIF0(I) * FAC
+ 
+               VIS = SQRT(TWO* STIF(I) * MSI(I))
+@@ -1407,7 +1459,7 @@ C         M = m1*m2/m1+m2 for visc = 1, elastic shock
+ C                            For visc = 0.5, elastic collision
+ C---------------------------------
+             DO I=JLT-JLT_TIED+1,JLT
+-              FAC = GAPV(I)/MAX( EM10,( GAPV(I)-MIN(PENE(I),CAND_F(7,INDEX(I))) ) )
++              FAC = GAPV(I)/MAX(EM10,TYPE7_DIST_REG(GAPV(I),MIN(PENE(I),CAND_F(7,INDEX(I))),VN(I),I_TYPE7_REG))
+               STIF(I) = HALF*STIF0(I) * FAC
+ 
+               MAS2  = MS(IX1(I))*H1(I)
+@@ -1427,14 +1479,14 @@ C---------------------------------
+             END DO
+           ELSE
+             DO I=JLT-JLT_TIED+1,JLT
+-              FAC = GAPV(I)/MAX( EM10,( GAPV(I)-MIN(PENE(I),CAND_F(7,INDEX(I))) ) )
++              FAC = GAPV(I)/MAX(EM10,TYPE7_DIST_REG(GAPV(I),MIN(PENE(I),CAND_F(7,INDEX(I))),VN(I),I_TYPE7_REG))
+               STIF(I) = HALF*STIF0(I) * FAC
+               STIF(I) = STIF(I)*FAC
+             END DO
+           ENDIF
+         ELSE
+           DO I=JLT-JLT_TIED+1,JLT
+-            FAC = GAPV(I)/MAX( EM10,( GAPV(I)-MIN(PENE(I),CAND_F(7,INDEX(I))) ) )
++            FAC = GAPV(I)/MAX(EM10,TYPE7_DIST_REG(GAPV(I),MIN(PENE(I),CAND_F(7,INDEX(I))),VN(I),I_TYPE7_REG))
+             STIF(I) = HALF*STIF0(I) * FAC
+             STIF(I) = STIF(I)*FAC
+           END DO
+@@ -1468,6 +1520,27 @@ C      if type7 sym of type19 opposite sign for normal force -> forc_sign = -1
+         FSAV10=FSAV10+ABS(IMPZ)
+         FSAV11=FSAV11+ABS(FNI(I))*DT12
+       ENDDO
++C     Path3C contact force diagnostic before nodal assembly.
++      DO I=1,JLT
++        DIST=TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),
++     .       I_TYPE7_REG)
++        RDIST = HALF*DIST / MAX(EM30,-VN(I))
++        JG = NSVG(I)
++        IF(JG>0)THEN
++          NI = ITAB(JG)
++        ELSE
++          NI = ITAFI(NIN)%P(-JG)
++        ENDIF
++        CALL DUMP_TYPE7_CONTACT_DIAG(NCYCLE,TT,3,NOINT,I,
++     .     INDEX(I),NI,ITAB(IX1(I)),ITAB(IX2(I)),
++     .     ITAB(IX3(I)),ITAB(IX4(I)),GAPV(I),PENE(I),
++     .     DIST,VN(I),STIF(I),FNI(I),FT1(I),FT2(I),
++     .     RDIST,EP20,DT2T,H1(I),H2(I),H3(I),H4(I),MSI(I))
++        CALL AUDIT_TYPE7_PAIR(NCYCLE,TT,NOINT,NI,
++     .     ITAB(IX1(I)),ITAB(IX2(I)),ITAB(IX3(I)),ITAB(IX4(I)),
++     .     GAPV(I),PENE(I),DIST,VN(I),STIF(I),FNI(I),
++     .     N1(I),N2(I),N3(I),H1(I),H2(I),H3(I),H4(I))
++      ENDDO
+ #include "lockon.inc"
+       FSAV(1)=FSAV(1)+FSAV1
+       FSAV(2)=FSAV(2)+FSAV2
+@@ -3781,8 +3854,20 @@ C
+         DTI = 1.E20
+ C
+         DO I=1,JLT-JLT_TIED
+-          DIST  = GAPV(I)-PENE(I)
++          DIST=TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),
++     .       I_TYPE7_REG)
+           RDIST = HALF*DIST / MAX(EM30,-VN(I))
++          JG = NSVG(I)
++          IF(JG>0)THEN
++            NI = ITAB(JG)
++          ELSE
++            NI = ITAFI(NIN)%P(-JG)
++          ENDIF
++          CALL DUMP_TYPE7_CONTACT_DIAG(NCYCLE,TT,1,NOINT,I,
++     .       INDEX(I),NI,ITAB(IX1(I)),ITAB(IX2(I)),
++     .       ITAB(IX3(I)),ITAB(IX4(I)),GAPV(I),PENE(I),
++     .       DIST,VN(I),STIF(I),ZERO,ZERO,ZERO,RDIST,EP20,
++     .       DT2T,H1(I),H2(I),H3(I),H4(I),MSI(I))
+           DTI   = MIN(RDIST,DTI)
+         END DO
+ C
+@@ -3795,7 +3880,8 @@ C
+         IF(DTI<=DTM)THEN
+           DTI = 1.E20
+           DO I=1,JLT-JLT_TIED
+-            DIST =GAPV(I)-PENE(I)
++            DIST=TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),
++     .       I_TYPE7_REG)
+             DTI2   = HALF*DIST / MAX(EM30,-VN(I))
+             IF(DTI2<=DTM.AND.CAND_F(1,INDEX(I))==ZERO)THEN
+               NN = NSVG(I)
+@@ -3895,6 +3981,23 @@ C--------------------------------------------
+               DTMI0 = MIN(DTMI0,DTMI(I))
+             ENDDO
+           ENDIF
++          DO I=1,JLT
++            DIST=TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),
++     .       I_TYPE7_REG)
++            RDIST = HALF*DIST / MAX(EM30,-VN(I))
++            JG = NSVG(I)
++            IF(JG>0)THEN
++              NI = ITAB(JG)
++            ELSE
++              NI = ITAFI(NIN)%P(-JG)
++            ENDIF
++            CALL DUMP_TYPE7_CONTACT_DIAG(NCYCLE,TT,2,NOINT,I,
++     .         INDEX(I),NI,ITAB(IX1(I)),ITAB(IX2(I)),
++     .         ITAB(IX3(I)),ITAB(IX4(I)),GAPV(I),PENE(I),
++     .         DIST,VN(I),STIF(I),FNI(I),FT1(I),FT2(I),
++     .         RDIST,DTMI(I),DT2T,H1(I),H2(I),H3(I),H4(I),
++     .         MSI(I))
++          ENDDO
+           IF(DTMI0<=DTM)THEN
+             DO I=1,JLT
+               IF(DTMI(I)<=DTM)THEN
+@@ -4067,6 +4170,23 @@ C--------------------------------------------
+             DTMI0 = MIN(DTMI0,DTMI(I))
+           ENDDO
+         ENDIF
++        DO I=1,JLT-JLT_TIED
++          DIST=TYPE7_DIST_REG(GAPV(I),PENE(I),VN(I),
++     .       I_TYPE7_REG)
++          RDIST = HALF*DIST / MAX(EM30,-VN(I))
++          JG = NSVG(I)
++          IF(JG>0)THEN
++            NI = ITAB(JG)
++          ELSE
++            NI = ITAFI(NIN)%P(-JG)
++          ENDIF
++          CALL DUMP_TYPE7_CONTACT_DIAG(NCYCLE,TT,2,NOINT,I,
++     .       INDEX(I),NI,ITAB(IX1(I)),ITAB(IX2(I)),
++     .       ITAB(IX3(I)),ITAB(IX4(I)),GAPV(I),PENE(I),
++     .       DIST,VN(I),STIF(I),FNI(I),FT1(I),FT2(I),
++     .       RDIST,DTMI(I),DT2T,H1(I),H2(I),H3(I),H4(I),
++     .       MSI(I))
++        ENDDO
+         IF(DTMI0<=DTM)THEN
+           DO I=1,JLT-JLT_TIED
+             IF(DTMI(I)<=DTM.AND.CAND_F(1,INDEX(I))==ZERO)THEN
+diff --git a/engine/source/time_step/dtnoda.F b/engine/source/time_step/dtnoda.F
+index b399370d2..c2a71efef 100644
+--- a/engine/source/time_step/dtnoda.F
++++ b/engine/source/time_step/dtnoda.F
+@@ -85,7 +85,9 @@ C-----------------------------------------------
+ C   L o c a l   V a r i a b l e s
+ C-----------------------------------------------
+       INTEGER N, NN, K, KMAX, ISTOP,I,INDTN(1024), TAG(NUMNOD),IOK
++      INTEGER PICK_N,PICK_ITAB,PICK_BRANCH
+       my_real DTN(1024),DTNOD, DT2P, MAS, INER, MASS, STI, DT2S
++      my_real PICK_DT,PICK_DT2_IN,PICK_MS,PICK_STIFN
+ C----------------------------------------------------------
+ C     TAG NODAL GROUP 
+ C----------------------------------------------------------
+@@ -321,16 +323,36 @@ C----------------------------------------------------------
+             ENDDO
+           ENDIF
+          ENDIF
++         PICK_N = 0
++         PICK_ITAB = 0
++         PICK_BRANCH = 1
++         PICK_DT = DT2T
++         PICK_DT2_IN = DT2T
++         PICK_MS = ZERO
++         PICK_STIFN = ZERO
+          IF(DTNOD<DT2T)THEN
+ #include      "vectorize.inc"
+           DO K=1,KMAX
+               IF(DTN(K)<DT2T)THEN
+                 N = INDTN(K) 
++                PICK_N = N
++                PICK_ITAB = ITAB(N)
++                PICK_DT = DTN(K)
++                PICK_MS = MS(N)
++                PICK_STIFN = STIFN(N)
+                 NELTST  = ITAB(N)
+                 ITYPTST = 11
+                 DT2T = DTN(K)
+               ENDIF
+           ENDDO
++          IF(PICK_N.GT.0)THEN
++!$OMP CRITICAL(DTNODA_DIAG_OUT)
++            CALL DUMP_DTNODA_PICK(NCYCLE,TT,PICK_BRANCH,NODFT,NODLT,
++     .           PICK_N,PICK_ITAB,PICK_DT,PICK_DT2_IN,PICK_MS,
++     .           PICK_STIFN,DTNOD,DTMIN1(11),DTFAC1(11),IDTMIN(11),
++     .           NELTST,ITYPTST)
++!$OMP END CRITICAL(DTNODA_DIAG_OUT)
++          ENDIF
+          ENDIF
+ C
+            DO N=I,MIN(NODLT,I+1023)
+@@ -728,16 +750,36 @@ C----------------------------------------------------------
+            ENDIF
+          ENDIF
+ C----------------------------------------------------------
++         PICK_N = 0
++         PICK_ITAB = 0
++         PICK_BRANCH = 2
++         PICK_DT = DT2T
++         PICK_DT2_IN = DT2T
++         PICK_MS = ZERO
++         PICK_STIFN = ZERO
+          IF(DTNOD<DT2T)THEN
+ #include      "vectorize.inc"
+             DO K=1,KMAX
+               IF(DTN(K)<DT2T)THEN
+                 N = INDTN(K) 
++                PICK_N = N
++                PICK_ITAB = ITAB(N)
++                PICK_DT = DTN(K)
++                PICK_MS = MS(N)
++                PICK_STIFN = STIFN(N)
+                 NELTST  = ITAB(N)
+                 ITYPTST = 11
+                 DT2T = DTN(K)
+               ENDIF
+             ENDDO
++            IF(PICK_N.GT.0)THEN
++!$OMP CRITICAL(DTNODA_DIAG_OUT)
++              CALL DUMP_DTNODA_PICK(NCYCLE,TT,PICK_BRANCH,NODFT,NODLT,
++     .             PICK_N,PICK_ITAB,PICK_DT,PICK_DT2_IN,PICK_MS,
++     .             PICK_STIFN,DTNOD,DTMIN1(11),DTFAC1(11),IDTMIN(11),
++     .             NELTST,ITYPTST)
++!$OMP END CRITICAL(DTNODA_DIAG_OUT)
++            ENDIF
+          ENDIF
+ C
+            DO N=I,MIN(NODLT,I+1023)
