@@ -1,0 +1,155 @@
+{
+  "window_s": {
+    "whole": [
+      0.0,
+      0.07400000000000001
+    ],
+    "front_touch": [
+      0.061200000000000004,
+      0.06210000000000001
+    ],
+    "shared_support": [
+      0.0674,
+      0.0713
+    ]
+  },
+  "fine_events": {
+    "source": "Held-angle native F16 impulse history, opened after both rollouts",
+    "threshold_N": 2.0,
+    "impulse_bin_s": 0.0001,
+    "minimum_consecutive_bins": 2,
+    "sustained_heel_intervals_s": [
+      [
+        0.0027,
+        0.0194
+      ],
+      [
+        0.0674,
+        0.07400000000000001
+      ]
+    ],
+    "sustained_forefoot_intervals_s": [
+      [
+        0.061500000000000006,
+        0.0713
+      ]
+    ],
+    "shared_support_rule": "First contiguous overlap of sustained forefoot contact and later heel contact"
+  },
+  "score": {
+    "whole": {
+      "raw": {
+        "local_q": 3.81328557653927e-05,
+        "local_v": 0.09425970605538647,
+        "global_q": 5.713666684377265e-05,
+        "global_v": 0.09416519752971524,
+        "heel_fy": 3.2699702411558653,
+        "forefoot_fy": 2.4853827835021356
+      },
+      "oracle_free": {
+        "local_q": 4.0957815747860814e-08,
+        "local_v": 0.0006247138924002985,
+        "global_q": 5.254327728576961e-08,
+        "global_v": 0.000624653701153147,
+        "heel_fy": 3.614166014070755,
+        "forefoot_fy": 75.51716271574256
+      },
+      "motion_improved": true,
+      "joint_improved": false
+    },
+    "front_touch": {
+      "raw": {
+        "local_q": 1.6490236105718045e-05,
+        "local_v": 0.09611834697703908,
+        "global_q": 6.273922455588445e-05,
+        "global_v": 0.0960631806849388,
+        "heel_fy": 0.0,
+        "forefoot_fy": 7.251943211330638
+      },
+      "oracle_free": {
+        "local_q": 6.825529432120669e-09,
+        "local_v": 0.00033690521233142124,
+        "global_q": 6.653278097002221e-08,
+        "global_v": 0.0003369315011124672,
+        "heel_fy": 0.0,
+        "forefoot_fy": 9.88722761536486
+      },
+      "motion_improved": true,
+      "joint_improved": false
+    },
+    "shared_support": {
+      "raw": {
+        "local_q": 8.751325241779317e-05,
+        "local_v": 0.23596656052471668,
+        "global_q": 9.272095815481647e-05,
+        "global_v": 0.2361767955661323,
+        "heel_fy": 11.940879488982649,
+        "forefoot_fy": 4.70455191183181
+      },
+      "oracle_free": {
+        "local_q": 1.440724025180667e-07,
+        "local_v": 0.002125784030425974,
+        "global_q": 1.4193515005008026e-07,
+        "global_v": 0.002125658913066296,
+        "heel_fy": 2.2157786107760287,
+        "forefoot_fy": 173.39177692962113
+      },
+      "motion_improved": true,
+      "joint_improved": false
+    }
+  },
+  "motion_pass": true,
+  "joint_load_transfer_pass": false,
+  "acquisition_features": {
+    "forefoot_start_s": 0.061500000000000006,
+    "rear_resupport_s": 0.0674,
+    "shared_duration_s": 0.0039000000000000007,
+    "shared_forefoot_impulse_Ns": 0.5817400739032326,
+    "shared_local_velocity_rms_m_s": 0.3676124687650809
+  },
+  "tilt_deg": 18.75,
+  "coarse_elements": 52,
+  "coarse_grid": [
+    2,
+    3,
+    14
+  ],
+  "free_points": 56,
+  "native_dt_s": 4e-07,
+  "nominal_update_s": 2e-06,
+  "source_fine": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a18p75",
+  "source_fine_t01_sha256": "a9ae953b854b6f87b8804a222e32e59f356a4ff7097a8a0aa3c0dde2fad8b318",
+  "raw_source": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\training\\C52\\a18p75\\coarse_raw",
+  "raw_checks": {
+    "no_imposed_motion": true,
+    "both_contact_algorithms_present": true,
+    "both_pad_reactions_positive": true,
+    "positive_jacobians": true,
+    "fixed_terrain": true,
+    "native_mass_constant": true,
+    "rigid_bond_geometry": true,
+    "energy_residual_below_2pct": false,
+    "xy_momentum_residual_below_2pct": true,
+    "heel_node_gap_above_minus_5um": true,
+    "fore_node_gap_above_minus_5um": false
+  },
+  "raw_baseline_diagnostic_failures": [
+    "energy_residual_below_2pct",
+    "fore_node_gap_above_minus_5um"
+  ],
+  "replay_checks": {
+    "no_imposed_motion": true,
+    "both_contact_algorithms_present": true,
+    "both_pad_reactions_positive": true,
+    "positive_jacobians": true,
+    "fixed_terrain": true,
+    "native_mass_constant": true,
+    "rigid_bond_geometry": true,
+    "energy_residual_below_2pct": true,
+    "xy_momentum_residual_below_2pct": true,
+    "heel_node_gap_above_minus_5um": true,
+    "fore_node_gap_above_minus_5um": true
+  },
+  "replay_failed_checks": [],
+  "acceptance": "accepted"
+}

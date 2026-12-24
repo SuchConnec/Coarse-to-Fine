@@ -1,0 +1,100 @@
+{
+  "schema": "ejs01-fixed-travel-speed-oracle-pilot-v1",
+  "status": "accepted_pilot",
+  "peak_speed_rad_s": 5.375,
+  "fixed_travel_drive_scale": 1.0,
+  "split": "holdout",
+  "phase_time_s": [
+    0.0,
+    0.026790697674418606,
+    0.036,
+    0.07953488372093023,
+    0.08790697674418604,
+    0.11469767441860466,
+    0.1338
+  ],
+  "drive_stop_s": 0.11469767441860466,
+  "exact_hold_score_end_s": 0.13369767441860464,
+  "score_end_s": 0.1338,
+  "native_end_s": 0.1339,
+  "coarse_native_dt_s": 1e-06,
+  "fine_native_dt_s": 2.5e-07,
+  "nominal_period_s": 2e-06,
+  "target_and_replay": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\truth_replay\\receipt.json",
+    "bytes": 37147,
+    "sha256": "835d3b3c163e199c1ab8c403c4f5ecab6796f8cba415dce03b9d9c81d138e68c"
+  },
+  "coarse_native_receipt": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144\\receipt.json",
+    "bytes": 2396,
+    "sha256": "afafa8d879f27097a1765bd62bcb82c2c6ddfbf780e1c0d1cd0a43f373eed05b"
+  },
+  "fine_native_receipt": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\F3\\receipt.json",
+    "bytes": 2263,
+    "sha256": "9668356657a9b46dc9286effccc0ed64677163d6eb8ae269a31de9eb0c295688"
+  },
+  "pilot_sources": {
+    "coarse": {
+      "binding": {
+        "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144\\speed_pilot.json",
+        "bytes": 1129,
+        "sha256": "f5e86a6ed4fbeb05bb5419677dd9eb7661ebad359e98cb8295edd8bdd55c8fad"
+      },
+      "audit": {
+        "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144\\pilot_audit.json",
+        "bytes": 1148,
+        "sha256": "2406f9bcc4822e6d1fc4d9ec5491102a93779014021109f42f406f9751bd84fb"
+      }
+    },
+    "fine": {
+      "binding": {
+        "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\F3\\speed_pilot.json",
+        "bytes": 1129,
+        "sha256": "6ed9573935f193a11c763265c176eb15d4ae1c4b4ae0835375bae246654bcebb"
+      },
+      "audit": {
+        "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\F3\\pilot_audit.json",
+        "bytes": 1148,
+        "sha256": "40eeaac310f7e265acff0bad9f217a546a88eb0038b9be63950c925d509945e8"
+      }
+    }
+  },
+  "implementation": {
+    "path": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\elastic_joint_reversal_r01\\run_peak_speed_labels.py",
+    "bytes": 4873,
+    "sha256": "12e34486bf955c2083998f1d1559269c6bdff97a45f93ab3be6582c0e22962dd"
+  },
+  "events": {
+    "coarse": {
+      "forward_flank_engagement_s": 0.013000000000000001,
+      "reverse_flank_engagement_s": 0.0438,
+      "reverse_flank_dominance_s": 0.0438,
+      "net_negative_torque_s": 0.0438,
+      "input_rate_reversal_s": 0.05784949951720364,
+      "output_rate_reversal_s": 0.05769950070333607
+    },
+    "fine": {
+      "forward_flank_engagement_s": 0.013000000000000001,
+      "reverse_flank_engagement_s": 0.0442,
+      "reverse_flank_dominance_s": 0.0442,
+      "net_negative_torque_s": 0.0442,
+      "input_rate_reversal_s": 0.05784987451720269,
+      "output_rate_reversal_s": 0.05799987333107026
+    },
+    "replay": {
+      "forward_flank_engagement_s": 0.013000000000000001,
+      "reverse_flank_engagement_s": 0.0442,
+      "reverse_flank_dominance_s": 0.0442,
+      "net_negative_torque_s": 0.0442,
+      "input_rate_reversal_s": 0.05784949951720364,
+      "output_rate_reversal_s": 0.05799949833107121
+    }
+  },
+  "comparison": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\truth_replay\\corrected_stock\\comparison.json",
+    "bytes": 19660,
+    "sha256": "4b442044bd6322017e8c1e231c620cf89d25326cef22b58eb5554dc2e88a8962"
+  }
+}

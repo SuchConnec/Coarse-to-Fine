@@ -1,0 +1,15 @@
+{
+  "timing": {
+    "starter_seconds": 413.21008280012757,
+    "engine_seconds": 169.99887989996932
+  },
+  "audit": {
+    "steps_checked": 168700,
+    "dense_history_rows": 168701,
+    "coarse_dt_s": 1e-06,
+    "repeated_terminal_tail_knots": 1,
+    "rubber_inverse_position_max_error_m": 4.6565351921601383e-10,
+    "output_angle_inverse_max_error_rad": 7.449887790000886e-09,
+    "rubber_inverse_velocity_rms_error_m_s": 1.6126974122758254e-09
+  }
+}

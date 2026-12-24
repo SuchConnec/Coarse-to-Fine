@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "D:\2026Spring\Coarse-to-Fine\FEM\v016_learning\elastic_joint_reversal_r01\score_fixed_stroke_speed_native.py", line 257, in <module>
+    main()
+  File "D:\2026Spring\Coarse-to-Fine\FEM\v016_learning\elastic_joint_reversal_r01\score_fixed_stroke_speed_native.py", line 241, in main
+    result, motion = compare_case(case_dir, gp_only, gp_pd, rebuilt_baselines=rebuilt)
+  File "D:\2026Spring\Coarse-to-Fine\FEM\v016_learning\elastic_joint_reversal_r01\score_fixed_stroke_speed_native.py", line 105, in compare_case
+    baseline_provenance[name] = validate_rebuilt_source(paths[name], original, grid, pilot)
+  File "D:\2026Spring\Coarse-to-Fine\FEM\v016_learning\elastic_joint_reversal_r01\score_fixed_stroke_speed_native.py", line 62, in validate_rebuilt_source
+    verify_pilot_source(folder, grid, clock)
+  File "D:\2026Spring\Coarse-to-Fine\FEM\v016_learning\elastic_joint_reversal_r01\run_peak_speed_labels.py", line 41, in verify_pilot_source
+    or declared['drive_scale'] != clock['drive_scale']
+KeyError: 'drive_scale'

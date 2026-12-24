@@ -1,0 +1,406 @@
+{
+  "phase": "finished",
+  "pid": 16472,
+  "started_at": "2026-12-02T00:58:52.468781+00:00",
+  "active_case": null,
+  "cases": {
+    "speed_4p00": {
+      "status": "accepted",
+      "stages": {
+        "C144": {
+          "status": "passed",
+          "started_at": "2026-12-02T00:58:52.471780+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p00\\C144",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p00\\C144.log",
+          "pid": 13564,
+          "return_code": 0,
+          "finished_at": "2026-12-02T01:00:22.465147+00:00"
+        },
+        "F3": {
+          "status": "passed",
+          "started_at": "2026-12-02T01:00:22.466149+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p00\\F3",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p00\\F3.log",
+          "pid": 39852,
+          "return_code": 0,
+          "finished_at": "2026-12-02T03:30:53.595985+00:00"
+        },
+        "truth_replay": {
+          "status": "passed",
+          "started_at": "2026-12-02T03:30:53.601984+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p00\\truth_replay",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p00\\truth_replay.log",
+          "pid": 41432,
+          "return_code": 0,
+          "finished_at": "2026-12-02T04:03:23.117536+00:00"
+        },
+        "publish": {
+          "status": "passed",
+          "started_at": "2026-12-02T04:03:23.119537+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p00\\compact_v1",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p00\\publish.log",
+          "pid": 8556,
+          "return_code": 0,
+          "finished_at": "2026-12-02T04:03:37.980526+00:00"
+        },
+        "native_steps": {
+          "status": "passed",
+          "started_at": "2026-12-02T04:03:37.982525+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p00",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p00\\native_steps.log",
+          "pid": 6200,
+          "return_code": 0,
+          "finished_at": "2026-12-02T04:11:43.492989+00:00"
+        }
+      },
+      "compact_receipt": "cases/speed_4p00/compact_v1/receipt.json",
+      "retention_receipt": "cases/speed_4p00/retention.json"
+    },
+    "speed_5p25": {
+      "status": "accepted",
+      "stages": {
+        "C144": {
+          "status": "passed",
+          "started_at": "2026-12-02T04:11:48.115100+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p25\\C144",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p25\\C144.log",
+          "pid": 23428,
+          "return_code": 0,
+          "finished_at": "2026-12-02T04:13:57.901134+00:00"
+        },
+        "F3": {
+          "status": "passed",
+          "started_at": "2026-12-02T04:13:57.916134+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p25\\F3",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p25\\F3.log",
+          "pid": 32280,
+          "return_code": 0,
+          "finished_at": "2026-12-02T06:42:42.758916+00:00"
+        },
+        "truth_replay": {
+          "status": "passed",
+          "started_at": "2026-12-02T06:42:42.760917+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p25\\truth_replay",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p25\\truth_replay.log",
+          "pid": 5644,
+          "return_code": 0,
+          "finished_at": "2026-12-02T07:03:08.106357+00:00"
+        },
+        "publish": {
+          "status": "passed",
+          "started_at": "2026-12-02T07:03:08.107913+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p25\\compact_v1",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p25\\publish.log",
+          "pid": 35196,
+          "return_code": 0,
+          "finished_at": "2026-12-02T07:03:19.525430+00:00"
+        },
+        "native_steps": {
+          "status": "passed",
+          "started_at": "2026-12-02T07:03:19.527432+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p25",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p25\\native_steps.log",
+          "pid": 23752,
+          "return_code": 0,
+          "finished_at": "2026-12-02T07:09:11.848059+00:00"
+        }
+      },
+      "compact_receipt": "cases/speed_5p25/compact_v1/receipt.json",
+      "retention_receipt": "cases/speed_5p25/retention.json"
+    },
+    "speed_5p00": {
+      "status": "accepted",
+      "stages": {
+        "publish": {
+          "status": "passed",
+          "started_at": "2026-12-02T07:09:14.580989+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p00\\compact_v1",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p00\\publish.log",
+          "pid": 37632,
+          "return_code": 0,
+          "finished_at": "2026-12-02T07:09:30.196442+00:00"
+        }
+      },
+      "source": "D:\\2026Spring\\Coarse-to-Fine\\tmp\\ejs01_fixed_stroke_speed_20261201_r01\\speed_5p0",
+      "compact_receipt": "cases/speed_5p00/compact_v1/receipt.json",
+      "retention_receipt": "cases/speed_5p00/retention.json"
+    },
+    "speed_5p50": {
+      "status": "accepted",
+      "stages": {
+        "publish": {
+          "status": "passed",
+          "started_at": "2026-12-02T07:09:32.923806+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p50\\compact_v1",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p50\\publish.log",
+          "pid": 33752,
+          "return_code": 0,
+          "finished_at": "2026-12-02T07:09:47.361964+00:00"
+        }
+      },
+      "source": "D:\\2026Spring\\Coarse-to-Fine\\tmp\\ejs01_fixed_stroke_speed_20261201_r01\\speed_5p5",
+      "compact_receipt": "cases/speed_5p50/compact_v1/receipt.json",
+      "retention_receipt": "cases/speed_5p50/retention.json"
+    },
+    "speed_4p25": {
+      "status": "accepted",
+      "stages": {
+        "C144": {
+          "status": "passed",
+          "started_at": "2026-12-02T07:09:49.979271+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p25\\C144",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p25\\C144.log",
+          "pid": 38652,
+          "return_code": 0,
+          "finished_at": "2026-12-02T07:12:19.734548+00:00"
+        },
+        "F3": {
+          "status": "passed",
+          "started_at": "2026-12-02T07:12:19.737550+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p25\\F3",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p25\\F3.log",
+          "pid": 38740,
+          "return_code": 0,
+          "finished_at": "2026-12-02T10:13:29.840739+00:00"
+        },
+        "truth_replay": {
+          "status": "passed",
+          "started_at": "2026-12-02T10:13:29.843739+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p25\\truth_replay",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p25\\truth_replay.log",
+          "pid": 11660,
+          "return_code": 0,
+          "finished_at": "2026-12-02T10:40:46.630655+00:00"
+        },
+        "publish": {
+          "status": "passed",
+          "started_at": "2026-12-02T10:40:46.633656+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p25\\compact_v1",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p25\\publish.log",
+          "pid": 39180,
+          "return_code": 0,
+          "finished_at": "2026-12-02T10:40:59.993091+00:00"
+        }
+      },
+      "compact_receipt": "cases/speed_4p25/compact_v1/receipt.json",
+      "retention_receipt": "cases/speed_4p25/retention.json"
+    },
+    "speed_4p50": {
+      "status": "accepted",
+      "stages": {
+        "C144": {
+          "status": "passed",
+          "started_at": "2026-12-02T10:41:04.878771+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p50\\C144",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p50\\C144.log",
+          "pid": 41824,
+          "return_code": 0,
+          "finished_at": "2026-12-02T10:43:24.732619+00:00"
+        },
+        "F3": {
+          "status": "passed",
+          "started_at": "2026-12-02T10:43:24.735620+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p50\\F3",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p50\\F3.log",
+          "pid": 15060,
+          "return_code": 0,
+          "finished_at": "2026-12-02T13:24:53.879016+00:00"
+        },
+        "truth_replay": {
+          "status": "passed",
+          "started_at": "2026-12-02T13:24:53.882016+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p50\\truth_replay",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p50\\truth_replay.log",
+          "pid": 33168,
+          "return_code": 0,
+          "finished_at": "2026-12-02T13:50:21.531896+00:00"
+        },
+        "publish": {
+          "status": "passed",
+          "started_at": "2026-12-02T13:50:21.533898+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p50\\compact_v1",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p50\\publish.log",
+          "pid": 42264,
+          "return_code": 0,
+          "finished_at": "2026-12-02T13:50:34.694951+00:00"
+        }
+      },
+      "compact_receipt": "cases/speed_4p50/compact_v1/receipt.json",
+      "retention_receipt": "cases/speed_4p50/retention.json"
+    },
+    "speed_4p75": {
+      "status": "accepted",
+      "stages": {
+        "C144": {
+          "status": "passed",
+          "started_at": "2026-12-02T13:50:39.245755+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p75\\C144",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p75\\C144.log",
+          "pid": 40176,
+          "return_code": 0,
+          "finished_at": "2026-12-02T13:52:43.987289+00:00"
+        },
+        "F3": {
+          "status": "passed",
+          "started_at": "2026-12-02T13:52:43.989290+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p75\\F3",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p75\\F3.log",
+          "pid": 36536,
+          "return_code": 0,
+          "finished_at": "2026-12-02T16:31:17.248534+00:00"
+        },
+        "truth_replay": {
+          "status": "passed",
+          "started_at": "2026-12-02T16:31:17.251538+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p75\\truth_replay",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p75\\truth_replay.log",
+          "pid": 3392,
+          "return_code": 0,
+          "finished_at": "2026-12-02T16:55:31.336110+00:00"
+        },
+        "publish": {
+          "status": "passed",
+          "started_at": "2026-12-02T16:55:31.338111+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p75\\compact_v1",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p75\\publish.log",
+          "pid": 28832,
+          "return_code": 0,
+          "finished_at": "2026-12-02T16:55:43.462334+00:00"
+        }
+      },
+      "compact_receipt": "cases/speed_4p75/compact_v1/receipt.json",
+      "retention_receipt": "cases/speed_4p75/retention.json"
+    },
+    "speed_4p625": {
+      "status": "accepted",
+      "stages": {
+        "C144": {
+          "status": "passed",
+          "started_at": "2026-12-02T16:55:47.511370+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p625\\C144",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p625\\C144.log",
+          "pid": 38404,
+          "return_code": 0,
+          "finished_at": "2026-12-02T16:57:53.492088+00:00"
+        },
+        "F3": {
+          "status": "passed",
+          "started_at": "2026-12-02T16:57:53.495089+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p625\\F3",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p625\\F3.log",
+          "pid": 12360,
+          "return_code": 0,
+          "finished_at": "2026-12-02T19:36:26.085688+00:00"
+        },
+        "truth_replay": {
+          "status": "passed",
+          "started_at": "2026-12-02T19:36:26.087689+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p625\\truth_replay",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p625\\truth_replay.log",
+          "pid": 42312,
+          "return_code": 0,
+          "finished_at": "2026-12-02T19:58:32.196253+00:00"
+        },
+        "publish": {
+          "status": "passed",
+          "started_at": "2026-12-02T19:58:32.198253+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p625\\compact_v1",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p625\\publish.log",
+          "pid": 3060,
+          "return_code": 0,
+          "finished_at": "2026-12-02T19:58:44.603068+00:00"
+        }
+      },
+      "compact_receipt": "cases/speed_4p625/compact_v1/receipt.json",
+      "retention_receipt": "cases/speed_4p625/retention.json"
+    },
+    "speed_4p125": {
+      "status": "accepted",
+      "stages": {
+        "C144": {
+          "status": "passed",
+          "started_at": "2026-12-02T19:58:48.874005+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\C144",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\C144.log",
+          "pid": 38264,
+          "return_code": 0,
+          "finished_at": "2026-12-02T20:01:09.094978+00:00"
+        },
+        "F3": {
+          "status": "passed",
+          "started_at": "2026-12-02T20:01:09.097579+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\F3",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\F3.log",
+          "pid": 25048,
+          "return_code": 0,
+          "finished_at": "2026-12-02T22:51:45.040558+00:00"
+        },
+        "truth_replay": {
+          "status": "passed",
+          "started_at": "2026-12-02T22:51:45.043559+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\truth_replay",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\truth_replay.log",
+          "pid": 11168,
+          "return_code": 0,
+          "finished_at": "2026-12-02T23:17:21.364864+00:00"
+        },
+        "publish": {
+          "status": "passed",
+          "started_at": "2026-12-02T23:17:21.367864+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\compact_v1",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\publish.log",
+          "pid": 37076,
+          "return_code": 0,
+          "finished_at": "2026-12-02T23:17:34.838123+00:00"
+        }
+      },
+      "compact_receipt": "cases/speed_4p125/compact_v1/receipt.json",
+      "retention_receipt": "cases/speed_4p125/retention.json"
+    },
+    "speed_5p375": {
+      "status": "accepted",
+      "stages": {
+        "C144": {
+          "status": "passed",
+          "started_at": "2026-12-02T23:17:39.370030+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144.log",
+          "pid": 2576,
+          "return_code": 0,
+          "finished_at": "2026-12-02T23:19:22.972309+00:00"
+        },
+        "F3": {
+          "status": "passed",
+          "started_at": "2026-12-02T23:19:22.974309+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\F3",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\F3.log",
+          "pid": 35600,
+          "return_code": 0,
+          "finished_at": "2026-12-03T00:47:54.752041+00:00"
+        },
+        "truth_replay": {
+          "status": "passed",
+          "started_at": "2026-12-03T00:47:54.753041+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\truth_replay",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\truth_replay.log",
+          "pid": 29344,
+          "return_code": 0,
+          "finished_at": "2026-12-03T01:00:47.436420+00:00"
+        },
+        "publish": {
+          "status": "passed",
+          "started_at": "2026-12-03T01:00:47.438412+00:00",
+          "output": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\compact_v1",
+          "log": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\publish.log",
+          "pid": 30484,
+          "return_code": 0,
+          "finished_at": "2026-12-03T01:00:56.438665+00:00"
+        }
+      },
+      "compact_receipt": "cases/speed_5p375/compact_v1/receipt.json",
+      "retention_receipt": "cases/speed_5p375/retention.json"
+    }
+  },
+  "updated_at": "2026-12-03T01:00:58.825820+00:00",
+  "finished_at": "2026-12-03T01:00:58.825820+00:00"
+}

@@ -1,0 +1,1467 @@
+{
+  "schema": "ejs01-fixed-speed-showcase-accuracy-v1",
+  "case_id": "speed_5p375",
+  "split": "holdout",
+  "peak_speed_rad_s": 5.375,
+  "train_speeds_rad_s": [
+    4.0,
+    4.0625,
+    4.105,
+    4.1875,
+    4.25,
+    4.333,
+    4.417,
+    4.5,
+    4.5625,
+    4.645,
+    4.6875,
+    4.75,
+    4.833,
+    4.917,
+    5.0,
+    5.083,
+    5.167,
+    5.25,
+    5.333,
+    5.417,
+    5.5
+  ],
+  "shared_nominal_impulse": {
+    "bytes": 231918392,
+    "sha256": "e2f42733cb1d97ce4fe23290ba9959ecf867c53f2699bb567498ea50e39bf36b"
+  },
+  "model_receipt_sha256": "7154ff8e0676603526c1428c3daa4b325c36ec0664e72e2d8a95c0fb30f39708",
+  "comparison_receipt_sha256": "be3705b079e671664fdabea5b0a55870bf4a0a700f533f41e9ec23811c2e77da",
+  "mechanics": {
+    "coarse_cells": 144,
+    "fine_cells": 11520,
+    "shared_interior_nodes": 72,
+    "max_coordinate_mismatch_m": 0.0
+  },
+  "windows_s": {
+    "full": [
+      0.0,
+      0.1338
+    ],
+    "around_flank_swap": [
+      0.039200000000000006,
+      0.054200000000000005
+    ],
+    "reversal": [
+      0.036,
+      0.08790697674418604
+    ],
+    "hold": [
+      0.11469767441860466,
+      0.13369767441860464
+    ]
+  },
+  "clocks": "Linear interpolation to physical F3 native saved clocks, plus exact score-window edges. Velocity clock is full native step minus half actual dt, with t=0 retained.",
+  "stats": "Time trapezoid of unweighted frame mean of squared XY node-vector magnitude; peak is max frame spatial RMS. Primary displacement and velocity are global XY. The rubber_ columns additionally remove rigid motion.",
+  "sources": {
+    "raw_c144": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144",
+      "native_receipt_sha256": "afafa8d879f27097a1765bd62bcb82c2c6ddfbf780e1c0d1cd0a43f373eed05b",
+      "trajectory_sha256": "d44034f3178623106637db160529b2ee2f9db973355b2cc96543620b3a2ec193",
+      "dt_s": 9.999999974752427e-07,
+      "recorded_cycles": 133900,
+      "score_cycles": 133800,
+      "threads_requested": 1,
+      "status": "solved",
+      "last_motion_time_s": 0.13384999334812164,
+      "output_step_s": 5.000084638595581e-05,
+      "history_step_s": 5.000084638595581e-05,
+      "passed_physics_checks": 15
+    },
+    "gp_only": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-retrain21-20261214-r01\\speed_5p375\\gp_only\\native",
+      "native_receipt_sha256": "c69efa5686310dfecef1f3c1b905fcb001c9071a3fd7f85d024a5afb8db80200",
+      "trajectory_sha256": "6b05c4f87775092f2f3e4197767caeb25e1cdbd44d7cbfd6a256c2533b3c5f2a",
+      "dt_s": 9.999999974752427e-07,
+      "recorded_cycles": 133900,
+      "score_cycles": 133800,
+      "threads_requested": null,
+      "status": "solved",
+      "last_motion_time_s": 0.13384999334812164,
+      "output_step_s": 5.000084638595581e-05,
+      "history_step_s": 5.000084638595581e-05,
+      "passed_physics_checks": 15,
+      "native_history_step_s": 9.999999974752427e-07,
+      "prediction_receipt_sha256": "a99fcb4cce39aeae138b17dcb35f382c0ae10cea0bb8be0b185ce5f5d9416bad"
+    },
+    "gp_pd": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-retrain21-20261214-r01\\speed_5p375\\gp_pd\\native",
+      "native_receipt_sha256": "63c5255ac5ac4d4342d164c6048f79a162bacf28de279812f2047b1104b9c01e",
+      "trajectory_sha256": "c5bea2609e5b076dcb85471c427a55f3c938bb0378fad665aa5e5ca68d72051c",
+      "dt_s": 9.999999974752427e-07,
+      "recorded_cycles": 133900,
+      "score_cycles": 133800,
+      "threads_requested": null,
+      "status": "solved",
+      "last_motion_time_s": 0.13384999334812164,
+      "output_step_s": 5.000084638595581e-05,
+      "history_step_s": 5.000084638595581e-05,
+      "passed_physics_checks": 15,
+      "native_history_step_s": 9.999999974752427e-07,
+      "prediction_receipt_sha256": "a99fcb4cce39aeae138b17dcb35f382c0ae10cea0bb8be0b185ce5f5d9416bad",
+      "feedback_step_s": 1e-06
+    },
+    "f3": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\F3",
+      "native_receipt_sha256": "9668356657a9b46dc9286effccc0ed64677163d6eb8ae269a31de9eb0c295688",
+      "trajectory_sha256": "f7fafbfe045dff3db499de50158755366ba67befdeb787f5375ee0738b7a7797",
+      "dt_s": 2.499999993688107e-07,
+      "recorded_cycles": 535601,
+      "score_cycles": 535200,
+      "threads_requested": 4,
+      "status": "solved",
+      "last_motion_time_s": 0.13385024666786194,
+      "output_step_s": 5.000084638595581e-05,
+      "history_step_s": 5.000084638595581e-05,
+      "passed_physics_checks": 15
+    }
+  },
+  "metrics": {
+    "raw_c144": {
+      "full": {
+        "displacement_m": {
+          "rms": 5.814125482628588e-05,
+          "peak": 0.00015033906059639057,
+          "peak_time_s": 0.06265000253915787,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ]
+        },
+        "velocity_m_s": {
+          "rms": 0.05093912859522053,
+          "peak": 0.2404578481049362,
+          "peak_time_s": 0.054299874028444606,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ]
+        },
+        "rubber_displacement_m": {
+          "rms": 5.1414776864924155e-05,
+          "peak": 0.00014912677293973318,
+          "peak_time_s": 0.06265000253915787,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ]
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.04998117069721592,
+          "peak": 0.24033230439467798,
+          "peak_time_s": 0.054299874028444606,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ]
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.5984003946933634,
+          "peak": 2.2645666326963365,
+          "peak_time_s": 0.0635,
+          "samples": 669,
+          "window_s": [
+            0.0001,
+            0.13369999999999999
+          ]
+        },
+        "output_angle_rad": {
+          "rms": 0.0018500084666857452,
+          "peak": 0.0038190730614969283,
+          "peak_time_s": 0.0905502513051033,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ]
+        },
+        "output_omega_rad_s": {
+          "rms": 0.2149762132590448,
+          "peak": 0.42206575129119184,
+          "peak_time_s": 0.05484987588810952,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ]
+        }
+      },
+      "around_flank_swap": {
+        "displacement_m": {
+          "rms": 4.370933178151904e-05,
+          "peak": 8.189164916981199e-05,
+          "peak_time_s": 0.05220000073313713,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        },
+        "velocity_m_s": {
+          "rms": 0.05964432679893212,
+          "peak": 0.2007271332337256,
+          "peak_time_s": 0.054200000000000005,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        },
+        "rubber_displacement_m": {
+          "rms": 3.739232756719028e-05,
+          "peak": 8.125585591214718e-05,
+          "peak_time_s": 0.05220000073313713,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.05882235174732345,
+          "peak": 0.2005490132060899,
+          "peak_time_s": 0.054200000000000005,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.637677306978008,
+          "peak": 1.2239087450488508,
+          "peak_time_s": 0.0483,
+          "samples": 77,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        },
+        "output_angle_rad": {
+          "rms": 0.001295299038847769,
+          "peak": 0.0019117445044609105,
+          "peak_time_s": 0.039200000000000006,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        },
+        "output_omega_rad_s": {
+          "rms": 0.24599297230291473,
+          "peak": 0.415090950376344,
+          "peak_time_s": 0.05349987538743051,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        }
+      },
+      "reversal": {
+        "displacement_m": {
+          "rms": 6.959933667521666e-05,
+          "peak": 0.00015033906059639057,
+          "peak_time_s": 0.06265000253915787,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        },
+        "velocity_m_s": {
+          "rms": 0.07396702530056418,
+          "peak": 0.2404578481049362,
+          "peak_time_s": 0.054299874028444606,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        },
+        "rubber_displacement_m": {
+          "rms": 6.395760187280872e-05,
+          "peak": 0.00014912677293973318,
+          "peak_time_s": 0.06265000253915787,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.0732582209854925,
+          "peak": 0.24033230439467798,
+          "peak_time_s": 0.054299874028444606,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.7765462082041078,
+          "peak": 2.2645666326963365,
+          "peak_time_s": 0.0635,
+          "samples": 262,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        },
+        "output_angle_rad": {
+          "rms": 0.002282186869852975,
+          "peak": 0.0038097351789474487,
+          "peak_time_s": 0.06364999711513519,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        },
+        "output_omega_rad_s": {
+          "rms": 0.2900147899773143,
+          "peak": 0.42206575129119184,
+          "peak_time_s": 0.05484987588810952,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        }
+      },
+      "hold": {
+        "displacement_m": {
+          "rms": 4.136894032955422e-05,
+          "peak": 8.688545647322764e-05,
+          "peak_time_s": 0.1335502564907074,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        },
+        "velocity_m_s": {
+          "rms": 0.011698713653425978,
+          "peak": 0.019714390453005392,
+          "peak_time_s": 0.13369767441860464,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        },
+        "rubber_displacement_m": {
+          "rms": 1.2871838081394594e-05,
+          "peak": 2.6856033126112356e-05,
+          "peak_time_s": 0.11490025371313095,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.008334856641698207,
+          "peak": 0.01883296164289641,
+          "peak_time_s": 0.13369767441860464,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.1924179635598937,
+          "peak": 0.577494122053174,
+          "peak_time_s": 0.11469767441860466,
+          "samples": 97,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        },
+        "output_angle_rad": {
+          "rms": 0.0006544089955367792,
+          "peak": 0.0010804771868427928,
+          "peak_time_s": 0.13369767441860464,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        },
+        "output_omega_rad_s": {
+          "rms": 0.11452852060892392,
+          "peak": 0.12455593058030656,
+          "peak_time_s": 0.13369767441860464,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        }
+      }
+    },
+    "gp_only": {
+      "full": {
+        "displacement_m": {
+          "rms": 7.913036905726087e-06,
+          "peak": 3.5593302929546474e-05,
+          "peak_time_s": 0.06710024923086166,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "rms_reduction_pct_vs_raw": 86.38997914756293,
+          "peak_reduction_pct_vs_raw": 76.32464724180868
+        },
+        "velocity_m_s": {
+          "rms": 0.0383216790746818,
+          "peak": 0.21792686202813782,
+          "peak_time_s": 0.06379987465429338,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "rms_reduction_pct_vs_raw": 24.76966110041111,
+          "peak_reduction_pct_vs_raw": 9.370035644237241
+        },
+        "rubber_displacement_m": {
+          "rms": 7.72643868146862e-06,
+          "peak": 3.558872908664424e-05,
+          "peak_time_s": 0.06710024923086166,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "rms_reduction_pct_vs_raw": 84.9723383964743,
+          "peak_reduction_pct_vs_raw": 76.13525164859112
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.038279837077573875,
+          "peak": 0.21793466920799634,
+          "peak_time_s": 0.06379987465429338,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "rms_reduction_pct_vs_raw": 23.41148367757989,
+          "peak_reduction_pct_vs_raw": 9.319444276579581
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.1078121460962014,
+          "peak": 0.6970502977896036,
+          "peak_time_s": 0.0641,
+          "samples": 669,
+          "window_s": [
+            0.0001,
+            0.13369999999999999
+          ],
+          "rms_reduction_pct_vs_raw": 81.9832762390728,
+          "peak_reduction_pct_vs_raw": 69.21926307111346
+        },
+        "output_angle_rad": {
+          "rms": 4.397448965301392e-05,
+          "peak": 0.00011298185742311499,
+          "peak_time_s": 0.1338,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "rms_reduction_pct_vs_raw": 97.62301143779123,
+          "peak_reduction_pct_vs_raw": 97.04164189572141
+        },
+        "output_omega_rad_s": {
+          "rms": 0.004793796491593669,
+          "peak": 0.012260996048137685,
+          "peak_time_s": 0.06384987550067933,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "rms_reduction_pct_vs_raw": 97.77008050382896,
+          "peak_reduction_pct_vs_raw": 97.09500332338537
+        }
+      },
+      "around_flank_swap": {
+        "displacement_m": {
+          "rms": 2.719095852194402e-06,
+          "peak": 9.663264183022742e-06,
+          "peak_time_s": 0.054200000000000005,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 93.77914110930409,
+          "peak_reduction_pct_vs_raw": 88.19993945538351
+        },
+        "velocity_m_s": {
+          "rms": 0.015748430235509255,
+          "peak": 0.10236250458519598,
+          "peak_time_s": 0.05409987436819108,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 73.59609692871709,
+          "peak_reduction_pct_vs_raw": 49.00415158821322
+        },
+        "rubber_displacement_m": {
+          "rms": 2.624921889989631e-06,
+          "peak": 9.660820189523256e-06,
+          "peak_time_s": 0.054200000000000005,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 92.98005216371484,
+          "peak_reduction_pct_vs_raw": 88.1106166674702
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.015674453670972612,
+          "peak": 0.10236164797583003,
+          "peak_time_s": 0.05409987436819108,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 73.35289527643573,
+          "peak_reduction_pct_vs_raw": 48.95928614186684
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.034878135685267785,
+          "peak": 0.13045923292168737,
+          "peak_time_s": 0.054200000000000005,
+          "samples": 77,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 94.53044113321872,
+          "peak_reduction_pct_vs_raw": 89.34077124218275
+        },
+        "output_angle_rad": {
+          "rms": 5.451976445977504e-05,
+          "peak": 6.432831287384033e-05,
+          "peak_time_s": 0.04645000025629997,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 95.79095152357459,
+          "peak_reduction_pct_vs_raw": 96.63509884695706
+        },
+        "output_omega_rad_s": {
+          "rms": 0.004073700388188244,
+          "peak": 0.007949887865716931,
+          "peak_time_s": 0.053399873694658595,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 98.34397692338466,
+          "peak_reduction_pct_vs_raw": 98.08478410369845
+        }
+      },
+      "reversal": {
+        "displacement_m": {
+          "rms": 1.203652100030358e-05,
+          "peak": 3.5593302929546474e-05,
+          "peak_time_s": 0.06710024923086166,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 82.70598316694932,
+          "peak_reduction_pct_vs_raw": 76.32464724180868
+        },
+        "velocity_m_s": {
+          "rms": 0.058855207216367944,
+          "peak": 0.21792686202813782,
+          "peak_time_s": 0.06379987465429338,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 20.430479693876467,
+          "peak_reduction_pct_vs_raw": 9.370035644237241
+        },
+        "rubber_displacement_m": {
+          "rms": 1.1820879304814757e-05,
+          "peak": 3.558872908664424e-05,
+          "peak_time_s": 0.06710024923086166,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 81.5176320583084,
+          "peak_reduction_pct_vs_raw": 76.13525164859112
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.058808341543572486,
+          "peak": 0.21793466920799634,
+          "peak_time_s": 0.06379987465429338,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 19.72458414569139,
+          "peak_reduction_pct_vs_raw": 9.319444276579581
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.16345764932319112,
+          "peak": 0.6970502977896036,
+          "peak_time_s": 0.0641,
+          "samples": 262,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 78.95068605109617,
+          "peak_reduction_pct_vs_raw": 69.21926307111346
+        },
+        "output_angle_rad": {
+          "rms": 5.06617554168215e-05,
+          "peak": 6.432831287384033e-05,
+          "peak_time_s": 0.04645000025629997,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 97.7801223867314,
+          "peak_reduction_pct_vs_raw": 98.31147547395635
+        },
+        "output_omega_rad_s": {
+          "rms": 0.004597567425135627,
+          "peak": 0.012260996048137685,
+          "peak_time_s": 0.06384987550067933,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 98.41471277189164,
+          "peak_reduction_pct_vs_raw": 97.09500332338537
+        }
+      },
+      "hold": {
+        "displacement_m": {
+          "rms": 2.332496380930522e-06,
+          "peak": 8.0345510504817e-06,
+          "peak_time_s": 0.13369767441860464,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 94.3617207442363,
+          "peak_reduction_pct_vs_raw": 90.75270893816686
+        },
+        "velocity_m_s": {
+          "rms": 0.004508330614569501,
+          "peak": 0.026686698855787696,
+          "peak_time_s": 0.13340012150096925,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 61.46302278926852,
+          "peak_reduction_pct_vs_raw": -35.366593856415165
+        },
+        "rubber_displacement_m": {
+          "rms": 1.1747550308609735e-06,
+          "peak": 7.361746420038285e-06,
+          "peak_time_s": 0.13369767441860464,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 90.87344772803657,
+          "peak_reduction_pct_vs_raw": 72.58810939996796
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.0038045806185001965,
+          "peak": 0.020248201944473344,
+          "peak_time_s": 0.1333501281051639,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 54.35337664398001,
+          "peak_reduction_pct_vs_raw": -7.514698582263346
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.010666027077816762,
+          "peak": 0.05520734500861352,
+          "peak_time_s": 0.1331,
+          "samples": 97,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 94.4568444232096,
+          "peak_reduction_pct_vs_raw": 90.44018927632823
+        },
+        "output_angle_rad": {
+          "rms": 6.46040766981872e-05,
+          "peak": 0.00011238636761819881,
+          "peak_time_s": 0.13369767441860464,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 90.12787459542857,
+          "peak_reduction_pct_vs_raw": 89.59845066728366
+        },
+        "output_omega_rad_s": {
+          "rms": 0.006278073648468047,
+          "peak": 0.007564055204454911,
+          "peak_time_s": 0.11580012159633668,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 94.51833166525783,
+          "peak_reduction_pct_vs_raw": 93.92718181365275
+        }
+      }
+    },
+    "gp_pd": {
+      "full": {
+        "displacement_m": {
+          "rms": 8.588770496149918e-06,
+          "peak": 3.884769258894114e-05,
+          "peak_time_s": 0.06715025007724762,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "rms_reduction_pct_vs_raw": 85.22775175422099,
+          "peak_reduction_pct_vs_raw": 74.15994723205432
+        },
+        "velocity_m_s": {
+          "rms": 0.040615060944575086,
+          "peak": 0.21487072867604426,
+          "peak_time_s": 0.06740012185859712,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "rms_reduction_pct_vs_raw": 20.267460271423097,
+          "peak_reduction_pct_vs_raw": 10.640999921834815
+        },
+        "rubber_displacement_m": {
+          "rms": 8.30980441294379e-06,
+          "peak": 3.8842113550525724e-05,
+          "peak_time_s": 0.06715025007724762,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "rms_reduction_pct_vs_raw": 83.83771180262994,
+          "peak_reduction_pct_vs_raw": 73.95362832251251
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.040570728969115614,
+          "peak": 0.21487778076110953,
+          "peak_time_s": 0.06740012185859712,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "rms_reduction_pct_vs_raw": 18.82797380859367,
+          "peak_reduction_pct_vs_raw": 10.591386662596381
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.11342141790078573,
+          "peak": 0.6344641137098073,
+          "peak_time_s": 0.0641,
+          "samples": 669,
+          "window_s": [
+            0.0001,
+            0.13369999999999999
+          ],
+          "rms_reduction_pct_vs_raw": 81.04589854775982,
+          "peak_reduction_pct_vs_raw": 71.9829787938554
+        },
+        "output_angle_rad": {
+          "rms": 8.042376317790073e-05,
+          "peak": 0.0003082156181335449,
+          "peak_time_s": 0.04544999822974205,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "rms_reduction_pct_vs_raw": 95.6527894533381,
+          "peak_reduction_pct_vs_raw": 91.92956999851853
+        },
+        "output_omega_rad_s": {
+          "rms": 0.013536502749214484,
+          "peak": 0.052932908612866925,
+          "peak_time_s": 0.03994987325954469,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "rms_reduction_pct_vs_raw": 93.70325556302218,
+          "peak_reduction_pct_vs_raw": 87.45861078494677
+        }
+      },
+      "around_flank_swap": {
+        "displacement_m": {
+          "rms": 5.179518378032846e-06,
+          "peak": 1.0344240339654861e-05,
+          "peak_time_s": 0.054200000000000005,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 88.15008565236676,
+          "peak_reduction_pct_vs_raw": 87.3683819479507
+        },
+        "velocity_m_s": {
+          "rms": 0.014242962082739232,
+          "peak": 0.09768149570485331,
+          "peak_time_s": 0.05409987436819108,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 76.12017295332397,
+          "peak_reduction_pct_vs_raw": 51.336177560452924
+        },
+        "rubber_displacement_m": {
+          "rms": 2.7511319641603515e-06,
+          "peak": 1.021592009295936e-05,
+          "peak_time_s": 0.054200000000000005,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 92.64252282980556,
+          "peak_reduction_pct_vs_raw": 87.42746602287387
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.014161078435103783,
+          "peak": 0.09768445326993469,
+          "peak_time_s": 0.05409987436819108,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 75.92568468541698,
+          "peak_reduction_pct_vs_raw": 51.29148146465754
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.07111715828812126,
+          "peak": 0.15325882439812233,
+          "peak_time_s": 0.0513,
+          "samples": 77,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 88.84746916506252,
+          "peak_reduction_pct_vs_raw": 87.47792063598621
+        },
+        "output_angle_rad": {
+          "rms": 0.00023202683175617593,
+          "peak": 0.0003082156181335449,
+          "peak_time_s": 0.04544999822974205,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 82.08700656779804,
+          "peak_reduction_pct_vs_raw": 83.87778192042153
+        },
+        "output_omega_rad_s": {
+          "rms": 0.032888912521677215,
+          "peak": 0.052932908612866925,
+          "peak_time_s": 0.03994987325954469,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "rms_reduction_pct_vs_raw": 86.63014141673204,
+          "peak_reduction_pct_vs_raw": 87.24787698578467
+        }
+      },
+      "reversal": {
+        "displacement_m": {
+          "rms": 1.3148302834227974e-05,
+          "peak": 3.884769258894114e-05,
+          "peak_time_s": 0.06715025007724762,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 81.1085802504352,
+          "peak_reduction_pct_vs_raw": 74.15994723205432
+        },
+        "velocity_m_s": {
+          "rms": 0.06269042860611583,
+          "peak": 0.21487072867604426,
+          "peak_time_s": 0.06740012185859712,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 15.245437610375735,
+          "peak_reduction_pct_vs_raw": 10.640999921834815
+        },
+        "rubber_displacement_m": {
+          "rms": 1.2771545825111092e-05,
+          "peak": 3.8842113550525724e-05,
+          "peak_time_s": 0.06715025007724762,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 80.0312309230893,
+          "peak_reduction_pct_vs_raw": 73.95362832251251
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.06264425614372386,
+          "peak": 0.21487778076110953,
+          "peak_time_s": 0.06740012185859712,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 14.48842832788767,
+          "peak_reduction_pct_vs_raw": 10.591386662596381
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.173178766703954,
+          "peak": 0.6344641137098073,
+          "peak_time_s": 0.0641,
+          "samples": 262,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 77.69884588008502,
+          "peak_reduction_pct_vs_raw": 71.9829787938554
+        },
+        "output_angle_rad": {
+          "rms": 0.00012627379569081338,
+          "peak": 0.0003082156181335449,
+          "peak_time_s": 0.04544999822974205,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 94.4669826402538,
+          "peak_reduction_pct_vs_raw": 91.9097889050992
+        },
+        "output_omega_rad_s": {
+          "rms": 0.021269208320305277,
+          "peak": 0.052932908612866925,
+          "peak_time_s": 0.03994987325954469,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "rms_reduction_pct_vs_raw": 92.66616425942655,
+          "peak_reduction_pct_vs_raw": 87.45861078494677
+        }
+      },
+      "hold": {
+        "displacement_m": {
+          "rms": 2.565805432653938e-06,
+          "peak": 1.4539942033161058e-05,
+          "peak_time_s": 0.13365024328231812,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 93.79774919972772,
+          "peak_reduction_pct_vs_raw": 83.2653902927456
+        },
+        "velocity_m_s": {
+          "rms": 0.004610105592947352,
+          "peak": 0.018660802532437952,
+          "peak_time_s": 0.13330011980819734,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 60.59305553138932,
+          "peak_reduction_pct_vs_raw": 5.3442581604486
+        },
+        "rubber_displacement_m": {
+          "rms": 1.742228027895146e-06,
+          "peak": 9.819198496033799e-06,
+          "peak_time_s": 0.13365024328231812,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 86.46480776965782,
+          "peak_reduction_pct_vs_raw": 63.43764378780682
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.0036142913791927583,
+          "peak": 0.013684415562889605,
+          "peak_time_s": 0.13275011794853242,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 56.63643018032335,
+          "peak_reduction_pct_vs_raw": 27.33795234988322
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.007530384154299113,
+          "peak": 0.04540565171010958,
+          "peak_time_s": 0.13369767441860464,
+          "samples": 97,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 96.0864443137321,
+          "peak_reduction_pct_vs_raw": 92.137469460524
+        },
+        "output_angle_rad": {
+          "rms": 2.4446058211303995e-05,
+          "peak": 3.596714314317573e-05,
+          "peak_time_s": 0.13369767441860464,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 96.26440675815402,
+          "peak_reduction_pct_vs_raw": 96.67117977305256
+        },
+        "output_omega_rad_s": {
+          "rms": 0.0016010930540930014,
+          "peak": 0.0029021202128789447,
+          "peak_time_s": 0.11469767441860466,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "rms_reduction_pct_vs_raw": 98.60201367695983,
+          "peak_reduction_pct_vs_raw": 97.670026469749
+        }
+      }
+    },
+    "f3": {
+      "full": {
+        "displacement_m": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.0,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ]
+        },
+        "velocity_m_s": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.0,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ]
+        },
+        "rubber_displacement_m": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.0,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ]
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.0,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ]
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.0001,
+          "samples": 669,
+          "window_s": [
+            0.0001,
+            0.13369999999999999
+          ]
+        },
+        "output_angle_rad": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.0,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ]
+        },
+        "output_omega_rad_s": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.0,
+          "samples": 2677,
+          "window_s": [
+            0.0,
+            0.1338
+          ]
+        }
+      },
+      "around_flank_swap": {
+        "displacement_m": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.039200000000000006,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        },
+        "velocity_m_s": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.039200000000000006,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        },
+        "rubber_displacement_m": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.039200000000000006,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.039200000000000006,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.039200000000000006,
+          "samples": 77,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        },
+        "output_angle_rad": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.039200000000000006,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        },
+        "output_omega_rad_s": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.039200000000000006,
+          "samples": 302,
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ]
+        }
+      },
+      "reversal": {
+        "displacement_m": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.036,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        },
+        "velocity_m_s": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.036,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        },
+        "rubber_displacement_m": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.036,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.036,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.036,
+          "samples": 262,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        },
+        "output_angle_rad": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.036,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        },
+        "output_omega_rad_s": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.036,
+          "samples": 1040,
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ]
+        }
+      },
+      "hold": {
+        "displacement_m": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.11469767441860466,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        },
+        "velocity_m_s": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.11469767441860466,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        },
+        "rubber_displacement_m": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.11469767441860466,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        },
+        "rubber_speed_m_s": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.11469767441860466,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        },
+        "transmitted_torque_nm": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.11469767441860466,
+          "samples": 97,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        },
+        "output_angle_rad": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.11469767441860466,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        },
+        "output_omega_rad_s": {
+          "rms": 0.0,
+          "peak": 0.0,
+          "peak_time_s": 0.11469767441860466,
+          "samples": 382,
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ]
+        }
+      }
+    }
+  },
+  "dense_gp_audit": {},
+  "events_s": {
+    "raw_c144": {
+      "forward_flank_engagement_s": 0.013000000000000001,
+      "reverse_flank_engagement_s": 0.0438,
+      "reverse_flank_dominance_s": 0.0438,
+      "net_negative_torque_s": 0.0438,
+      "input_rate_reversal_s": 0.05784949951720364,
+      "output_rate_reversal_s": 0.05769950070333607
+    },
+    "gp_only": {
+      "forward_flank_engagement_s": 0.013000000000000001,
+      "reverse_flank_engagement_s": 0.0442,
+      "reverse_flank_dominance_s": 0.0442,
+      "net_negative_torque_s": 0.0442,
+      "input_rate_reversal_s": 0.05784949951720364,
+      "output_rate_reversal_s": 0.05799949833107121
+    },
+    "gp_pd": {
+      "forward_flank_engagement_s": 0.013000000000000001,
+      "reverse_flank_engagement_s": 0.0442,
+      "reverse_flank_dominance_s": 0.0442,
+      "net_negative_torque_s": 0.0442,
+      "input_rate_reversal_s": 0.05784949951720364,
+      "output_rate_reversal_s": 0.05799949833107121
+    },
+    "f3": {
+      "forward_flank_engagement_s": 0.013000000000000001,
+      "reverse_flank_engagement_s": 0.0442,
+      "reverse_flank_dominance_s": 0.0442,
+      "net_negative_torque_s": 0.0442,
+      "input_rate_reversal_s": 0.05784987451720269,
+      "output_rate_reversal_s": 0.05799987333107026
+    }
+  },
+  "event_errors_vs_f3_s": {
+    "raw_c144": {
+      "forward_flank_engagement_s": 0.0,
+      "reverse_flank_engagement_s": -0.0004000000000000045,
+      "reverse_flank_dominance_s": -0.0004000000000000045,
+      "net_negative_torque_s": -0.0004000000000000045,
+      "input_rate_reversal_s": -3.74999999053216e-07,
+      "output_rate_reversal_s": -0.00030037262773419116
+    },
+    "gp_only": {
+      "forward_flank_engagement_s": 0.0,
+      "reverse_flank_engagement_s": 0.0,
+      "reverse_flank_dominance_s": 0.0,
+      "net_negative_torque_s": 0.0,
+      "input_rate_reversal_s": -3.74999999053216e-07,
+      "output_rate_reversal_s": -3.74999999053216e-07
+    },
+    "gp_pd": {
+      "forward_flank_engagement_s": 0.0,
+      "reverse_flank_engagement_s": 0.0,
+      "reverse_flank_dominance_s": 0.0,
+      "net_negative_torque_s": 0.0,
+      "input_rate_reversal_s": -3.74999999053216e-07,
+      "output_rate_reversal_s": -3.74999999053216e-07
+    },
+    "f3": {
+      "forward_flank_engagement_s": 0.0,
+      "reverse_flank_engagement_s": 0.0,
+      "reverse_flank_dominance_s": 0.0,
+      "net_negative_torque_s": 0.0,
+      "input_rate_reversal_s": 0.0,
+      "output_rate_reversal_s": 0.0
+    }
+  }
+}

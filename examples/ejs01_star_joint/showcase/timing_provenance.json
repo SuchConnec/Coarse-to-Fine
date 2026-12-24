@@ -1,0 +1,472 @@
+{
+  "schema": "ejs01-showcase-timing-provenance-v1",
+  "holdout_runs": {
+    "speed_4p125": {
+      "peak_speed_rad_s": 4.125,
+      "full_score_window_s": [
+        0.0,
+        0.1686
+      ],
+      "comparison_receipt": {
+        "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_4p125/comparison.json",
+        "bytes": 28347,
+        "sha256": "164f87b57de122d8c14bfa06a85aba40684335a1a4aecccc33399b0639ec27f9"
+      },
+      "shared_prediction_receipt": {
+        "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/fit21/predictions/speed_4p125/gp/prediction.json",
+        "bytes": 1845,
+        "sha256": "428bc17873bc4b9844c1867a378b10f040c3409210ffc266a8e073def93e09ac"
+      },
+      "archived_engine_process_wall_time": {
+        "raw_c144": {
+          "starter_seconds": 1.4282407001592219,
+          "engine_seconds": 136.01666899980046,
+          "starter_engine_seconds": 137.44490969995968,
+          "native_cycles": 168700,
+          "native_dt_s": 1E-06,
+          "engine_threads": 1,
+          "history_interval_card_s": 5E-05,
+          "operating_system": "Windows",
+          "solver_input": "unmodified native deck",
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_4p125/C144/receipt.json",
+            "bytes": 2398,
+            "sha256": "9073882407eb5e5aec28e70c5a4e6eb3fff0fc049ddcacf9d5b4b7c0dbd8b655"
+          },
+          "engine_finish_log": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_4p125/C144/EJS01_0001.out",
+            "bytes": 12224,
+            "sha256": "22cc0d23e8d899e1eb089199592283d16ce9ed066cf1a29d4986330b85b4ec8c"
+          },
+          "engine_deck": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_4p125/C144/EJS01_0001.rad",
+            "bytes": 216,
+            "sha256": "a8a8da26c37a5f6ad64dd59de7e735aafd074bda7b3aba26917d05e90d4234c0"
+          },
+          "trajectory_sha256": "827ecd2e3ddcaea66e5319edefd3f681163ba4a46980ab8d10f61dfe5c5ba571"
+        },
+        "gp_only": {
+          "starter_seconds": 276.0375255999388,
+          "engine_seconds": 277.9906155000208,
+          "starter_engine_seconds": 554.0281410999596,
+          "native_cycles": 168700,
+          "native_dt_s": 1E-06,
+          "engine_threads": 1,
+          "history_interval_card_s": 9E-07,
+          "operating_system": "Windows",
+          "solver_input": "stock text CLOAD",
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_4p125/gp_only/native/receipt.json",
+            "bytes": 2224,
+            "sha256": "15bdbc41d4539229c2ff52977f5985855d6f42c2fcc09f3dbbe995b53c5b4622"
+          },
+          "engine_finish_log": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_4p125/gp_only/native/EJS01_0001.out",
+            "bytes": 12224,
+            "sha256": "f92baf52fd0536acc5375b4f83aa05c91bbda10fb8168cf16559f8a6ec92c1dc"
+          },
+          "engine_deck": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_4p125/gp_only/native/EJS01_0001.rad",
+            "bytes": 227,
+            "sha256": "de36db8521125b366935c261a20bea69ac20a5dfa12730340892955e0302c879"
+          },
+          "trajectory_sha256": "ae18ae00b83e5dbd237bd773c8895e54a26fd1d2dc12b482029d893b82f4c422"
+        },
+        "gp_pd": {
+          "starter_seconds": 533.681578699965,
+          "engine_seconds": 305.41452939994633,
+          "starter_engine_seconds": 839.0961080999114,
+          "native_cycles": 168700,
+          "native_dt_s": 1E-06,
+          "engine_threads": 1,
+          "history_interval_card_s": 9E-07,
+          "operating_system": "Windows",
+          "solver_input": "stock text CLOAD",
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_4p125/gp_pd/native/receipt.json",
+            "bytes": 2222,
+            "sha256": "9a8a145e39e452af7f35bb59facdc2f5d86907119a7d631e22856928bf9ce378"
+          },
+          "engine_finish_log": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_4p125/gp_pd/native/EJS01_0001.out",
+            "bytes": 12224,
+            "sha256": "ad18c590c78540bd81c0a2dbbe81785958f56b037ae455bf5a2762991c8ebe81"
+          },
+          "engine_deck": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_4p125/gp_pd/native/EJS01_0001.rad",
+            "bytes": 227,
+            "sha256": "de36db8521125b366935c261a20bea69ac20a5dfa12730340892955e0302c879"
+          },
+          "trajectory_sha256": "2e9af3b3e9dd2d3c0a5a21ff1d30c1bd94bceed3367fc4ef51217182e51f02f6"
+        },
+        "f3": {
+          "starter_seconds": 1.5897951000370085,
+          "engine_seconds": 10160.15269119991,
+          "starter_engine_seconds": 10161.742486299947,
+          "native_cycles": 674801,
+          "native_dt_s": 2.5E-07,
+          "engine_threads": 4,
+          "history_interval_card_s": 5E-05,
+          "operating_system": "Windows",
+          "solver_input": "unmodified native deck",
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_4p125/F3/receipt.json",
+            "bytes": 2266,
+            "sha256": "eab4ad823dba3d971d842e4df21dfc8456bf4a3a83368232e426ae763f745566"
+          },
+          "engine_finish_log": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_4p125/F3/EJS01_0001.out",
+            "bytes": 19608,
+            "sha256": "ebb517b63c166524d5b418606e43369cc23a61a73f2dc1c3c2a128a7fa1a2ffb"
+          },
+          "engine_deck": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_4p125/F3/EJS01_0001.rad",
+            "bytes": 216,
+            "sha256": "40962cb0fa8687444f3ef7bf58c8dddc0a01a55d07625446296e291a75a02075"
+          },
+          "trajectory_sha256": "e68f30b9890194b9ef7963fec895535b2994c84d11ae16eb9dc137e2a322642f"
+        }
+      },
+      "pure_timing": null,
+      "alternate_scoring_baselines": {
+        "raw_c144": {
+          "starter_seconds": 1.990084399934858,
+          "engine_seconds": 174.8027283998672,
+          "starter_engine_seconds": 176.79281279980205,
+          "native_cycles": 168700,
+          "native_dt_s": 1E-06,
+          "engine_threads": 1,
+          "history_interval_card_s": 5E-05,
+          "operating_system": "Windows",
+          "solver_input": "unmodified native deck",
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-explicit-native-20261206-r01/speed_4p125/C144/receipt.json",
+            "bytes": 2396,
+            "sha256": "b65933ceaf401ca8eb99bc6ffe706f0a21b2d320e0d74610474be4412a7b4ec6"
+          },
+          "engine_finish_log": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-explicit-native-20261206-r01/speed_4p125/C144/EJS01_0001.out",
+            "bytes": 12224,
+            "sha256": "36ecf5dbbcf9159e7e16e98440580bad1227b36f647eead7b45fc36d3539f6f0"
+          },
+          "engine_deck": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-explicit-native-20261206-r01/speed_4p125/C144/EJS01_0001.rad",
+            "bytes": 216,
+            "sha256": "a8a8da26c37a5f6ad64dd59de7e735aafd074bda7b3aba26917d05e90d4234c0"
+          },
+          "trajectory_sha256": "827ecd2e3ddcaea66e5319edefd3f681163ba4a46980ab8d10f61dfe5c5ba571"
+        },
+        "f3": {
+          "starter_seconds": 3.2477956998627633,
+          "engine_seconds": 7805.072643700056,
+          "starter_engine_seconds": 7808.3204393999185,
+          "native_cycles": 674801,
+          "native_dt_s": 2.5E-07,
+          "engine_threads": 4,
+          "history_interval_card_s": 5E-05,
+          "operating_system": "Windows",
+          "solver_input": "unmodified native deck",
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-explicit-native-20261206-r01/speed_4p125/F3/receipt.json",
+            "bytes": 2266,
+            "sha256": "4d735159d1599aaaf11ffce11485f3fdd20828ffe23c3d803c6facb68cc77b30"
+          },
+          "engine_finish_log": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-explicit-native-20261206-r01/speed_4p125/F3/EJS01_0001.out",
+            "bytes": 19608,
+            "sha256": "2c6827016d852b4461db0a94920babc0b8b20cede94e37100dc89df7ebc657d0"
+          },
+          "engine_deck": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-explicit-native-20261206-r01/speed_4p125/F3/EJS01_0001.rad",
+            "bytes": 216,
+            "sha256": "40962cb0fa8687444f3ef7bf58c8dddc0a01a55d07625446296e291a75a02075"
+          },
+          "trajectory_sha256": "e68f30b9890194b9ef7963fec895535b2994c84d11ae16eb9dc137e2a322642f"
+        }
+      }
+    },
+    "speed_5p375": {
+      "peak_speed_rad_s": 5.375,
+      "full_score_window_s": [
+        0.0,
+        0.1338
+      ],
+      "comparison_receipt": {
+        "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_5p375/comparison.json",
+        "bytes": 28143,
+        "sha256": "be3705b079e671664fdabea5b0a55870bf4a0a700f533f41e9ec23811c2e77da"
+      },
+      "shared_prediction_receipt": {
+        "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/fit21/predictions/speed_5p375/gp/prediction.json",
+        "bytes": 1838,
+        "sha256": "a99fcb4cce39aeae138b17dcb35f382c0ae10cea0bb8be0b185ce5f5d9416bad"
+      },
+      "archived_engine_process_wall_time": {
+        "raw_c144": {
+          "starter_seconds": 1.1425693000201136,
+          "engine_seconds": 100.2682967998553,
+          "starter_engine_seconds": 101.41086609987542,
+          "native_cycles": 133900,
+          "native_dt_s": 1E-06,
+          "engine_threads": 1,
+          "history_interval_card_s": 5E-05,
+          "operating_system": "Windows",
+          "solver_input": "unmodified native deck",
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_5p375/C144/receipt.json",
+            "bytes": 2396,
+            "sha256": "afafa8d879f27097a1765bd62bcb82c2c6ddfbf780e1c0d1cd0a43f373eed05b"
+          },
+          "engine_finish_log": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_5p375/C144/EJS01_0001.out",
+            "bytes": 11798,
+            "sha256": "e64284f722d9a8bee939c95d46f71b53816a4f2e2b797f025b939b6e66fab2ba"
+          },
+          "engine_deck": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_5p375/C144/EJS01_0001.rad",
+            "bytes": 216,
+            "sha256": "b28255dbb463de494e9a0c74bf758a06335a4cc5a0d733108a862bdd203fc389"
+          },
+          "trajectory_sha256": "d44034f3178623106637db160529b2ee2f9db973355b2cc96543620b3a2ec193"
+        },
+        "gp_only": {
+          "starter_seconds": 233.03921039996203,
+          "engine_seconds": 244.88606270006858,
+          "starter_engine_seconds": 477.9252731000306,
+          "native_cycles": 133900,
+          "native_dt_s": 1E-06,
+          "engine_threads": 1,
+          "history_interval_card_s": 9E-07,
+          "operating_system": "Windows",
+          "solver_input": "stock text CLOAD",
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_5p375/gp_only/native/receipt.json",
+            "bytes": 2227,
+            "sha256": "c69efa5686310dfecef1f3c1b905fcb001c9071a3fd7f85d024a5afb8db80200"
+          },
+          "engine_finish_log": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_5p375/gp_only/native/EJS01_0001.out",
+            "bytes": 11798,
+            "sha256": "29e75b2883801b2fce7fc43edbe80a587d7526ca66d4629ebe64c93220171563"
+          },
+          "engine_deck": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_5p375/gp_only/native/EJS01_0001.rad",
+            "bytes": 227,
+            "sha256": "c686f8726185784c052500522cc9ef9857153aa41a431be02b7a260418bccdf3"
+          },
+          "trajectory_sha256": "6b05c4f87775092f2f3e4197767caeb25e1cdbd44d7cbfd6a256c2533b3c5f2a"
+        },
+        "gp_pd": {
+          "starter_seconds": 467.86932649998926,
+          "engine_seconds": 263.2800297999056,
+          "starter_engine_seconds": 731.1493562998949,
+          "native_cycles": 133900,
+          "native_dt_s": 1E-06,
+          "engine_threads": 1,
+          "history_interval_card_s": 9E-07,
+          "operating_system": "Windows",
+          "solver_input": "stock text CLOAD",
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_5p375/gp_pd/native/receipt.json",
+            "bytes": 2224,
+            "sha256": "63c5255ac5ac4d4342d164c6048f79a162bacf28de279812f2047b1104b9c01e"
+          },
+          "engine_finish_log": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_5p375/gp_pd/native/EJS01_0001.out",
+            "bytes": 11798,
+            "sha256": "3b66be62ea5eb940f83908892fa22a6fc0e071af94764a719f83058e6126a90a"
+          },
+          "engine_deck": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_5p375/gp_pd/native/EJS01_0001.rad",
+            "bytes": 227,
+            "sha256": "c686f8726185784c052500522cc9ef9857153aa41a431be02b7a260418bccdf3"
+          },
+          "trajectory_sha256": "c5bea2609e5b076dcb85471c427a55f3c938bb0378fad665aa5e5ca68d72051c"
+        },
+        "f3": {
+          "starter_seconds": 1.515248900046572,
+          "engine_seconds": 5270.072260900168,
+          "starter_engine_seconds": 5271.587509800214,
+          "native_cycles": 535601,
+          "native_dt_s": 2.5E-07,
+          "engine_threads": 4,
+          "history_interval_card_s": 5E-05,
+          "operating_system": "Windows",
+          "solver_input": "unmodified native deck",
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_5p375/F3/receipt.json",
+            "bytes": 2263,
+            "sha256": "9668356657a9b46dc9286effccc0ed64677163d6eb8ae269a31de9eb0c295688"
+          },
+          "engine_finish_log": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_5p375/F3/EJS01_0001.out",
+            "bytes": 17478,
+            "sha256": "d3faf4e2d93f90b0da188d591f654950a482f1ab0b97f3a420f023295799ee95"
+          },
+          "engine_deck": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_5p375/F3/EJS01_0001.rad",
+            "bytes": 216,
+            "sha256": "1dad9339e768f28022f84fd0501e6464578ff4b75343a8b70cf553c28544c8a7"
+          },
+          "trajectory_sha256": "f7fafbfe045dff3db499de50158755366ba67befdeb787f5375ee0738b7a7797"
+        }
+      },
+      "pure_timing": null
+    }
+  },
+  "holdout_timing_scope": {
+    "definition": "Measured Windows Starter and Engine process wall seconds. Native logs independently confirm normal termination, cycles, and threads.",
+    "excludes": "Prediction generation, CLOAD deck assembly before Starter, scoring and archive. Engine includes solver output.",
+    "settings": "C144 three lanes integrate at 1 microsecond on one thread; F3 uses 0.25 microsecond and four threads. Raw/F3 request a 50 microsecond history; corrected routes request 0.9 microsecond and emit approximately every 1 microsecond step.",
+    "comparability": "Same-condition archive costs with different history cadence, solver inputs and thread counts. No matched pure integration or per-lane pure prediction timing. Baseline and GP runs came from different campaign dates. 4.125 primary uses original 12/02 raw and F3; the 12/06 score rebuild has byte-identical scored trajectories."
+  },
+  "holdout_shared_prediction_timing": {
+    "fit_and_donor_load_seconds": 177.05266589997336,
+    "total_fit_shared_prediction_export_and_hash_seconds": 410.378173999954,
+    "after_fit_and_load_aggregate_seconds": 233.32550809998065,
+    "pure_per_case_prediction_seconds": null,
+    "definition": "Aggregate 21-donor fit and both target forecasts, writing arrays and fingerprinting artifacts. Both corrected solver lanes use one frozen forecast for each case. Aggregate export time cannot be partitioned by target, lane, or numerical prediction.",
+    "fit_receipt": {
+      "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/fit21/model.json",
+      "bytes": 8683,
+      "sha256": "7154ff8e0676603526c1428c3daa4b325c36ec0664e72e2d8a95c0fb30f39708"
+    },
+    "frozen_receipt": {
+      "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/fit21/frozen.json",
+      "bytes": 779,
+      "sha256": "88665af986a016ae4f446f52faea6ea72a335336d5db3431011b829126ab73d1"
+    }
+  },
+  "historical_development_4p625": {
+    "peak_speed_rad_s": 4.625,
+    "split": "dev",
+    "training_donor_count": 7,
+    "same_case_as": "historical 7-donor development showcase only",
+    "pure_timing_scope": "One WSL ext4 run per C144 lane, same single thread on logical core 14, 152400 cycles. Resident prediction and in-process integration. Startup, input preparation, serialization, and archive excluded. No F3 pure timer.",
+    "pure_timing_receipt": {
+      "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-showcase-20261208-r01/full_timing_r03/status.json",
+      "bytes": 4519,
+      "sha256": "c14f102ea6f5fdbb55fffab1129b65d54e0b9629dcebbc59a86f213451668950"
+    },
+    "pure_timing_endpoint_verification": {
+      "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-showcase-20261208-r01/full_timing_terminal_parity.json",
+      "bytes": 2441,
+      "sha256": "a74efe5da5f8b53b1b7a0f1b63c8655eb266008b01ddf43018c2d6e9d4d4f6a2"
+    },
+    "pure_model_load_seconds": 21.142128399995272,
+    "pure_timing": {
+      "raw_c144": {
+        "resident_prediction_seconds": 0.0,
+        "pure_native_integration_seconds": 131.113682153,
+        "pure_computation_seconds": 131.113682153,
+        "process_engine_seconds": 131.16665740400003,
+        "process_starter_seconds": 0.36483341400003155,
+        "native_cycles": 152400
+      },
+      "gp_only": {
+        "resident_prediction_seconds": 6.003423900008784,
+        "pure_native_integration_seconds": 130.211132846,
+        "pure_computation_seconds": 136.21455674600878,
+        "process_engine_seconds": 130.55371003900007,
+        "process_starter_seconds": 1.217900908000047,
+        "native_cycles": 152400
+      },
+      "gp_pd": {
+        "resident_prediction_seconds": 14.718614000012167,
+        "pure_native_integration_seconds": 142.506499531,
+        "pure_computation_seconds": 157.22511353101217,
+        "process_engine_seconds": 142.73417618999997,
+        "process_starter_seconds": 0.9661647869999115,
+        "native_cycles": 152400
+      }
+    },
+    "archival_comparison_receipt": {
+      "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-binary-timing-20261204-r01/speed_4p625/comparison.json",
+      "bytes": 29901,
+      "sha256": "78a08f2e1d8752fcc430e9ddfe678bc3d90e75efe154e0a5fa1aada228937769"
+    },
+    "archived_engine_process_wall_time": {
+      "raw_c144": {
+        "starter_seconds": 0.43,
+        "engine_seconds": 124.63,
+        "native_cycles": 152500,
+        "platform": "WSL tmpfs",
+        "engine_threads": 1,
+        "history_interval_card_s": 5E-05
+      },
+      "gp_only": {
+        "starter_seconds": 241.83238249993883,
+        "engine_seconds": 232.7145849999506,
+        "native_cycles": 152500,
+        "platform": "Windows stock text",
+        "engine_threads": 1,
+        "history_interval_card_s": 9E-07,
+        "native_receipt": {
+          "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-gp-pd-native-20261203-r01/speed_4p625/gp_only/native/receipt.json",
+          "bytes": 2226,
+          "sha256": "42b02c96a16065da092fa1c18c6f566fba9cac748d0499d2bf9444383a67fe1e"
+        }
+      },
+      "gp_pd": {
+        "starter_seconds": 1.65,
+        "engine_seconds": 177.49,
+        "native_cycles": 152500,
+        "platform": "WSL tmpfs",
+        "engine_threads": 1,
+        "history_interval_card_s": 5E-05
+      },
+      "f3": {
+        "starter_seconds": 1.5324732000008225,
+        "engine_seconds": 9459.994966400089,
+        "starter_engine_seconds": 9461.52743960009,
+        "native_cycles": 610001,
+        "native_dt_s": 2.5E-07,
+        "engine_threads": 4,
+        "history_interval_card_s": 5E-05,
+        "operating_system": "Windows",
+        "solver_input": "unmodified native deck",
+        "native_receipt": {
+          "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_4p625/F3/receipt.json",
+          "bytes": 2264,
+          "sha256": "c10c63f477b88391c1b7d2c5d14a985273de5f3203aadbf07e2b079d7118d92f"
+        },
+        "engine_finish_log": {
+          "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_4p625/F3/EJS01_0001.out",
+          "bytes": 18756,
+          "sha256": "ed39e07bbfdf329e3dab316fc17b762c1dd24c35a7399432464a2998e7ee0feb"
+        },
+        "engine_deck": {
+          "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_4p625/F3/EJS01_0001.rad",
+          "bytes": 216,
+          "sha256": "6eb9fff96f68d5fce1c15612517868332b54385267c86d7e16f0b5ac7bdc1a97"
+        }
+      }
+    },
+    "original_raw_c144_windows_alternate": {
+      "starter_seconds": 1.2520321998745203,
+      "engine_seconds": 122.10180349997245,
+      "starter_engine_seconds": 123.35383569984697,
+      "native_cycles": 152500,
+      "native_dt_s": 1E-06,
+      "engine_threads": 1,
+      "history_interval_card_s": 5E-05,
+      "operating_system": "Windows",
+      "solver_input": "unmodified native deck",
+      "native_receipt": {
+        "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_4p625/C144/receipt.json",
+        "bytes": 2397,
+        "sha256": "ceede9bbacfe08fbcac40479fc50189e8c2269be720c777427278cc2cc067584"
+      },
+      "engine_finish_log": {
+        "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_4p625/C144/EJS01_0001.out",
+        "bytes": 12082,
+        "sha256": "33fa51204ce407e5f8b325746f06729921bce3150aa784a634d850e8c351b5a0"
+      },
+      "engine_deck": {
+        "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_4p625/C144/EJS01_0001.rad",
+        "bytes": 216,
+        "sha256": "270659422a91c2e403bc10ec7281713017590685bf166e86064c522328479511"
+      }
+    }
+  }
+}

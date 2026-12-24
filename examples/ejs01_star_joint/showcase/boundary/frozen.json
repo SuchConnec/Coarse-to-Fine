@@ -1,0 +1,75 @@
+{
+  "schema": "ejs01-fixed-linear-boundary-residual-v1",
+  "training_sources": [
+    {
+      "case_id": "speed_4p00",
+      "split": "train",
+      "speed_rad_s": 4.0,
+      "history": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p00\\F3\\EJS01T01",
+      "history_sha256": "238e62d3c6294d335e9e6e3429c907e79169d2087ed80f0ecbf800ce4851f2c1",
+      "receipt_sha256": "6ab5c52bbee7bf78d5c61b083bf94793b3a190fcfd37eca653b081e85aa96920",
+      "dataset_index_sha256": "60fcc901585cc066c5c04d3cae55e69faaae808457b5000d395b9ebdc664b458",
+      "observations": 3464,
+      "last_time_s": 0.17315025627613068,
+      "native_step_s": 2.499999993688107e-07
+    },
+    {
+      "case_id": "speed_4p1875",
+      "split": "train",
+      "speed_rad_s": 4.1875,
+      "history": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r01\\cases\\speed_4p1875\\F3\\EJS01T01",
+      "history_sha256": "6a2f7e54b6e217d543b801cdd81895f461a30e7b28723160f98100b153bba9de",
+      "receipt_sha256": "f2ce16695aa28ca122b47dfab581db69088f964fa24b752927c66c10191f3858",
+      "dataset_index_sha256": "844328ec0a0a7840e8d81c1a6c5c44e11490fb2ffa57d6622e88d90eccc4e9a6",
+      "observations": 3328,
+      "last_time_s": 0.16635024547576904,
+      "native_step_s": 2.499999993688107e-07
+    },
+    {
+      "case_id": "speed_5p25",
+      "split": "train",
+      "speed_rad_s": 5.25,
+      "history": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p25\\F3\\EJS01T01",
+      "history_sha256": "5edf92d683ac060f841778625cb459cf86b00c447bb8ec3d4f760f5d0b209240",
+      "receipt_sha256": "46d51d6fbdcb1d35b5327334ac6ea6d0729ce2f033e3a71340d2649ea5605050",
+      "dataset_index_sha256": "60fcc901585cc066c5c04d3cae55e69faaae808457b5000d395b9ebdc664b458",
+      "observations": 2732,
+      "last_time_s": 0.13655024766921997,
+      "native_step_s": 2.499999993688107e-07
+    },
+    {
+      "case_id": "speed_5p417",
+      "split": "train",
+      "speed_rad_s": 5.417,
+      "history": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r02\\cases\\speed_5p417\\F3\\EJS01T01",
+      "history_sha256": "2d8d8cfaf929a4c0ad17078c5fc596ed14e1756701c60fa01ed9d45ab6d74fe8",
+      "receipt_sha256": "ebed5265f95f6f54ddcd492f4fd15dd3240289fc30a4275fe87062bd08eeb887",
+      "dataset_index_sha256": "1c3615c886862040802d276a608945af2a5471086239a809d9895751b1db7811",
+      "observations": 2660,
+      "last_time_s": 0.13295024633407593,
+      "native_step_s": 2.499999993688107e-07
+    }
+  ],
+  "model": "D:\\2026Spring\\Coarse-to-Fine\\output\\ejs01_showcase_20261221\\boundary\\model.npz",
+  "model_sha256": "9c1013023f87c6389c01421225f0a0fdae001c7d937b089a6eecb69667c33e85",
+  "code_sha256": "2ebae7f0b5927acdebb4d09377ea49b3d50b02c85880fe459934d7417d0f15c1",
+  "geometry": {
+    "coarse_material_nodes": 216,
+    "fine_boundary_nodes": 1152,
+    "common_boundary_nodes": 144,
+    "novel_boundary_nodes": 1008,
+    "max_initial_mapping_m": 9.80164497055914e-13,
+    "interpolation": "Q4 one-dimensional basis restricted to each fixed coarse exterior edge; exact shared nodes pinned"
+  },
+  "relative_ridge": 0.001,
+  "absolute_ridge": 0.0019999999999999996,
+  "training_feature_scales_q_v": [
+    0.00016610848832479072,
+    0.027403841220428805
+  ],
+  "coefficient_shape": [
+    432,
+    2304
+  ],
+  "fit_policy": "TRAIN-only equal case weighting; global q/v joint ridge; coarse affine modes removed; fixed regularization; no DEV or HOLDOUT fitting"
+}

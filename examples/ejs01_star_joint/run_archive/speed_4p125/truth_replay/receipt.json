@@ -1,0 +1,2261 @@
+{
+  "schema": "ejs01-campaign-verified-labels-v1",
+  "status": "verified_training_labels",
+  "case": "EJS01",
+  "split": "holdout",
+  "drive_scale": 1.0,
+  "source": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\truth_replay\\source.json",
+    "bytes": 4455,
+    "sha256": "929f9c9bd0671e058e00ac9e5b723262297837232171c25c367b5a8b9648b931"
+  },
+  "coarse_dt_s": 1e-06,
+  "fine_dt_s": 2.5e-07,
+  "physical_horizon_s": 0.1686,
+  "calibration": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\truth_replay\\calibration.json",
+    "bytes": 654,
+    "sha256": "0bd2603d0c8fd364d321b9f2850315fe30a32ce5ed06e5855b915e1a099e79e4"
+  },
+  "calibrated_offset_cycles": -1,
+  "projected_target": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\truth_replay\\projected_target.npy",
+    "bytes": 584383856,
+    "sha256": "87130928af3ced1b56c8c229ee8837eaed4a41b933c233f3ee1a538ad73b732c"
+  },
+  "inverse_audit": {
+    "steps_checked": 168700,
+    "dense_history_rows": 168701,
+    "coarse_dt_s": 1e-06,
+    "repeated_terminal_tail_knots": 1,
+    "rubber_inverse_position_max_error_m": 4.6565351921601383e-10,
+    "output_angle_inverse_max_error_rad": 7.449887790000886e-09,
+    "rubber_inverse_velocity_rms_error_m_s": 1.6126974122758254e-09
+  },
+  "inverse_history": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\truth_replay\\inverse\\EJS01T01",
+    "bytes": 1220751748,
+    "sha256": "4ae9ff38595b7b86c167ba7a340ad12200087fde9f2a3757b357d7c5b700c018"
+  },
+  "independent_native_replay": {
+    "force_period_s": 1e-06,
+    "receipt.json": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\truth_replay\\corrected_stock\\receipt.json",
+      "bytes": 2223,
+      "sha256": "a91405fb0a08d16c76509d63589c95672b4eb8aa9a8d39c427a61c874b074380"
+    },
+    "applied_receipt.json": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\truth_replay\\corrected_stock\\applied_receipt.json",
+      "bytes": 233,
+      "sha256": "35ef6006f6b24663bb1fc89dc910080cdbe3d2056d4015617a9a1c528a995fbb"
+    },
+    "target_replay_check.json": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\truth_replay\\corrected_stock\\target_replay_check.json",
+      "bytes": 200,
+      "sha256": "27ef16eba1628db36c00a7c5429e44d88e640dc898c64d1ac7d5dfcd1d26b977"
+    },
+    "comparison.json": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\truth_replay\\corrected_stock\\comparison.json",
+      "bytes": 19401,
+      "sha256": "b93d285e9aa621692dba18c223c6803b9516d3f30e082706d6c3208ce7ea2cb0"
+    }
+  },
+  "nominal": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\truth_replay\\nominal_2us.npy",
+    "bytes": 146096060,
+    "sha256": "4c46c183ecafd5d301882d62a1ea7504886560219cbf2e00b2ac102f6fd8b00a"
+  },
+  "nominal_shape": [
+    84351,
+    433
+  ],
+  "nominal_start_s": 0.0,
+  "nominal_period_s": 2e-06,
+  "nominal_columns": [
+    {
+      "node_id": 1,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 1,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 2,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 2,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 3,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 3,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 4,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 4,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 5,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 5,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 6,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 6,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 7,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 7,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 8,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 8,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 9,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 9,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 10,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 10,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 11,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 11,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 12,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 12,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 13,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 13,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 14,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 14,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 15,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 15,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 16,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 16,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 17,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 17,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 18,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 18,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 19,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 19,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 20,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 20,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 21,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 21,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 22,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 22,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 23,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 23,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 24,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 24,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 25,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 25,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 26,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 26,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 27,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 27,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 28,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 28,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 29,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 29,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 30,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 30,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 31,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 31,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 32,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 32,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 33,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 33,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 34,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 34,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 35,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 35,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 36,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 36,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 37,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 37,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 38,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 38,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 39,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 39,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 40,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 40,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 41,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 41,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 42,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 42,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 43,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 43,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 44,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 44,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 45,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 45,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 46,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 46,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 47,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 47,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 48,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 48,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 49,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 49,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 50,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 50,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 51,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 51,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 52,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 52,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 53,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 53,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 54,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 54,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 55,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 55,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 56,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 56,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 57,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 57,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 58,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 58,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 59,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 59,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 60,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 60,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 61,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 61,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 62,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 62,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 63,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 63,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 64,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 64,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 65,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 65,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 66,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 66,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 67,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 67,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 68,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 68,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 69,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 69,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 70,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 70,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 71,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 71,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 72,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 72,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 73,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 73,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 74,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 74,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 75,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 75,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 76,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 76,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 77,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 77,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 78,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 78,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 79,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 79,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 80,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 80,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 81,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 81,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 82,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 82,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 83,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 83,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 84,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 84,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 85,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 85,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 86,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 86,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 87,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 87,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 88,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 88,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 89,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 89,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 90,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 90,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 91,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 91,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 92,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 92,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 93,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 93,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 94,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 94,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 95,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 95,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 96,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 96,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 97,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 97,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 98,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 98,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 99,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 99,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 100,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 100,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 101,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 101,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 102,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 102,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 103,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 103,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 104,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 104,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 105,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 105,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 106,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 106,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 107,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 107,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 108,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 108,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 109,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 109,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 110,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 110,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 111,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 111,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 112,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 112,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 113,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 113,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 114,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 114,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 115,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 115,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 116,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 116,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 117,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 117,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 118,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 118,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 119,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 119,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 120,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 120,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 121,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 121,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 122,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 122,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 123,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 123,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 124,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 124,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 125,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 125,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 126,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 126,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 127,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 127,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 128,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 128,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 129,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 129,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 130,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 130,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 131,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 131,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 132,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 132,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 133,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 133,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 134,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 134,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 135,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 135,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 136,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 136,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 137,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 137,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 138,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 138,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 139,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 139,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 140,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 140,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 141,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 141,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 142,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 142,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 143,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 143,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 144,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 144,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 145,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 145,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 146,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 146,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 147,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 147,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 148,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 148,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 149,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 149,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 150,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 150,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 151,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 151,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 152,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 152,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 153,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 153,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 154,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 154,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 155,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 155,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 156,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 156,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 157,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 157,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 158,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 158,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 159,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 159,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 160,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 160,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 161,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 161,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 162,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 162,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 163,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 163,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 164,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 164,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 165,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 165,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 166,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 166,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 167,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 167,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 168,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 168,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 169,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 169,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 170,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 170,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 171,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 171,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 172,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 172,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 173,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 173,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 174,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 174,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 175,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 175,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 176,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 176,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 177,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 177,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 178,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 178,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 179,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 179,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 180,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 180,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 181,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 181,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 182,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 182,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 183,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 183,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 184,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 184,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 185,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 185,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 186,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 186,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 187,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 187,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 188,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 188,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 189,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 189,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 190,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 190,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 191,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 191,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 192,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 192,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 193,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 193,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 194,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 194,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 195,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 195,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 196,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 196,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 197,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 197,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 198,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 198,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 199,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 199,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 200,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 200,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 201,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 201,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 202,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 202,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 203,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 203,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 204,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 204,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 205,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 205,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 206,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 206,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 207,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 207,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 208,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 208,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 209,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 209,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 210,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 210,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 211,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 211,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 212,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 212,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 213,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 213,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 214,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 214,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 215,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 215,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 216,
+      "axis": "X",
+      "unit": "N"
+    },
+    {
+      "node_id": 216,
+      "axis": "Y",
+      "unit": "N"
+    },
+    {
+      "node_id": 322,
+      "axis": "ZZ",
+      "unit": "N m"
+    }
+  ],
+  "nominal_definition": "Interval mean of native calibrated CLOAD knots. The final row represents one native knot.",
+  "phase_summary": {
+    "command_phase_time_s": [
+      0.0,
+      0.03490909090909091,
+      0.04690909090909091,
+      0.10363636363636364,
+      0.11454545454545455,
+      0.14945454545454548,
+      0.1686
+    ],
+    "fine_events": {
+      "forward_flank_engagement_s": 0.0166,
+      "reverse_flank_engagement_s": 0.0518,
+      "reverse_flank_dominance_s": 0.0518,
+      "net_negative_torque_s": 0.0518,
+      "input_rate_reversal_s": 0.07530012147712739,
+      "output_rate_reversal_s": 0.07020012455272706
+    }
+  }
+}

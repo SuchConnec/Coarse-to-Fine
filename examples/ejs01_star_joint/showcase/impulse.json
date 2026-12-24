@@ -1,0 +1,437 @@
+{
+  "schema": "ejs01-frozen-holdout-transmitted-angular-impulse-v1",
+  "reference": "F3",
+  "units": "N m s",
+  "source_signal": "Native transmitted torque on the output hub, defined as the difference of angular impulse at the 0.2 ms bin edges divided by the bin width.",
+  "definition": "E(t) = integral from the window start to t of (tau_lane - tau_F3). Torque is interpreted as the native bin mean, constant within each bin. The cumulative trajectory is piecewise linear, and its time RMS is integrated analytically.",
+  "endpoint_note": "A signed net impulse error can cancel across opposite torque directions. Cumulative RMS and cumulative peak retain the within-window discrepancy.",
+  "scope": "Transmitted contact torque impulse only; no GP correction-force impulse, total rotational momentum, or boundary reconstruction.",
+  "cases": {
+    "speed_4p125": {
+      "peak_speed_rad_s": 4.125,
+      "comparison": {
+        "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_4p125/comparison.json",
+        "bytes": 28347,
+        "sha256": "164f87b57de122d8c14bfa06a85aba40684335a1a4aecccc33399b0639ec27f9"
+      },
+      "source": {
+        "raw_c144": {
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-explicit-native-20261206-r01/speed_4p125/C144/receipt.json",
+            "bytes": 2396,
+            "sha256": "b65933ceaf401ca8eb99bc6ffe706f0a21b2d320e0d74610474be4412a7b4ec6"
+          },
+          "trajectory": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-explicit-native-20261206-r01/speed_4p125/C144/trajectory.npz",
+            "bytes": 14174606,
+            "sha256": "827ecd2e3ddcaea66e5319edefd3f681163ba4a46980ab8d10f61dfe5c5ba571"
+          }
+        },
+        "gp_only": {
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_4p125/gp_only/native/receipt.json",
+            "bytes": 2224,
+            "sha256": "15bdbc41d4539229c2ff52977f5985855d6f42c2fcc09f3dbbe995b53c5b4622"
+          },
+          "trajectory": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_4p125/gp_only/native/trajectory.npz",
+            "bytes": 14245558,
+            "sha256": "ae18ae00b83e5dbd237bd773c8895e54a26fd1d2dc12b482029d893b82f4c422"
+          }
+        },
+        "gp_pd": {
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_4p125/gp_pd/native/receipt.json",
+            "bytes": 2222,
+            "sha256": "9a8a145e39e452af7f35bb59facdc2f5d86907119a7d631e22856928bf9ce378"
+          },
+          "trajectory": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_4p125/gp_pd/native/trajectory.npz",
+            "bytes": 14634751,
+            "sha256": "2e9af3b3e9dd2d3c0a5a21ff1d30c1bd94bceed3367fc4ef51217182e51f02f6"
+          }
+        },
+        "f3": {
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-explicit-native-20261206-r01/speed_4p125/F3/receipt.json",
+            "bytes": 2266,
+            "sha256": "4d735159d1599aaaf11ffce11485f3fdd20828ffe23c3d803c6facb68cc77b30"
+          },
+          "trajectory": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-explicit-native-20261206-r01/speed_4p125/F3/trajectory.npz",
+            "bytes": 876245431,
+            "sha256": "e68f30b9890194b9ef7963fec895535b2994c84d11ae16eb9dc137e2a322642f"
+          }
+        }
+      },
+      "frozen_prediction_receipt_sha256": "428bc17873bc4b9844c1867a378b10f040c3409210ffc266a8e073def93e09ac",
+      "bin_count": 843,
+      "mean_bin_width_s": 0.0002,
+      "full_horizon_s": [
+        0.0,
+        0.1686
+      ],
+      "f3_signed_total_impulse_nm_s": 0.06979393690744211,
+      "f3_integrated_abs_torque_nm_s": 0.5615987208493634,
+      "windows": {
+        "full": {
+          "window_s": [
+            0.0,
+            0.1686
+          ],
+          "metrics": {
+            "raw_c144": {
+              "cumulative_rms_nm_s": 0.005896271981344106,
+              "cumulative_peak_abs_nm_s": 0.01836834217619564,
+              "endpoint_signed_error_nm_s": -0.010138336718323706,
+              "endpoint_abs_error_nm_s": 0.010138336718323706,
+              "integrated_abs_torque_error_nm_s": 0.09619343519438327
+            },
+            "gp_only": {
+              "cumulative_rms_nm_s": 0.00013975241369242872,
+              "cumulative_peak_abs_nm_s": 0.0007551659400233462,
+              "endpoint_signed_error_nm_s": -0.00027413963860184215,
+              "endpoint_abs_error_nm_s": 0.00027413963860184215,
+              "integrated_abs_torque_error_nm_s": 0.005020736636414478
+            },
+            "gp_pd": {
+              "cumulative_rms_nm_s": 0.0002594610951445883,
+              "cumulative_peak_abs_nm_s": 0.0005860349812338484,
+              "endpoint_signed_error_nm_s": -0.00047038006112577307,
+              "endpoint_abs_error_nm_s": 0.00047038006112577307,
+              "integrated_abs_torque_error_nm_s": 0.0058148437124376515
+            },
+            "f3": {
+              "cumulative_rms_nm_s": 0.0,
+              "cumulative_peak_abs_nm_s": 0.0,
+              "endpoint_signed_error_nm_s": 0.0,
+              "endpoint_abs_error_nm_s": 0.0,
+              "integrated_abs_torque_error_nm_s": 0.0
+            }
+          }
+        },
+        "around_flank_swap": {
+          "window_s": [
+            0.0468,
+            0.0618
+          ],
+          "metrics": {
+            "raw_c144": {
+              "cumulative_rms_nm_s": 0.00294000173470777,
+              "cumulative_peak_abs_nm_s": 0.005688108586617546,
+              "endpoint_signed_error_nm_s": -0.005688108586617546,
+              "endpoint_abs_error_nm_s": 0.005688108586617546,
+              "integrated_abs_torque_error_nm_s": 0.005781509064980583
+            },
+            "gp_only": {
+              "cumulative_rms_nm_s": 2.8634225891517836e-05,
+              "cumulative_peak_abs_nm_s": 5.496292591378183e-05,
+              "endpoint_signed_error_nm_s": -5.278737216037099e-05,
+              "endpoint_abs_error_nm_s": 5.278737216037099e-05,
+              "integrated_abs_torque_error_nm_s": 0.00010559690693347215
+            },
+            "gp_pd": {
+              "cumulative_rms_nm_s": 3.960617610393162e-05,
+              "cumulative_peak_abs_nm_s": 0.0001230240121077438,
+              "endpoint_signed_error_nm_s": 0.0001230240121077438,
+              "endpoint_abs_error_nm_s": 0.0001230240121077438,
+              "integrated_abs_torque_error_nm_s": 0.00023552778114628518
+            },
+            "f3": {
+              "cumulative_rms_nm_s": 0.0,
+              "cumulative_peak_abs_nm_s": 0.0,
+              "endpoint_signed_error_nm_s": 0.0,
+              "endpoint_abs_error_nm_s": 0.0,
+              "integrated_abs_torque_error_nm_s": 0.0
+            }
+          }
+        },
+        "reversal": {
+          "window_s": [
+            0.04690909090909091,
+            0.11454545454545455
+          ],
+          "metrics": {
+            "raw_c144": {
+              "cumulative_rms_nm_s": 0.004860123476192544,
+              "cumulative_peak_abs_nm_s": 0.007526419921549071,
+              "endpoint_signed_error_nm_s": -0.00634624473059654,
+              "endpoint_abs_error_nm_s": 0.00634624473059654,
+              "integrated_abs_torque_error_nm_s": 0.03400462079632115
+            },
+            "gp_only": {
+              "cumulative_rms_nm_s": 7.662237696687601e-05,
+              "cumulative_peak_abs_nm_s": 0.00014790963719631125,
+              "endpoint_signed_error_nm_s": -0.0001478519963227623,
+              "endpoint_abs_error_nm_s": 0.0001478519963227623,
+              "integrated_abs_torque_error_nm_s": 0.001020682165872453
+            },
+            "gp_pd": {
+              "cumulative_rms_nm_s": 0.0003256689399506007,
+              "cumulative_peak_abs_nm_s": 0.0006146552249913888,
+              "endpoint_signed_error_nm_s": -0.0006146552249913888,
+              "endpoint_abs_error_nm_s": 0.0006146552249913888,
+              "integrated_abs_torque_error_nm_s": 0.0016126093634880956
+            },
+            "f3": {
+              "cumulative_rms_nm_s": 0.0,
+              "cumulative_peak_abs_nm_s": 0.0,
+              "endpoint_signed_error_nm_s": 0.0,
+              "endpoint_abs_error_nm_s": 0.0,
+              "integrated_abs_torque_error_nm_s": 0.0
+            }
+          }
+        },
+        "hold": {
+          "window_s": [
+            0.14945454545454548,
+            0.16845454545454547
+          ],
+          "metrics": {
+            "raw_c144": {
+              "cumulative_rms_nm_s": 0.014604899199968395,
+              "cumulative_peak_abs_nm_s": 0.024444484357816786,
+              "endpoint_signed_error_nm_s": -0.024444484357816786,
+              "endpoint_abs_error_nm_s": 0.024444484357816786,
+              "integrated_abs_torque_error_nm_s": 0.024444484357816786
+            },
+            "gp_only": {
+              "cumulative_rms_nm_s": 0.0005222127219016563,
+              "cumulative_peak_abs_nm_s": 0.000844414156267985,
+              "endpoint_signed_error_nm_s": -0.000844414156267985,
+              "endpoint_abs_error_nm_s": 0.000844414156267985,
+              "integrated_abs_torque_error_nm_s": 0.0010987479813719767
+            },
+            "gp_pd": {
+              "cumulative_rms_nm_s": 0.0003686664356381799,
+              "cumulative_peak_abs_nm_s": 0.0006609112176815402,
+              "endpoint_signed_error_nm_s": -0.0006609112176815402,
+              "endpoint_abs_error_nm_s": 0.0006609112176815402,
+              "integrated_abs_torque_error_nm_s": 0.0011952997393696876
+            },
+            "f3": {
+              "cumulative_rms_nm_s": 0.0,
+              "cumulative_peak_abs_nm_s": 0.0,
+              "endpoint_signed_error_nm_s": 0.0,
+              "endpoint_abs_error_nm_s": 0.0,
+              "integrated_abs_torque_error_nm_s": 0.0
+            }
+          }
+        }
+      }
+    },
+    "speed_5p375": {
+      "peak_speed_rad_s": 5.375,
+      "comparison": {
+        "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_5p375/comparison.json",
+        "bytes": 28143,
+        "sha256": "be3705b079e671664fdabea5b0a55870bf4a0a700f533f41e9ec23811c2e77da"
+      },
+      "source": {
+        "raw_c144": {
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_5p375/C144/receipt.json",
+            "bytes": 2396,
+            "sha256": "afafa8d879f27097a1765bd62bcb82c2c6ddfbf780e1c0d1cd0a43f373eed05b"
+          },
+          "trajectory": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_5p375/C144/trajectory.npz",
+            "bytes": 11330272,
+            "sha256": "d44034f3178623106637db160529b2ee2f9db973355b2cc96543620b3a2ec193"
+          }
+        },
+        "gp_only": {
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_5p375/gp_only/native/receipt.json",
+            "bytes": 2227,
+            "sha256": "c69efa5686310dfecef1f3c1b905fcb001c9071a3fd7f85d024a5afb8db80200"
+          },
+          "trajectory": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_5p375/gp_only/native/trajectory.npz",
+            "bytes": 11366968,
+            "sha256": "6b05c4f87775092f2f3e4197767caeb25e1cdbd44d7cbfd6a256c2533b3c5f2a"
+          }
+        },
+        "gp_pd": {
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_5p375/gp_pd/native/receipt.json",
+            "bytes": 2224,
+            "sha256": "63c5255ac5ac4d4342d164c6048f79a162bacf28de279812f2047b1104b9c01e"
+          },
+          "trajectory": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-retrain21-20261214-r01/speed_5p375/gp_pd/native/trajectory.npz",
+            "bytes": 11677671,
+            "sha256": "c5bea2609e5b076dcb85471c427a55f3c938bb0378fad665aa5e5ca68d72051c"
+          }
+        },
+        "f3": {
+          "native_receipt": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_5p375/F3/receipt.json",
+            "bytes": 2263,
+            "sha256": "9668356657a9b46dc9286effccc0ed64677163d6eb8ae269a31de9eb0c295688"
+          },
+          "trajectory": {
+            "path": "F:/Coarse-to-Fine/EJS01-fixed-stroke-speed-compact-20261202-r01/cases/speed_5p375/F3/trajectory.npz",
+            "bytes": 696754313,
+            "sha256": "f7fafbfe045dff3db499de50158755366ba67befdeb787f5375ee0738b7a7797"
+          }
+        }
+      },
+      "frozen_prediction_receipt_sha256": "a99fcb4cce39aeae138b17dcb35f382c0ae10cea0bb8be0b185ce5f5d9416bad",
+      "bin_count": 669,
+      "mean_bin_width_s": 0.0002,
+      "full_horizon_s": [
+        0.0,
+        0.1338
+      ],
+      "f3_signed_total_impulse_nm_s": 0.03144417069602278,
+      "f3_integrated_abs_torque_nm_s": 0.7605459455425713,
+      "windows": {
+        "full": {
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "metrics": {
+            "raw_c144": {
+              "cumulative_rms_nm_s": 0.004302611350251515,
+              "cumulative_peak_abs_nm_s": 0.008448220776034578,
+              "endpoint_signed_error_nm_s": 0.002496450024363709,
+              "endpoint_abs_error_nm_s": 0.002496450024363709,
+              "integrated_abs_torque_error_nm_s": 0.05693953309713804
+            },
+            "gp_only": {
+              "cumulative_rms_nm_s": 9.322624632182432e-05,
+              "cumulative_peak_abs_nm_s": 0.0002370551093042748,
+              "endpoint_signed_error_nm_s": 0.00011929385614126157,
+              "endpoint_abs_error_nm_s": 0.00011929385614126157,
+              "integrated_abs_torque_error_nm_s": 0.006798831920428376
+            },
+            "gp_pd": {
+              "cumulative_rms_nm_s": 0.0003939978914581821,
+              "cumulative_peak_abs_nm_s": 0.0008359298988617258,
+              "endpoint_signed_error_nm_s": -0.0002576962088373363,
+              "endpoint_abs_error_nm_s": 0.0002576962088373363,
+              "integrated_abs_torque_error_nm_s": 0.007158474918696341
+            },
+            "f3": {
+              "cumulative_rms_nm_s": 0.0,
+              "cumulative_peak_abs_nm_s": 0.0,
+              "endpoint_signed_error_nm_s": 0.0,
+              "endpoint_abs_error_nm_s": 0.0,
+              "integrated_abs_torque_error_nm_s": 0.0
+            }
+          }
+        },
+        "around_flank_swap": {
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "metrics": {
+            "raw_c144": {
+              "cumulative_rms_nm_s": 0.003939702129472943,
+              "cumulative_peak_abs_nm_s": 0.0070495756579100925,
+              "endpoint_signed_error_nm_s": -0.006807081588056042,
+              "endpoint_abs_error_nm_s": 0.006807081588056042,
+              "integrated_abs_torque_error_nm_s": 0.007292069727764144
+            },
+            "gp_only": {
+              "cumulative_rms_nm_s": 0.00010870720828178472,
+              "cumulative_peak_abs_nm_s": 0.0002037360622353086,
+              "endpoint_signed_error_nm_s": 0.0001761463494933944,
+              "endpoint_abs_error_nm_s": 0.0001761463494933944,
+              "integrated_abs_torque_error_nm_s": 0.000366523051709422
+            },
+            "gp_pd": {
+              "cumulative_rms_nm_s": 0.0004012766968784377,
+              "cumulative_peak_abs_nm_s": 0.000802732830230747,
+              "endpoint_signed_error_nm_s": -0.0007975103613108446,
+              "endpoint_abs_error_nm_s": 0.0007975103613108446,
+              "integrated_abs_torque_error_nm_s": 0.0008185052621243206
+            },
+            "f3": {
+              "cumulative_rms_nm_s": 0.0,
+              "cumulative_peak_abs_nm_s": 0.0,
+              "endpoint_signed_error_nm_s": 0.0,
+              "endpoint_abs_error_nm_s": 0.0,
+              "integrated_abs_torque_error_nm_s": 0.0
+            }
+          }
+        },
+        "reversal": {
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "metrics": {
+            "raw_c144": {
+              "cumulative_rms_nm_s": 0.005829127902156715,
+              "cumulative_peak_abs_nm_s": 0.008250928391311254,
+              "endpoint_signed_error_nm_s": 0.002866388616391699,
+              "endpoint_abs_error_nm_s": 0.002866388616391699,
+              "integrated_abs_torque_error_nm_s": 0.030796960562753415
+            },
+            "gp_only": {
+              "cumulative_rms_nm_s": 0.00013714088217907854,
+              "cumulative_peak_abs_nm_s": 0.0003214104558152684,
+              "endpoint_signed_error_nm_s": -2.0078751421251017e-05,
+              "endpoint_abs_error_nm_s": 2.0078751421251017e-05,
+              "integrated_abs_torque_error_nm_s": 0.004803148274365914
+            },
+            "gp_pd": {
+              "cumulative_rms_nm_s": 0.000568052779359899,
+              "cumulative_peak_abs_nm_s": 0.0008482235254200571,
+              "endpoint_signed_error_nm_s": -0.000494760170995092,
+              "endpoint_abs_error_nm_s": 0.000494760170995092,
+              "integrated_abs_torque_error_nm_s": 0.005347966491035173
+            },
+            "f3": {
+              "cumulative_rms_nm_s": 0.0,
+              "cumulative_peak_abs_nm_s": 0.0,
+              "endpoint_signed_error_nm_s": 0.0,
+              "endpoint_abs_error_nm_s": 0.0,
+              "integrated_abs_torque_error_nm_s": 0.0
+            }
+          }
+        },
+        "hold": {
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "metrics": {
+            "raw_c144": {
+              "cumulative_rms_nm_s": 0.0017334091330675199,
+              "cumulative_peak_abs_nm_s": 0.0019181705387529154,
+              "endpoint_signed_error_nm_s": 0.0019181705387529154,
+              "endpoint_abs_error_nm_s": 0.0019181705387529154,
+              "integrated_abs_torque_error_nm_s": 0.001918170538752916
+            },
+            "gp_only": {
+              "cumulative_rms_nm_s": 2.8233015347790085e-05,
+              "cumulative_peak_abs_nm_s": 5.197096056878416e-05,
+              "endpoint_signed_error_nm_s": -3.962930658467272e-05,
+              "endpoint_abs_error_nm_s": 3.962930658467272e-05,
+              "integrated_abs_torque_error_nm_s": 8.571803333442125e-05
+            },
+            "gp_pd": {
+              "cumulative_rms_nm_s": 2.1076375356743547e-05,
+              "cumulative_peak_abs_nm_s": 2.7464530987074178e-05,
+              "endpoint_signed_error_nm_s": -8.614145913705488e-06,
+              "endpoint_abs_error_nm_s": 8.614145913705488e-06,
+              "integrated_abs_torque_error_nm_s": 5.8715658757537034e-05
+            },
+            "f3": {
+              "cumulative_rms_nm_s": 0.0,
+              "cumulative_peak_abs_nm_s": 0.0,
+              "endpoint_signed_error_nm_s": 0.0,
+              "endpoint_abs_error_nm_s": 0.0,
+              "integrated_abs_torque_error_nm_s": 0.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

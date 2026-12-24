@@ -1,0 +1,4 @@
+raw_c144 vs F3: 0.5984 N m torque RMS, 0.0499812 m/s rubber speed RMS
+gp_only vs F3: 0.107812 N m torque RMS, 0.0382798 m/s rubber speed RMS
+gp_pd vs F3: 0.113421 N m torque RMS, 0.0405707 m/s rubber speed RMS
+F:\Coarse-to-Fine\EJS01-fixed-stroke-speed-retrain21-20261214-r01\speed_5p375\comparison.json F:\Coarse-to-Fine\EJS01-fixed-stroke-speed-retrain21-20261214-r01\speed_5p375\error_reduction.json

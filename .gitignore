@@ -71,6 +71,9 @@ force_correct_mode.on
 !examples/padthr_c52_holdout/contact_cards/*/F16_model.npz
 !examples/padthr_c52_holdout/geometry_58_74ms/*/*_geometry.npz
 !examples/padthr_c52_holdout/geometry_58_74ms/*/PADTHR_*.out
+!examples/padthr_c52_holdout/training/layout.npz
+!examples/padthr_c52_holdout/training/cases/*/*.npz
+!examples/ejs01_star_joint/**
 
 # ---- 例外：extlib v75 历史副本（已授权纳入，构建必需；自带 14 份许可证）----
 # 注意：必须取消对二进制扩展名的忽略，否则 CMake 构建时找不到静态/动态库

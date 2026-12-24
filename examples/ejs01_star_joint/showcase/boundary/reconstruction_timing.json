@@ -1,0 +1,207 @@
+{
+  "scope": "Single-thread batch prediction of boundary q and v from archived C144 50 us observations; inputs and frozen model already resident. Excludes file reads, fitting, FEM, score alignment, finiteness scans and artifact writes.",
+  "model_sha256": "9c1013023f87c6389c01421225f0a0fdae001c7d937b089a6eecb69667c33e85",
+  "script_sha256": "691f7afbb51e0f04dae9f58c3446294bff503c96a29de6cb134224b0bbdbdc78",
+  "runs_per_lane": 3,
+  "results": {
+    "speed_4p125": {
+      "raw_c144": {
+        "observations_q": 3373,
+        "observations_v": 3373,
+        "physical_end_s": 0.1686,
+        "source": {
+          "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-explicit-native-20261206-r01\\speed_4p125\\C144",
+          "dt_s": 9.999999974752427e-07,
+          "trajectory_sha256": "827ecd2e3ddcaea66e5319edefd3f681163ba4a46980ab8d10f61dfe5c5ba571",
+          "native_receipt_sha256": "b65933ceaf401ca8eb99bc6ffe706f0a21b2d320e0d74610474be4412a7b4ec6",
+          "starter_sha256": "0f3add26229ec5e065b257ef3b6bf1ae7dcfa1f540aec787428ed43c0df35c9a",
+          "transmitted_torque_extrema_nm": [
+            -10.769045900360027,
+            11.92261310662102
+          ],
+          "archived_native_receipt_sha256": "9073882407eb5e5aec28e70c5a4e6eb3fff0fc049ddcacf9d5b4b7c0dbd8b655",
+          "archived_trajectory_sha256": "827ecd2e3ddcaea66e5319edefd3f681163ba4a46980ab8d10f61dfe5c5ba571",
+          "trajectory_matches_archive": true
+        },
+        "q4": {
+          "seconds": [
+            0.3125455002300441,
+            0.3063698001205921,
+            0.2885159000288695
+          ],
+          "median_seconds": 0.3063698001205921
+        },
+        "learned": {
+          "seconds": [
+            0.7199859002139419,
+            0.882398399990052,
+            0.7197354000527412
+          ],
+          "median_seconds": 0.7199859002139419
+        }
+      },
+      "gp_only": {
+        "observations_q": 3373,
+        "observations_v": 3373,
+        "physical_end_s": 0.1686,
+        "source": {
+          "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-retrain21-20261214-r01\\speed_4p125\\gp_only\\native",
+          "dt_s": 9.999999974752427e-07,
+          "trajectory_sha256": "ae18ae00b83e5dbd237bd773c8895e54a26fd1d2dc12b482029d893b82f4c422",
+          "native_receipt_sha256": "15bdbc41d4539229c2ff52977f5985855d6f42c2fcc09f3dbbe995b53c5b4622",
+          "starter_sha256": "b6b495a7ed6b0055e3133d6f47e5842b2ad7494b2d5e06d81422726f8e0d3000",
+          "transmitted_torque_extrema_nm": [
+            -11.504116561649942,
+            12.16905256347928
+          ]
+        },
+        "q4": {
+          "seconds": [
+            0.2681501000188291,
+            0.304580100113526,
+            0.2875698998104781
+          ],
+          "median_seconds": 0.2875698998104781
+        },
+        "learned": {
+          "seconds": [
+            0.7355591000523418,
+            0.7165544000454247,
+            0.8124015999492258
+          ],
+          "median_seconds": 0.7355591000523418
+        }
+      },
+      "gp_pd": {
+        "observations_q": 3373,
+        "observations_v": 3373,
+        "physical_end_s": 0.1686,
+        "source": {
+          "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-retrain21-20261214-r01\\speed_4p125\\gp_pd\\native",
+          "dt_s": 9.999999974752427e-07,
+          "trajectory_sha256": "2e9af3b3e9dd2d3c0a5a21ff1d30c1bd94bceed3367fc4ef51217182e51f02f6",
+          "native_receipt_sha256": "9a8a145e39e452af7f35bb59facdc2f5d86907119a7d631e22856928bf9ce378",
+          "starter_sha256": "ef470a75531f4df6192933a31657b7266a19233c0462db4c64c0c8393f415aa6",
+          "transmitted_torque_extrema_nm": [
+            -11.48303174497843,
+            12.130186666549488
+          ]
+        },
+        "q4": {
+          "seconds": [
+            0.3190937000326812,
+            0.2684706000145525,
+            0.29291590000502765
+          ],
+          "median_seconds": 0.29291590000502765
+        },
+        "learned": {
+          "seconds": [
+            0.7446284000761807,
+            0.7482084999792278,
+            0.8162696999497712
+          ],
+          "median_seconds": 0.7482084999792278
+        }
+      }
+    },
+    "speed_5p375": {
+      "raw_c144": {
+        "observations_q": 2677,
+        "observations_v": 2677,
+        "physical_end_s": 0.1338,
+        "source": {
+          "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144",
+          "dt_s": 9.999999974752427e-07,
+          "trajectory_sha256": "d44034f3178623106637db160529b2ee2f9db973355b2cc96543620b3a2ec193",
+          "native_receipt_sha256": "afafa8d879f27097a1765bd62bcb82c2c6ddfbf780e1c0d1cd0a43f373eed05b",
+          "starter_sha256": "aaec08a42ca30b82a2aca5d3c01ea73d175e6c7a99f61953f06b77e38fd6fcc4",
+          "transmitted_torque_extrema_nm": [
+            -22.396911738201286,
+            13.203643326987063
+          ]
+        },
+        "q4": {
+          "seconds": [
+            0.20302510005421937,
+            0.2634940000716597,
+            0.26787419989705086
+          ],
+          "median_seconds": 0.2634940000716597
+        },
+        "learned": {
+          "seconds": [
+            0.5887533000204712,
+            0.6125393998809159,
+            0.5252470998093486
+          ],
+          "median_seconds": 0.5887533000204712
+        }
+      },
+      "gp_only": {
+        "observations_q": 2677,
+        "observations_v": 2677,
+        "physical_end_s": 0.1338,
+        "source": {
+          "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-retrain21-20261214-r01\\speed_5p375\\gp_only\\native",
+          "dt_s": 9.999999974752427e-07,
+          "trajectory_sha256": "6b05c4f87775092f2f3e4197767caeb25e1cdbd44d7cbfd6a256c2533b3c5f2a",
+          "native_receipt_sha256": "c69efa5686310dfecef1f3c1b905fcb001c9071a3fd7f85d024a5afb8db80200",
+          "starter_sha256": "7ac2868df841b805d3ae1db7f51017ee08512d81b6937be4787c25f8f1a6b6d7",
+          "transmitted_torque_extrema_nm": [
+            -23.523844623256924,
+            13.4340529379752
+          ]
+        },
+        "q4": {
+          "seconds": [
+            0.2168918999377638,
+            0.23580310004763305,
+            0.2280425000935793
+          ],
+          "median_seconds": 0.2280425000935793
+        },
+        "learned": {
+          "seconds": [
+            0.5650325000751764,
+            0.5653195001650602,
+            0.5996687000151724
+          ],
+          "median_seconds": 0.5653195001650602
+        }
+      },
+      "gp_pd": {
+        "observations_q": 2677,
+        "observations_v": 2677,
+        "physical_end_s": 0.1338,
+        "source": {
+          "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-retrain21-20261214-r01\\speed_5p375\\gp_pd\\native",
+          "dt_s": 9.999999974752427e-07,
+          "trajectory_sha256": "c5bea2609e5b076dcb85471c427a55f3c938bb0378fad665aa5e5ca68d72051c",
+          "native_receipt_sha256": "63c5255ac5ac4d4342d164c6048f79a162bacf28de279812f2047b1104b9c01e",
+          "starter_sha256": "369c0adfe34c596b2bd84fdc3a4b76d09a2b7ed4a7e3ddd842dbfd54d40d8f2e",
+          "transmitted_torque_extrema_nm": [
+            -23.555803217075525,
+            13.433494170888848
+          ]
+        },
+        "q4": {
+          "seconds": [
+            0.2604719998780638,
+            0.32924579991959035,
+            0.2401823999825865
+          ],
+          "median_seconds": 0.2604719998780638
+        },
+        "learned": {
+          "seconds": [
+            0.6068078998941928,
+            0.5745830999221653,
+            0.5549349999055266
+          ],
+          "median_seconds": 0.5745830999221653
+        }
+      }
+    }
+  }
+}

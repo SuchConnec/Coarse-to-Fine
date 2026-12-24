@@ -39,7 +39,10 @@
 │   └── feedback/w01/              W01 的 GP 反馈、PD 稳定化、自主闭环源码
 ├── examples/
 │   ├── radioss/w01_preload_v02/   W01 弹性轮越障：粗网格模型 + 结果节选
-│   └── palp01/                    PALP01 偏心触探：11 帧样本 + 读取器
+│   ├── palp01/                    PALP01 偏心触探：11 帧样本 + 读取器
+│   ├── ejs01_star_joint/          EJS01 星形弹性关节：4.125/5.375 rad/s 留出四路完整运行档案
+│   └── padthr_c52_holdout/        PADTHR 双胶垫落地：18.25°/19.75° 留出、10 档训练时程、
+│                                  100 μs 力平衡、58–74 ms 几何诊断、接触卡与生成脚本
 └── docs/
     ├── DEPENDENCIES.md            依赖与版本说明
     ├── REPRODUCTION.md            算例复现说明

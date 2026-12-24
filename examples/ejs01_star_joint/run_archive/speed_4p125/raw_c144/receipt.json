@@ -1,0 +1,69 @@
+{
+  "case": "EJS01",
+  "status": "solved",
+  "physical_checks": {
+    "overall_clock": true,
+    "fixed_dt": true,
+    "finite": true,
+    "positive_jacobians": true,
+    "fixed_axes": true,
+    "rigid_jaws": true,
+    "commanded_input": true,
+    "initially_unloaded": true,
+    "bounded_overlap": true,
+    "output_angular_momentum": true,
+    "independent_flank_moments": true,
+    "native_energy_balance": true,
+    "contact_loads_both_hubs": true,
+    "output_carries_both_torque_directions": true,
+    "output_reverses": true
+  },
+  "cycles": 168700,
+  "requested_dt_s": 1e-06,
+  "actual_dt_s": 9.999999974752427e-07,
+  "actual_dt_range_s": [
+    9.999999974752427e-07,
+    9.999999974752427e-07
+  ],
+  "starter_seconds": 1.4282407001592219,
+  "engine_seconds": 136.01666899980046,
+  "engine_threads_requested": 1,
+  "rubber_elements": 144,
+  "rubber_nodes": 216,
+  "independent_insert": true,
+  "output_actual_inertia_z_kg_m2": 0.020010876581184,
+  "max_output_momentum_residual_nms": 1.1922925902071307e-05,
+  "max_contact_hub_moment_residual_nms": [
+    2.2351741790771484e-08,
+    2.2351741790771484e-08
+  ],
+  "torque_peak_nm": [
+    -10.769045900360027,
+    11.92261310662102
+  ],
+  "output_omega_range_rad_s": [
+    -5.0951690673828125,
+    7.0441155433654785
+  ],
+  "min_corner_jacobian_ratio": 0.9393408311982328,
+  "min_signed_flank_clearance_m": 3.0029258053116195e-05,
+  "initial_min_flank_clearance_m": 0.00019999999970945603,
+  "min_signed_root_clearance_m": 0.002095714170429123,
+  "initial_min_root_clearance_m": 0.0023624494529999995,
+  "max_tooth_overlap_m": 0.0,
+  "max_native_energy_residual_j": 6.346414011204615e-06,
+  "max_native_external_work_j": 0.5339897274971008,
+  "warning_ids": [
+    "1912"
+  ],
+  "source_hashes": {
+    "EJS01_0000.rad": "0f3add26229ec5e065b257ef3b6bf1ae7dcfa1f540aec787428ed43c0df35c9a",
+    "EJS01_0001.rad": "a8a8da26c37a5f6ad64dd59de7e735aafd074bda7b3aba26917d05e90d4234c0",
+    "EJS01T01": "c70c02e39d56bbcd4b8f7c90202ad5cbb57e204703a8549943de19e9efe37b4e",
+    "mesh.npz": "93eeaad37ec0d0af0f2bc7b387b3a873759d2876bc83dd947c5c19b854c6a239",
+    "trajectory.npz": "827ecd2e3ddcaea66e5319edefd3f681163ba4a46980ab8d10f61dfe5c5ba571"
+  },
+  "grid": "C144",
+  "drive_scale": 1.0,
+  "static_audit_sha256": "f922ed6f12447b6cc7533eacf75f6233d8448ed0d9da257ae410f6293bdf7bd9"
+}

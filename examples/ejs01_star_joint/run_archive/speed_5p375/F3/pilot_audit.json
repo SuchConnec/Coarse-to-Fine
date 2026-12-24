@@ -1,0 +1,36 @@
+{
+  "schema": "ejs01_fixed_travel_speed_audit_v1",
+  "status": "passed",
+  "native_receipt_sha256": "9668356657a9b46dc9286effccc0ed64677163d6eb8ae269a31de9eb0c295688",
+  "physical_checks": {
+    "overall_clock": true,
+    "fixed_dt": true,
+    "finite": true,
+    "positive_jacobians": true,
+    "fixed_axes": true,
+    "rigid_jaws": true,
+    "commanded_input": true,
+    "initially_unloaded": true,
+    "bounded_overlap": true,
+    "output_angular_momentum": true,
+    "independent_flank_moments": true,
+    "native_energy_balance": true,
+    "contact_loads_both_hubs": true,
+    "output_carries_both_torque_directions": true,
+    "output_reverses": true
+  },
+  "events_s": {
+    "forward_flank_engagement_s": 0.013000000000000001,
+    "reverse_flank_engagement_s": 0.0442,
+    "reverse_flank_dominance_s": 0.0442,
+    "net_negative_torque_s": 0.0442,
+    "input_rate_reversal_s": 0.05784987451720269,
+    "output_rate_reversal_s": 0.05799987333107026
+  },
+  "contact_threshold_nm": 0.4702832832767517,
+  "event_order_matches": true,
+  "torque_peak_nm": [
+    -23.514164163837584,
+    13.458602855887305
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "padthr-c52-compact-labels-v1",
+  "angle_deg": 18.75,
+  "role": "active",
+  "fine_sha256": "a9ae953b854b6f87b8804a222e32e59f356a4ff7097a8a0aa3c0dde2fad8b318",
+  "source": {
+    "nominal": {
+      "path": "nominal_2us.npz",
+      "sha256": "01fd075b56187132a821d0f7e9b5cf5186cf4a87e250354b441ea38eca3edc01"
+    },
+    "physical": {
+      "path": "physical_20us.npz",
+      "sha256": "53117e07d41a349fda4569b6fc4e8240877e686780dd96f5dddcc9b350214505"
+    },
+    "data_directory": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\training\\C52\\a18p75\\data",
+    "raw_geometry_path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\training\\C52\\a18p75\\coarse_raw\\model.npz",
+    "raw_geometry_sha256": "36012c58cc82f86f08f434526d4c623033054ea13f55d8c598293f3e8be2ef38"
+  },
+  "files": {
+    "labels": {
+      "path": "cases/case_004/labels.npz",
+      "sha256": "3c275d2046978e71a9b7fb83f72fc37d492f102c2c163de69ed542122036528e"
+    },
+    "geometry": {
+      "path": "cases/case_004/geometry.npz",
+      "sha256": "433583b6d5c9802c05f3769bb91ba8a567064d61f117abb6f503803a15c713da"
+    },
+    "report": {
+      "path": "cases/case_004/case_score.json",
+      "sha256": "672abe4b10a4caff000a6562310d0872b3a621a4c721385b5f7e8d80a7eed356"
+    },
+    "target": {
+      "path": "cases/case_004/target_receipt.json",
+      "sha256": "b3f9bc99b6e0b1a375bccb6a36c94d6a78f4d5ea094755d2668d99ee2c2832d1"
+    }
+  }
+}

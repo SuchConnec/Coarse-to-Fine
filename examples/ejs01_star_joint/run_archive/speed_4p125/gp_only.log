@@ -1,0 +1,6 @@
+4.125 rad/s gp: 168700 native steps, 84351 CLOAD knots
+native starter.log: 276.04 s
+native engine.log: 277.99 s
+native {'starter_seconds': 276.0375255999388, 'engine_seconds': 277.9906155000208, 'native_steps': 168699, 'terminal_time_s': 0.1686989963054657, 'native_xy_impulse_max_residual_ns': 1.4900210676405123e-08, 'balance_same_sample_nms': 1.2180970858659347e-05, 'native_angular_impulse_max_residual_nms': 1.219483480957055e-08, 'state_abscissa_max_fraction_of_calibrated_limit': 0.40211775340139866, 'integration_dt_s': 1e-06}
+native solved torque: [-11.504116561649942, 12.16905256347928] checks: {'overall_clock': True, 'fixed_dt': True, 'finite': True, 'positive_jacobians': True, 'fixed_axes': True, 'rigid_jaws': True, 'commanded_input': True, 'initially_unloaded': True, 'bounded_overlap': True, 'output_angular_momentum': True, 'independent_flank_moments': True, 'native_energy_balance': True, 'contact_loads_both_hubs': True, 'output_carries_both_torque_directions': True, 'output_reverses': True}
+4.125 rad/s gp: F:\Coarse-to-Fine\EJS01-fixed-stroke-speed-retrain21-20261214-r01\speed_4p125\gp_only\receipt.json

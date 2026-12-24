@@ -14,6 +14,10 @@
 | `final_score.json` | 10.7 KiB | 细解评分结果 |
 | `rollout_receipt.json` | 0.6 KiB | 粗网格推进回执 |
 
+### 训练时程（`training/`）
+
+`padthr-c52-compact-labels-v1` 的 10 档 TRAIN（18.00°–20.00°，229 MB）：每档 `labels.npz`（真修正力 `[37000,115]` + 细参考/原粗局部 `[3701,56,2]`）、`geometry.npz`、`metadata.json`、`target_receipt.json`、`case_score.json`，附 `dataset.json` 与 `layout.npz`。详见 `training/README.md`。
+
 ### 模型与评分
 
 - `model/`：`dataset_frozen.json`、`model_receipt.json`、`whole_angle_loo.json`

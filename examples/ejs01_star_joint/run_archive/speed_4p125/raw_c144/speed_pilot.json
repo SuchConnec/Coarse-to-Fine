@@ -1,0 +1,31 @@
+{
+  "peak_speed_rad_s": 4.125,
+  "rate_multiplier": 0.9166666666666666,
+  "phase_time_s": [
+    0.0,
+    0.03490909090909091,
+    0.04690909090909091,
+    0.10363636363636364,
+    0.11454545454545455,
+    0.14945454545454548,
+    0.1686
+  ],
+  "drive_stop_s": 0.14945454545454548,
+  "score_end_s": 0.1686,
+  "run_end_s": 0.1687,
+  "hold_score_end_s": 0.16845454545454547,
+  "schema": "ejs01_fixed_travel_speed_pilot_v1",
+  "grid": "C144",
+  "drive_scale": 1.0,
+  "requested_dt_s": 1e-06,
+  "exact_hold_duration_s": 0.01899999999999999,
+  "command_peak_absolute_rad": 0.1959844284081,
+  "command_table_peak_speed_rad_s": 4.125000000000555,
+  "material_source_sha256": "5c218855b1cd0a3eac84a32e828c792362aab60ef7321e85446f2b18fffbe774",
+  "input_sha256": {
+    "EJS01_0000.rad": "0f3add26229ec5e065b257ef3b6bf1ae7dcfa1f540aec787428ed43c0df35c9a",
+    "EJS01_0001.rad": "a8a8da26c37a5f6ad64dd59de7e735aafd074bda7b3aba26917d05e90d4234c0",
+    "mesh.npz": "93eeaad37ec0d0af0f2bc7b387b3a873759d2876bc83dd947c5c19b854c6a239"
+  },
+  "runner_sha256": "425398ef417dca976447f01894e34a8135655a3ceab5aeee1217cb7a0278c9b7"
+}

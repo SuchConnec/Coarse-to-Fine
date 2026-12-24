@@ -1,0 +1,127 @@
+{
+  "schema": "padthr-c52-compact-labels-v1",
+  "coarse_elements": 52,
+  "clocks": {
+    "end_s": 0.074,
+    "native_coarse_step_s": 4e-07,
+    "nominal_step_s": 2e-06,
+    "physical_sample_step_s": 2e-05,
+    "force_event_bin_s": 0.0001
+  },
+  "label_dtype": "<f8",
+  "layout": {
+    "path": "layout.npz",
+    "sha256": "b5ea69638d2a740276c553007b94f793f1ff566a74f0abae63d39ff3925e90d6"
+  },
+  "train": [
+    {
+      "angle_deg": 18.0,
+      "role": "seed",
+      "fine_sha256": "2649958d33bb3cbb43efd98d8d2ebf201b0ae656dac96dcfcf72fdcc852b6c36",
+      "metadata": {
+        "path": "cases/case_001/metadata.json",
+        "sha256": "ce0ee50140ae0c619272bd63fbfbcf274bee87096a5af06a10212277c52ce434"
+      }
+    },
+    {
+      "angle_deg": 18.3,
+      "role": "active",
+      "fine_sha256": "c9bf28fe0cc81b1b60fbc8b7db61de7ca72c95c3d8ad169972c3ca423e800253",
+      "metadata": {
+        "path": "cases/case_002/metadata.json",
+        "sha256": "23c72d1a0c1ff9029f8ff0a57cd01243e46b9b928b7aaea8d06d21de9b06b904"
+      }
+    },
+    {
+      "angle_deg": 18.5,
+      "role": "active",
+      "fine_sha256": "303e33e3e3a1bf41c2075ef458add06149593b7929a51bc8b69702ccdcb5e181",
+      "metadata": {
+        "path": "cases/case_003/metadata.json",
+        "sha256": "d80d4e70dc290e0c3782ef7e99c844a9769b92f2891a76136cd1e70ea8178c45"
+      }
+    },
+    {
+      "angle_deg": 18.75,
+      "role": "active",
+      "fine_sha256": "a9ae953b854b6f87b8804a222e32e59f356a4ff7097a8a0aa3c0dde2fad8b318",
+      "metadata": {
+        "path": "cases/case_004/metadata.json",
+        "sha256": "e9d6ed1ee089f14e6dd5bac96e23d3a164fc07bbf444cc085c7afa0fee3dfb16"
+      }
+    },
+    {
+      "angle_deg": 18.95,
+      "role": "active",
+      "fine_sha256": "7cd755e914fa2cb01e2dd3366b0512b0f66b71f8162169f48fcbd4a254fd7802",
+      "metadata": {
+        "path": "cases/case_005/metadata.json",
+        "sha256": "7b6402b76afd5ccd78803cfac0c54ad09367bf90daee262e9a5414d03b4bcdc2"
+      }
+    },
+    {
+      "angle_deg": 19.2,
+      "role": "active",
+      "fine_sha256": "01071c790fb8426bff2b5c268f339bc8920b2d89ba8406f3a6584bde18c04a47",
+      "metadata": {
+        "path": "cases/case_006/metadata.json",
+        "sha256": "9d640842953993b488aa5d63313c00414e89ba2fe4f665357cb5bebe61c2b631"
+      }
+    },
+    {
+      "angle_deg": 19.45,
+      "role": "active",
+      "fine_sha256": "43e986244dbde9b7739906d288973a371f26c2f3147af9c63bf3626788ad5385",
+      "metadata": {
+        "path": "cases/case_007/metadata.json",
+        "sha256": "660bf636b00b15cfb2a24fa37736382324da87b924da50529537e74d64cfc053"
+      }
+    },
+    {
+      "angle_deg": 19.7,
+      "role": "active",
+      "fine_sha256": "80c4723451f01b453c48697db4bf3bec9fb9577bf77b450b60f24a2cc5a3f686",
+      "metadata": {
+        "path": "cases/case_008/metadata.json",
+        "sha256": "422b22400e5c893109626d5a8357b65ed94cdc6ae4d36b2e5994fae0e3b43a50"
+      }
+    },
+    {
+      "angle_deg": 19.85,
+      "role": "active",
+      "fine_sha256": "7800c0301ee7a72da5c556a39c953ef2fc904a12b573c08ca5364ce85fe6911b",
+      "metadata": {
+        "path": "cases/case_009/metadata.json",
+        "sha256": "8cd25d0c58f06ee2f46b4ef763d6995c32e8b4dab9d6ce585d4c455e564746f4"
+      }
+    },
+    {
+      "angle_deg": 20.0,
+      "role": "seed",
+      "fine_sha256": "ea71cde65a8e1ad7de0c3263a74f84311c8e4eb230f99891286927426bd8a9cb",
+      "metadata": {
+        "path": "cases/case_010/metadata.json",
+        "sha256": "7cfcc795e1cdddca145876f4ad41e5617df7eb810e3dd9e5a8eaf1d7bc87b91a"
+      }
+    }
+  ],
+  "holdout_angles_deg": [
+    18.25,
+    19.75
+  ],
+  "development_angles_deg": [
+    19.0
+  ],
+  "source_manifest": {
+    "path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\dataset.json",
+    "sha256": "14c7779f10e1f28e39d310921573975884a376aa956956fabe2e975fe6f00690"
+  },
+  "labels": {
+    "nominal": "Global 2 us interval impulse in N s or N m s; force is impulse/effective duration.",
+    "reference": "F16 plate-frame XY q in m and v in m/s on a shared 20 us physical clock.",
+    "sampling": "Sample native position at T01 time and native velocity at T01 time minus half its actual integration step.",
+    "replay": "Sample Hermite position at the coarse native tick and the derivative at its preceding half step.",
+    "diagnostics": "Raw C52 plate-frame q and v are retained for leave-one-angle baseline scores.",
+    "geometry": "Geometry indices are zero-based. Force and fine material point ID arrays are one-based."
+  }
+}

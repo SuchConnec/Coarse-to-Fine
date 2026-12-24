@@ -1,0 +1,43 @@
+{
+  "schema": "ejs01_nested_coarse_v1",
+  "case": "EJS01",
+  "grid": "C144",
+  "drive_scale": 1.0,
+  "requested_dt_s": 1e-06,
+  "native_end_s": 0.1339,
+  "score_end_s": 0.1338,
+  "material": "NBR80",
+  "material_source_sha256": "5c218855b1cd0a3eac84a32e828c792362aab60ef7321e85446f2b18fffbe774",
+  "original_starter_path": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\elastic_joint_reversal_r01\\runs\\star_material_nbr80_r01\\C_rho1310\\EJS01_0000.rad",
+  "original_starter_sha256": "1f7f84e6e92767359526d3b5ff18fb2ad374974cb47f6665d2e9f7b59f029d74",
+  "static_audit": {
+    "checks": {
+      "same_exterior_boundary_edges": true,
+      "material_area_per_region_matches": true,
+      "corresponding_contact_and_rigid_geometry_exact": true,
+      "all_material_nodes_exact_F3": true,
+      "positive_corner_jacobians": true
+    },
+    "rubber_elements": 144,
+    "rubber_nodes": 216,
+    "interior_rubber_nodes": 72,
+    "correction_components": 433,
+    "region_area_m2": [
+      0.0005436804433046655,
+      0.00023148189904981993,
+      0.00023148189905784224,
+      0.00023148189905201,
+      0.00023148189905201,
+      0.00023148189905784221,
+      0.00023148189904981993
+    ],
+    "minimum_corner_jacobian_m2": 4.9217594478256115e-06,
+    "exact_F3_match_distance_m": 0.0
+  },
+  "source_module_sha256": "62fde3c7d235249810c3106420d84e3db913067112759df91cc521d48f825800",
+  "input_sha256": {
+    "EJS01_0000.rad": "aaec08a42ca30b82a2aca5d3c01ea73d175e6c7a99f61953f06b77e38fd6fcc4",
+    "EJS01_0001.rad": "b28255dbb463de494e9a0c74bf758a06335a4cc5a0d733108a862bdd203fc389",
+    "mesh.npz": "3188929e190fff2df5cd2abf7dee068824053cdcf4be41ff417dcf36fe3824ea"
+  }
+}

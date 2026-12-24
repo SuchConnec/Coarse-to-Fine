@@ -1,0 +1,30 @@
+{
+  "status": "frozen",
+  "model": {
+    "bytes": 8683,
+    "sha256": "7154ff8e0676603526c1428c3daa4b325c36ec0664e72e2d8a95c0fb30f39708"
+  },
+  "predictions": [
+    {
+      "case_id": "speed_4p125",
+      "split": "holdout",
+      "method": "gp",
+      "folder": "predictions/speed_4p125/gp",
+      "receipt": {
+        "bytes": 1845,
+        "sha256": "428bc17873bc4b9844c1867a378b10f040c3409210ffc266a8e073def93e09ac"
+      }
+    },
+    {
+      "case_id": "speed_5p375",
+      "split": "holdout",
+      "method": "gp",
+      "folder": "predictions/speed_5p375/gp",
+      "receipt": {
+        "bytes": 1838,
+        "sha256": "a99fcb4cce39aeae138b17dcb35f382c0ae10cea0bb8be0b185ce5f5d9416bad"
+      }
+    }
+  ],
+  "fit_seconds": 410.378173999954
+}

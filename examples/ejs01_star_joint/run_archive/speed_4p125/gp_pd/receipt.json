@@ -1,0 +1,65 @@
+{
+  "case": "EJS01",
+  "status": "solved",
+  "physical_checks": {
+    "overall_clock": true,
+    "fixed_dt": true,
+    "finite": true,
+    "positive_jacobians": true,
+    "fixed_axes": true,
+    "rigid_jaws": true,
+    "commanded_input": true,
+    "initially_unloaded": true,
+    "bounded_overlap": true,
+    "output_angular_momentum": true,
+    "independent_flank_moments": true,
+    "native_energy_balance": true,
+    "contact_loads_both_hubs": true,
+    "output_carries_both_torque_directions": true,
+    "output_reverses": true
+  },
+  "cycles": 168700,
+  "requested_dt_s": 1e-06,
+  "actual_dt_s": 9.999999974752427e-07,
+  "actual_dt_range_s": [
+    9.999999974752427e-07,
+    9.999999974752427e-07
+  ],
+  "starter_seconds": 533.681578699965,
+  "engine_seconds": 305.41452939994633,
+  "rubber_elements": 144,
+  "rubber_nodes": 216,
+  "independent_insert": true,
+  "output_actual_inertia_z_kg_m2": 0.020010876581184,
+  "max_output_momentum_residual_nms": 2.017731843727429e-05,
+  "max_contact_hub_moment_residual_nms": [
+    2.2351741790771484e-08,
+    1.862645149230957e-08
+  ],
+  "torque_peak_nm": [
+    -11.48303174497843,
+    12.130186666549488
+  ],
+  "output_omega_range_rad_s": [
+    -4.880985736846924,
+    7.136650085449219
+  ],
+  "min_corner_jacobian_ratio": 0.9307902662207748,
+  "min_signed_flank_clearance_m": 2.6522951108912292e-05,
+  "initial_min_flank_clearance_m": 0.00019999999970945603,
+  "min_signed_root_clearance_m": 0.002087902496889023,
+  "initial_min_root_clearance_m": 0.0023624494529999995,
+  "max_tooth_overlap_m": 0.0,
+  "max_native_energy_residual_j": 9.566225344315171e-06,
+  "max_native_external_work_j": 0.5498663783073425,
+  "warning_ids": [
+    "1912"
+  ],
+  "source_hashes": {
+    "EJS01_0000.rad": "ef470a75531f4df6192933a31657b7266a19233c0462db4c64c0c8393f415aa6",
+    "EJS01_0001.rad": "de36db8521125b366935c261a20bea69ac20a5dfa12730340892955e0302c879",
+    "EJS01T01": "a19a0bcc984728c62e6e38e87304d2be963be5d398d93c8c1ae2520276ec5421",
+    "mesh.npz": "93eeaad37ec0d0af0f2bc7b387b3a873759d2876bc83dd947c5c19b854c6a239",
+    "trajectory.npz": "2e9af3b3e9dd2d3c0a5a21ff1d30c1bd94bceed3367fc4ef51217182e51f02f6"
+  }
+}

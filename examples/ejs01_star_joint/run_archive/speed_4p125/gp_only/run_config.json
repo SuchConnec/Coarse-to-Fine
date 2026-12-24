@@ -1,0 +1,12 @@
+{
+  "mode": "gp",
+  "model": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-retrain21-20261214-r01\\fit21\\predictions\\speed_4p125\\gp",
+  "dt_s": 1e-06,
+  "nominal_period_s": 2e-06,
+  "phase_table_spacing_s": 2e-06,
+  "feedback_period_s": null,
+  "end_cycles": 168700,
+  "pulse_first": 0,
+  "pulse_last": 0,
+  "fine_state_read_in_solver": false
+}

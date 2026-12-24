@@ -1,0 +1,28 @@
+{
+  "load_clock_offset_steps": -1,
+  "column_indices": [
+    258,
+    259,
+    432
+  ],
+  "predicted_pulse_impulse_relative_errors": [
+    1.208022966006005e-06,
+    1.208022966006005e-06,
+    2.1016273739899393e-06
+  ],
+  "inverse_impulse_relative_errors": [
+    2.7298514956676775e-08,
+    6.700283989762345e-08,
+    0.0
+  ],
+  "actual_dt_s": 1e-06,
+  "inverse_displacement_max_error": 4.546081986198233e-13,
+  "timings": {
+    "starter_seconds": 2.08124059997499,
+    "engine_seconds": 0.8073926998768002
+  },
+  "inverse_timings": {
+    "starter_seconds": 2.0351706999354064,
+    "engine_seconds": 0.6296484000049531
+  }
+}

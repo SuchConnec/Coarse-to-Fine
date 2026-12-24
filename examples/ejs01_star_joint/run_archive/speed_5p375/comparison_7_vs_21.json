@@ -1,0 +1,671 @@
+{
+  "schema": "ejs01-fixed-stroke-speed-retraining-change-v1",
+  "case_id": "speed_5p375",
+  "split": "holdout",
+  "peak_speed_rad_s": 5.375,
+  "reference": "F3",
+  "common_interior_nodes": 72,
+  "frame": "Area-weighted rigid motion removed at common interior rubber nodes",
+  "alignment": "Linear interpolation on original physical clocks without time shifts",
+  "windows_s": {
+    "full": [
+      0.0,
+      0.1338
+    ],
+    "around_flank_swap": [
+      0.039200000000000006,
+      0.054200000000000005
+    ],
+    "reversal": [
+      0.036,
+      0.08790697674418604
+    ],
+    "hold": [
+      0.11469767441860466,
+      0.13369767441860464
+    ]
+  },
+  "source_trajectories_sha256": {
+    "raw_c144": "d44034f3178623106637db160529b2ee2f9db973355b2cc96543620b3a2ec193",
+    "f3": "f7fafbfe045dff3db499de50158755366ba67befdeb787f5375ee0738b7a7797"
+  },
+  "windows": {
+    "full": {
+      "gp_only": {
+        "transmitted_torque_nm": {
+          "window_s": [
+            0.0001,
+            0.13369999999999999
+          ],
+          "samples": 669,
+          "reference_rms": 8.446722203801894,
+          "raw_rms_vs_f3": 0.5984003946933634,
+          "rms_vs_f3_7_donors": 0.21214942721165067,
+          "rms_vs_f3_21_donors": 0.1078121460962014,
+          "rms_decrease": 0.10433728111544927,
+          "reduction_vs_7_donors_percent": 49.181033617101065,
+          "reduction_vs_raw_7_donors_percent": 64.54724477239662,
+          "reduction_vs_raw_21_donors_percent": 81.9832762390728
+        },
+        "output_angle_rad": {
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "samples": 2677,
+          "reference_rms": 0.11967249059168406,
+          "raw_rms_vs_f3": 0.0018500084666857452,
+          "rms_vs_f3_7_donors": 0.00010875772524315378,
+          "rms_vs_f3_21_donors": 4.397448965301392e-05,
+          "rms_decrease": 6.478323559013986e-05,
+          "reduction_vs_7_donors_percent": 59.56655993429572,
+          "reduction_vs_raw_7_donors_percent": 94.12123094560798,
+          "reduction_vs_raw_21_donors_percent": 97.62301143779123
+        },
+        "output_omega_rad_s": {
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "samples": 2677,
+          "reference_rms": 5.5646640166725305,
+          "raw_rms_vs_f3": 0.2149762132590448,
+          "rms_vs_f3_7_donors": 0.013547103036747445,
+          "rms_vs_f3_21_donors": 0.004793796491593669,
+          "rms_decrease": 0.008753306545153775,
+          "reduction_vs_7_donors_percent": 64.61386261999951,
+          "reduction_vs_raw_7_donors_percent": 93.69832465119138,
+          "reduction_vs_raw_21_donors_percent": 97.77008050382896
+        },
+        "rubber_displacement_m": {
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "samples": 2677,
+          "reference_rms": 0.0003965498864456559,
+          "raw_rms_vs_f3": 5.1414776864924155e-05,
+          "rms_vs_f3_7_donors": 1.247338375194577e-05,
+          "rms_vs_f3_21_donors": 7.72643868146862e-06,
+          "rms_decrease": 4.746945070477151e-06,
+          "reduction_vs_7_donors_percent": 38.05659446448648,
+          "reduction_vs_raw_7_donors_percent": 75.73969097499813,
+          "reduction_vs_raw_21_donors_percent": 84.9723383964743
+        },
+        "rubber_speed_m_s": {
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "samples": 2677,
+          "reference_rms": 0.06313336652619968,
+          "raw_rms_vs_f3": 0.04998117069721592,
+          "rms_vs_f3_7_donors": 0.06342916739512677,
+          "rms_vs_f3_21_donors": 0.038279837077573875,
+          "rms_decrease": 0.025149330317552898,
+          "reduction_vs_7_donors_percent": 39.64947255398643,
+          "reduction_vs_raw_7_donors_percent": -26.90612586763588,
+          "reduction_vs_raw_21_donors_percent": 23.41148367757989
+        }
+      },
+      "gp_pd": {
+        "transmitted_torque_nm": {
+          "window_s": [
+            0.0001,
+            0.13369999999999999
+          ],
+          "samples": 669,
+          "reference_rms": 8.446722203801894,
+          "raw_rms_vs_f3": 0.5984003946933634,
+          "rms_vs_f3_7_donors": 0.1928082416758586,
+          "rms_vs_f3_21_donors": 0.11342141790078573,
+          "rms_decrease": 0.07938682377507288,
+          "reduction_vs_7_donors_percent": 41.173978396906286,
+          "reduction_vs_raw_7_donors_percent": 67.77939262980286,
+          "reduction_vs_raw_21_donors_percent": 81.04589854775982
+        },
+        "output_angle_rad": {
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "samples": 2677,
+          "reference_rms": 0.11967249059168406,
+          "raw_rms_vs_f3": 0.0018500084666857452,
+          "rms_vs_f3_7_donors": 0.00017753232967820847,
+          "rms_vs_f3_21_donors": 8.042376317790073e-05,
+          "rms_decrease": 9.710856650030774e-05,
+          "reduction_vs_7_donors_percent": 54.699088710391386,
+          "reduction_vs_raw_7_donors_percent": 90.40370177352463,
+          "reduction_vs_raw_21_donors_percent": 95.6527894533381
+        },
+        "output_omega_rad_s": {
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "samples": 2677,
+          "reference_rms": 5.5646640166725305,
+          "raw_rms_vs_f3": 0.2149762132590448,
+          "rms_vs_f3_7_donors": 0.021407767962712113,
+          "rms_vs_f3_21_donors": 0.013536502749214484,
+          "rms_decrease": 0.007871265213497628,
+          "reduction_vs_7_donors_percent": 36.76826667407709,
+          "reduction_vs_raw_7_donors_percent": 90.04179688619043,
+          "reduction_vs_raw_21_donors_percent": 93.70325556302218
+        },
+        "rubber_displacement_m": {
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "samples": 2677,
+          "reference_rms": 0.0003965498864456559,
+          "raw_rms_vs_f3": 5.1414776864924155e-05,
+          "rms_vs_f3_7_donors": 1.0459769602905527e-05,
+          "rms_vs_f3_21_donors": 8.30980441294379e-06,
+          "rms_decrease": 2.149965189961737e-06,
+          "reduction_vs_7_donors_percent": 20.554613261887877,
+          "reduction_vs_raw_7_donors_percent": 79.65610231007085,
+          "reduction_vs_raw_21_donors_percent": 83.83771180262994
+        },
+        "rubber_speed_m_s": {
+          "window_s": [
+            0.0,
+            0.1338
+          ],
+          "samples": 2677,
+          "reference_rms": 0.06313336652619968,
+          "raw_rms_vs_f3": 0.04998117069721592,
+          "rms_vs_f3_7_donors": 0.050211582081037244,
+          "rms_vs_f3_21_donors": 0.040570728969115614,
+          "rms_decrease": 0.00964085311192163,
+          "reduction_vs_7_donors_percent": 19.200456771830265,
+          "reduction_vs_raw_7_donors_percent": -0.4609963724482302,
+          "reduction_vs_raw_21_donors_percent": 18.82797380859367
+        }
+      }
+    },
+    "around_flank_swap": {
+      "gp_only": {
+        "transmitted_torque_nm": {
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "samples": 77,
+          "reference_rms": 10.086785914030024,
+          "raw_rms_vs_f3": 0.637677306978008,
+          "rms_vs_f3_7_donors": 0.22355079886542725,
+          "rms_vs_f3_21_donors": 0.034878135685267785,
+          "rms_decrease": 0.18867266318015946,
+          "reduction_vs_7_donors_percent": 84.3981162839576,
+          "reduction_vs_raw_7_donors_percent": 64.94295838676646,
+          "reduction_vs_raw_21_donors_percent": 94.53044113321872
+        },
+        "output_angle_rad": {
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "samples": 302,
+          "reference_rms": 0.1996839840982333,
+          "raw_rms_vs_f3": 0.001295299038847769,
+          "rms_vs_f3_7_donors": 3.131192967277019e-05,
+          "rms_vs_f3_21_donors": 5.451976445977504e-05,
+          "rms_decrease": -2.3207834787004852e-05,
+          "reduction_vs_7_donors_percent": -74.11818763500575,
+          "reduction_vs_raw_7_donors_percent": 97.58264858278413,
+          "reduction_vs_raw_21_donors_percent": 95.79095152357459
+        },
+        "output_omega_rad_s": {
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "samples": 302,
+          "reference_rms": 8.498017146358675,
+          "raw_rms_vs_f3": 0.24599297230291473,
+          "rms_vs_f3_7_donors": 0.00457561317671935,
+          "rms_vs_f3_21_donors": 0.004073700388188244,
+          "rms_decrease": 0.000501912788531106,
+          "reduction_vs_7_donors_percent": 10.969301143829869,
+          "reduction_vs_raw_7_donors_percent": 98.1399415056927,
+          "reduction_vs_raw_21_donors_percent": 98.34397692338466
+        },
+        "rubber_displacement_m": {
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "samples": 302,
+          "reference_rms": 0.00042341227405710174,
+          "raw_rms_vs_f3": 3.739232756719028e-05,
+          "rms_vs_f3_7_donors": 1.2308707903768903e-05,
+          "rms_vs_f3_21_donors": 2.624921889989631e-06,
+          "rms_decrease": 9.683786013779273e-06,
+          "reduction_vs_7_donors_percent": 78.6742693830123,
+          "reduction_vs_raw_7_donors_percent": 67.08226338237067,
+          "reduction_vs_raw_21_donors_percent": 92.98005216371484
+        },
+        "rubber_speed_m_s": {
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "samples": 302,
+          "reference_rms": 0.08832590635302073,
+          "raw_rms_vs_f3": 0.05882235174732345,
+          "rms_vs_f3_7_donors": 0.06408690048352644,
+          "rms_vs_f3_21_donors": 0.015674453670972612,
+          "rms_decrease": 0.04841244681255383,
+          "reduction_vs_7_donors_percent": 75.5418758705584,
+          "reduction_vs_raw_7_donors_percent": -8.949912031428674,
+          "reduction_vs_raw_21_donors_percent": 73.35289527643573
+        }
+      },
+      "gp_pd": {
+        "transmitted_torque_nm": {
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "samples": 77,
+          "reference_rms": 10.086785914030024,
+          "raw_rms_vs_f3": 0.637677306978008,
+          "rms_vs_f3_7_donors": 0.1970481913905069,
+          "rms_vs_f3_21_donors": 0.07111715828812126,
+          "rms_decrease": 0.12593103310238563,
+          "reduction_vs_7_donors_percent": 63.90874852173475,
+          "reduction_vs_raw_7_donors_percent": 69.09907421289141,
+          "reduction_vs_raw_21_donors_percent": 88.84746916506252
+        },
+        "output_angle_rad": {
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "samples": 302,
+          "reference_rms": 0.1996839840982333,
+          "raw_rms_vs_f3": 0.001295299038847769,
+          "rms_vs_f3_7_donors": 0.00015250741507705698,
+          "rms_vs_f3_21_donors": 0.00023202683175617593,
+          "rms_decrease": -7.951941667911895e-05,
+          "reduction_vs_7_donors_percent": -52.14134449721046,
+          "reduction_vs_raw_7_donors_percent": 88.22608444049185,
+          "reduction_vs_raw_21_donors_percent": 82.08700656779804
+        },
+        "output_omega_rad_s": {
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "samples": 302,
+          "reference_rms": 8.498017146358675,
+          "raw_rms_vs_f3": 0.24599297230291473,
+          "rms_vs_f3_7_donors": 0.024586854725457477,
+          "rms_vs_f3_21_donors": 0.032888912521677215,
+          "rms_decrease": -0.008302057796219738,
+          "reduction_vs_7_donors_percent": -33.766245780204265,
+          "reduction_vs_raw_7_donors_percent": 90.00505807329272,
+          "reduction_vs_raw_21_donors_percent": 86.63014141673204
+        },
+        "rubber_displacement_m": {
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "samples": 302,
+          "reference_rms": 0.00042341227405710174,
+          "raw_rms_vs_f3": 3.739232756719028e-05,
+          "rms_vs_f3_7_donors": 1.086666960823501e-05,
+          "rms_vs_f3_21_donors": 2.7511319641603515e-06,
+          "rms_decrease": 8.11553764407466e-06,
+          "reduction_vs_7_donors_percent": 74.68284153890646,
+          "reduction_vs_raw_7_donors_percent": 70.93877189455861,
+          "reduction_vs_raw_21_donors_percent": 92.64252282980556
+        },
+        "rubber_speed_m_s": {
+          "window_s": [
+            0.039200000000000006,
+            0.054200000000000005
+          ],
+          "samples": 302,
+          "reference_rms": 0.08832590635302073,
+          "raw_rms_vs_f3": 0.05882235174732345,
+          "rms_vs_f3_7_donors": 0.05366331360374823,
+          "rms_vs_f3_21_donors": 0.014161078435103783,
+          "rms_decrease": 0.03950223516864444,
+          "reduction_vs_7_donors_percent": 73.61124857165981,
+          "reduction_vs_raw_7_donors_percent": 8.77054043288904,
+          "reduction_vs_raw_21_donors_percent": 75.92568468541698
+        }
+      }
+    },
+    "reversal": {
+      "gp_only": {
+        "transmitted_torque_nm": {
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "samples": 262,
+          "reference_rms": 11.094037386968882,
+          "raw_rms_vs_f3": 0.7765462082041078,
+          "rms_vs_f3_7_donors": 0.3176756483770582,
+          "rms_vs_f3_21_donors": 0.16345764932319112,
+          "rms_decrease": 0.15421799905386707,
+          "reduction_vs_7_donors_percent": 48.54574149505516,
+          "reduction_vs_raw_7_donors_percent": 59.09121118346119,
+          "reduction_vs_raw_21_donors_percent": 78.95068605109617
+        },
+        "output_angle_rad": {
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "samples": 1040,
+          "reference_rms": 0.18966644309378058,
+          "raw_rms_vs_f3": 0.002282186869852975,
+          "rms_vs_f3_7_donors": 7.188553059367267e-05,
+          "rms_vs_f3_21_donors": 5.06617554168215e-05,
+          "rms_decrease": 2.1223775176851172e-05,
+          "reduction_vs_7_donors_percent": 29.52440498327389,
+          "reduction_vs_raw_7_donors_percent": 96.85014704346696,
+          "reduction_vs_raw_21_donors_percent": 97.7801223867314
+        },
+        "output_omega_rad_s": {
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "samples": 1040,
+          "reference_rms": 7.736507181375923,
+          "raw_rms_vs_f3": 0.2900147899773143,
+          "rms_vs_f3_7_donors": 0.007529979733854742,
+          "rms_vs_f3_21_donors": 0.004597567425135627,
+          "rms_decrease": 0.002932412308719115,
+          "reduction_vs_7_donors_percent": 38.94316335985617,
+          "reduction_vs_raw_7_donors_percent": 97.40358768101318,
+          "reduction_vs_raw_21_donors_percent": 98.41471277189164
+        },
+        "rubber_displacement_m": {
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "samples": 1040,
+          "reference_rms": 0.0005041788543354667,
+          "raw_rms_vs_f3": 6.395760187280872e-05,
+          "rms_vs_f3_7_donors": 1.870005040472224e-05,
+          "rms_vs_f3_21_donors": 1.1820879304814757e-05,
+          "rms_decrease": 6.879171099907483e-06,
+          "reduction_vs_7_donors_percent": 36.78691207254884,
+          "reduction_vs_raw_7_donors_percent": 70.7618017918954,
+          "reduction_vs_raw_21_donors_percent": 81.5176320583084
+        },
+        "rubber_speed_m_s": {
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "samples": 1040,
+          "reference_rms": 0.0895870639460213,
+          "raw_rms_vs_f3": 0.07325822098549249,
+          "rms_vs_f3_7_donors": 0.09537667545889456,
+          "rms_vs_f3_21_donors": 0.058808341543572486,
+          "rms_decrease": 0.03656833391532207,
+          "reduction_vs_7_donors_percent": 38.340960973296134,
+          "reduction_vs_raw_7_donors_percent": -30.19245372854773,
+          "reduction_vs_raw_21_donors_percent": 19.72458414569138
+        }
+      },
+      "gp_pd": {
+        "transmitted_torque_nm": {
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "samples": 262,
+          "reference_rms": 11.094037386968882,
+          "raw_rms_vs_f3": 0.7765462082041078,
+          "rms_vs_f3_7_donors": 0.278312411764209,
+          "rms_vs_f3_21_donors": 0.173178766703954,
+          "rms_decrease": 0.10513364506025502,
+          "reduction_vs_7_donors_percent": 37.77540656337168,
+          "reduction_vs_raw_7_donors_percent": 64.16022526105012,
+          "reduction_vs_raw_21_donors_percent": 77.69884588008502
+        },
+        "output_angle_rad": {
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "samples": 1040,
+          "reference_rms": 0.18966644309378058,
+          "raw_rms_vs_f3": 0.002282186869852975,
+          "rms_vs_f3_7_donors": 0.00018353031275533468,
+          "rms_vs_f3_21_donors": 0.00012627379569081338,
+          "rms_decrease": 5.7256517064521294e-05,
+          "reduction_vs_7_donors_percent": 31.19730806586174,
+          "reduction_vs_raw_7_donors_percent": 91.95813825853979,
+          "reduction_vs_raw_21_donors_percent": 94.4669826402538
+        },
+        "output_omega_rad_s": {
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "samples": 1040,
+          "reference_rms": 7.736507181375923,
+          "raw_rms_vs_f3": 0.2900147899773143,
+          "rms_vs_f3_7_donors": 0.02690803978970171,
+          "rms_vs_f3_21_donors": 0.021269208320305277,
+          "rms_decrease": 0.005638831469396432,
+          "reduction_vs_7_donors_percent": 20.95593552509364,
+          "reduction_vs_raw_7_donors_percent": 90.7218387752547,
+          "reduction_vs_raw_21_donors_percent": 92.66616425942655
+        },
+        "rubber_displacement_m": {
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "samples": 1040,
+          "reference_rms": 0.0005041788543354667,
+          "raw_rms_vs_f3": 6.395760187280872e-05,
+          "rms_vs_f3_7_donors": 1.5162641414629719e-05,
+          "rms_vs_f3_21_donors": 1.2771545825111092e-05,
+          "rms_decrease": 2.391095589518627e-06,
+          "reduction_vs_7_donors_percent": 15.769650710143235,
+          "reduction_vs_raw_7_donors_percent": 76.2926673755164,
+          "reduction_vs_raw_21_donors_percent": 80.0312309230893
+        },
+        "rubber_speed_m_s": {
+          "window_s": [
+            0.036,
+            0.08790697674418604
+          ],
+          "samples": 1040,
+          "reference_rms": 0.0895870639460213,
+          "raw_rms_vs_f3": 0.07325822098549249,
+          "rms_vs_f3_7_donors": 0.07450743130686532,
+          "rms_vs_f3_21_donors": 0.06264425614372386,
+          "rms_decrease": 0.011863175163141462,
+          "reduction_vs_7_donors_percent": 15.92213683260928,
+          "reduction_vs_raw_7_donors_percent": -1.7052152025643919,
+          "reduction_vs_raw_21_donors_percent": 14.488428327887648
+        }
+      }
+    },
+    "hold": {
+      "gp_only": {
+        "transmitted_torque_nm": {
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "samples": 97,
+          "reference_rms": 0.7115658245012806,
+          "raw_rms_vs_f3": 0.1924179635598937,
+          "rms_vs_f3_7_donors": 0.019160481322455552,
+          "rms_vs_f3_21_donors": 0.010666027077816762,
+          "rms_decrease": 0.00849445424463879,
+          "reduction_vs_7_donors_percent": 44.333198637779134,
+          "reduction_vs_raw_7_donors_percent": 90.04225958534714,
+          "reduction_vs_raw_21_donors_percent": 94.4568444232096
+        },
+        "output_angle_rad": {
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "samples": 382,
+          "reference_rms": 0.009215804774396744,
+          "raw_rms_vs_f3": 0.0006544089955367792,
+          "rms_vs_f3_7_donors": 0.00019474494355855334,
+          "rms_vs_f3_21_donors": 6.46040766981872e-05,
+          "rms_decrease": 0.00013014086686036615,
+          "reduction_vs_7_donors_percent": 66.82631368102099,
+          "reduction_vs_raw_7_donors_percent": 70.24109618193532,
+          "reduction_vs_raw_21_donors_percent": 90.12787459542857
+        },
+        "output_omega_rad_s": {
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "samples": 382,
+          "reference_rms": 1.5424731177097752,
+          "raw_rms_vs_f3": 0.11452852060892392,
+          "rms_vs_f3_7_donors": 0.023806208934823582,
+          "rms_vs_f3_21_donors": 0.006278073648468047,
+          "rms_decrease": 0.017528135286355537,
+          "reduction_vs_7_donors_percent": 73.62841910000833,
+          "reduction_vs_raw_7_donors_percent": 79.21372876533198,
+          "reduction_vs_raw_21_donors_percent": 94.51833166525783
+        },
+        "rubber_displacement_m": {
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "samples": 382,
+          "reference_rms": 6.978556883481411e-05,
+          "raw_rms_vs_f3": 1.2871838081394594e-05,
+          "rms_vs_f3_7_donors": 1.887655386468656e-06,
+          "rms_vs_f3_21_donors": 1.1747550308609735e-06,
+          "rms_decrease": 7.129003556076825e-07,
+          "reduction_vs_7_donors_percent": 37.76644618069539,
+          "reduction_vs_raw_7_donors_percent": 85.33499742202989,
+          "reduction_vs_raw_21_donors_percent": 90.87344772803657
+        },
+        "rubber_speed_m_s": {
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "samples": 382,
+          "reference_rms": 0.012786937381700567,
+          "raw_rms_vs_f3": 0.008334856641698207,
+          "rms_vs_f3_7_donors": 0.005447904994632042,
+          "rms_vs_f3_21_donors": 0.0038045806185001965,
+          "rms_decrease": 0.0016433243761318451,
+          "reduction_vs_7_donors_percent": 30.164336157679948,
+          "reduction_vs_raw_7_donors_percent": 34.637088208849576,
+          "reduction_vs_raw_21_donors_percent": 54.35337664398001
+        }
+      },
+      "gp_pd": {
+        "transmitted_torque_nm": {
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "samples": 97,
+          "reference_rms": 0.7115658245012806,
+          "raw_rms_vs_f3": 0.1924179635598937,
+          "rms_vs_f3_7_donors": 0.03520901219865697,
+          "rms_vs_f3_21_donors": 0.007530384154299113,
+          "rms_decrease": 0.027678628044357858,
+          "reduction_vs_7_donors_percent": 78.61233904600608,
+          "reduction_vs_raw_7_donors_percent": 81.70180603345929,
+          "reduction_vs_raw_21_donors_percent": 96.0864443137321
+        },
+        "output_angle_rad": {
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "samples": 382,
+          "reference_rms": 0.009215804774396744,
+          "raw_rms_vs_f3": 0.0006544089955367792,
+          "rms_vs_f3_7_donors": 0.00034220265871160534,
+          "rms_vs_f3_21_donors": 2.4446058211303995e-05,
+          "rms_decrease": 0.0003177566005003013,
+          "reduction_vs_7_donors_percent": 92.85626292228602,
+          "reduction_vs_raw_7_donors_percent": 47.7081364948363,
+          "reduction_vs_raw_21_donors_percent": 96.26440675815402
+        },
+        "output_omega_rad_s": {
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "samples": 382,
+          "reference_rms": 1.5424731177097752,
+          "raw_rms_vs_f3": 0.11452852060892392,
+          "rms_vs_f3_7_donors": 0.025147548723743095,
+          "rms_vs_f3_21_donors": 0.0016010930540930014,
+          "rms_decrease": 0.023546455669650093,
+          "reduction_vs_7_donors_percent": 93.63320428690002,
+          "reduction_vs_raw_7_donors_percent": 78.04254469538338,
+          "reduction_vs_raw_21_donors_percent": 98.60201367695983
+        },
+        "rubber_displacement_m": {
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "samples": 382,
+          "reference_rms": 6.978556883481411e-05,
+          "raw_rms_vs_f3": 1.2871838081394594e-05,
+          "rms_vs_f3_7_donors": 5.962034728481814e-06,
+          "rms_vs_f3_21_donors": 1.742228027895146e-06,
+          "rms_decrease": 4.219806700586668e-06,
+          "reduction_vs_7_donors_percent": 70.77796243667989,
+          "reduction_vs_raw_7_donors_percent": 53.681558991178214,
+          "reduction_vs_raw_21_donors_percent": 86.46480776965782
+        },
+        "rubber_speed_m_s": {
+          "window_s": [
+            0.11469767441860466,
+            0.13369767441860464
+          ],
+          "samples": 382,
+          "reference_rms": 0.012786937381700567,
+          "raw_rms_vs_f3": 0.008334856641698207,
+          "rms_vs_f3_7_donors": 0.006505419211438201,
+          "rms_vs_f3_21_donors": 0.0036142913791927583,
+          "rms_decrease": 0.002891127832245443,
+          "reduction_vs_7_donors_percent": 44.44183746317372,
+          "reduction_vs_raw_7_donors_percent": 21.949236908377845,
+          "reduction_vs_raw_21_donors_percent": 56.63643018032335
+        }
+      }
+    }
+  },
+  "definition": "100 * (1 - new RMS / baseline RMS); negative means error increased",
+  "sources": {
+    "7_donors": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-paired-native-20261203-r01\\speed_5p375\\comparison.json",
+      "bytes": 59485,
+      "sha256": "2d8509f7f18109b51a9fe8324d46e51c025734752b7c04bee44b7647c31a1bef"
+    },
+    "21_donors": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-retrain21-20261214-r01\\speed_5p375\\comparison.json",
+      "bytes": 28143,
+      "sha256": "be3705b079e671664fdabea5b0a55870bf4a0a700f533f41e9ec23811c2e77da"
+    }
+  }
+}

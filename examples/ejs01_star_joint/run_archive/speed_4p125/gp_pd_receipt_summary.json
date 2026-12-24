@@ -1,0 +1,60 @@
+{
+  "schema": "ejs01-c144-fixed-stroke-speed-native-gp-v1",
+  "phase": "completed",
+  "mode": "gp-pd",
+  "grid": "C144",
+  "peak_speed_rad_s": 4.125,
+  "case_id": "speed_4p125",
+  "split": "holdout",
+  "prediction": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-retrain21-20261214-r01\\fit21\\predictions\\speed_4p125\\gp\\prediction.json",
+    "bytes": 1845,
+    "sha256": "428bc17873bc4b9844c1867a378b10f040c3409210ffc266a8e073def93e09ac"
+  },
+  "shared_nominal_impulse": {
+    "bytes": 292191992,
+    "sha256": "a57f59236d2255b0d341dc6dbf7d347e05644e73a77567ab025032e4f5e776aa"
+  },
+  "coarse_receipt": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p125\\C144\\receipt.json",
+    "bytes": 2398,
+    "sha256": "9073882407eb5e5aec28e70c5a4e6eb3fff0fc049ddcacf9d5b4b7c0dbd8b655"
+  },
+  "native_protocol": {
+    "mode": "gp-pd",
+    "model": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-retrain21-20261214-r01\\fit21\\predictions\\speed_4p125\\gp",
+    "dt_s": 1e-06,
+    "nominal_period_s": 2e-06,
+    "phase_table_spacing_s": 1e-06,
+    "feedback_period_s": 1e-06,
+    "end_cycles": 168700,
+    "pulse_first": 0,
+    "pulse_last": 0,
+    "fine_state_read_in_solver": false
+  },
+  "exact_hold_score_end_s": 0.16845454545454547,
+  "pd_gains": [
+    400000000.0,
+    32000.0
+  ],
+  "solver_source": {
+    "replay_fixed_stroke_speed_gp.py": "e3640b1f36745df6c902ad45596b3f48cb941b710d2e430e47ab6e3d90cacc56",
+    "oracle_probe.py": "bae7d4adc0351a0a8f1f13b4e53acd193bbd831d30c904e2d91fdac12f30b541",
+    "gp_reference_feedback.py": "3ccf9821479012fa5ddd06acc64f78fa9d6e9235a03ef07c1bb85254912e2233",
+    "gp_native_feedback_probe.py": "0f2e04e58a04b28a79b535e9805c1dd864b111c9a20d6860d29ea491cb0df5ee"
+  },
+  "timing": {
+    "starter_seconds": 533.681578699965,
+    "engine_seconds": 305.41452939994633
+  },
+  "native_receipt": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-retrain21-20261214-r01\\speed_4p125\\gp_pd\\native\\receipt.json",
+    "bytes": 2222,
+    "sha256": "9a8a145e39e452af7f35bb59facdc2f5d86907119a7d631e22856928bf9ce378"
+  },
+  "force_audit": {
+    "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-retrain21-20261214-r01\\speed_4p125\\gp_pd\\native\\feedback_audit.json",
+    "bytes": 4831,
+    "sha256": "1e8580a3e982b712bd7364224a3f124bf860e3c4fd87a8ca874fb37e72547bbd"
+  }
+}

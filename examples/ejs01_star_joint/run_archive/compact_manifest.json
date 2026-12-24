@@ -1,0 +1,102 @@
+{
+  "schema": "ejs01-fixed-stroke-speed-compact-campaign-v1",
+  "training_data_spec": "gp-training-data-v1",
+  "parameter": {
+    "name": "peak_command_speed",
+    "unit": "rad/s",
+    "domain": [
+      4.0,
+      5.5
+    ]
+  },
+  "fixed": {
+    "drive_scale": 1.0,
+    "material": "NBR80",
+    "hold_duration_s": 0.019,
+    "coarse_grid": "C144",
+    "fine_grid": "F3"
+  },
+  "fine_threads": 4,
+  "cases": [
+    {
+      "case_id": "speed_4p00",
+      "peak_command_rad_s": 4.0,
+      "split": "train",
+      "keep_evaluation": false,
+      "keep_native": true,
+      "prior_source": null
+    },
+    {
+      "case_id": "speed_5p25",
+      "peak_command_rad_s": 5.25,
+      "split": "train",
+      "keep_evaluation": false,
+      "keep_native": true,
+      "prior_source": null
+    },
+    {
+      "case_id": "speed_5p00",
+      "peak_command_rad_s": 5.0,
+      "split": "train",
+      "keep_evaluation": false,
+      "keep_native": false,
+      "prior_source": "D:\\2026Spring\\Coarse-to-Fine\\tmp\\ejs01_fixed_stroke_speed_20261201_r01\\speed_5p0"
+    },
+    {
+      "case_id": "speed_5p50",
+      "peak_command_rad_s": 5.5,
+      "split": "train",
+      "keep_evaluation": false,
+      "keep_native": false,
+      "prior_source": "D:\\2026Spring\\Coarse-to-Fine\\tmp\\ejs01_fixed_stroke_speed_20261201_r01\\speed_5p5"
+    },
+    {
+      "case_id": "speed_4p25",
+      "peak_command_rad_s": 4.25,
+      "split": "train",
+      "keep_evaluation": false,
+      "keep_native": false,
+      "prior_source": null
+    },
+    {
+      "case_id": "speed_4p50",
+      "peak_command_rad_s": 4.5,
+      "split": "train",
+      "keep_evaluation": false,
+      "keep_native": false,
+      "prior_source": null
+    },
+    {
+      "case_id": "speed_4p75",
+      "peak_command_rad_s": 4.75,
+      "split": "train",
+      "keep_evaluation": false,
+      "keep_native": false,
+      "prior_source": null
+    },
+    {
+      "case_id": "speed_4p625",
+      "peak_command_rad_s": 4.625,
+      "split": "dev",
+      "keep_evaluation": true,
+      "keep_native": false,
+      "prior_source": null
+    },
+    {
+      "case_id": "speed_4p125",
+      "peak_command_rad_s": 4.125,
+      "split": "holdout",
+      "keep_evaluation": false,
+      "keep_native": false,
+      "prior_source": null
+    },
+    {
+      "case_id": "speed_5p375",
+      "peak_command_rad_s": 5.375,
+      "split": "holdout",
+      "keep_evaluation": true,
+      "keep_native": false,
+      "prior_source": null
+    }
+  ]
+}

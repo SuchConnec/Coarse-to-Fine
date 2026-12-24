@@ -1,0 +1,213 @@
+{
+  "source_reference": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a18p00",
+  "source_history_sha256": "2649958d33bb3cbb43efd98d8d2ebf201b0ae656dac96dcfcf72fdcc852b6c36",
+  "source_position_time_range_s": [
+    0.0,
+    0.07404015958309174
+  ],
+  "source_maximum_sample_interval_s": 2.022087574005127e-05,
+  "source_native_dt_range_s": [
+    2.3551567096546933e-07,
+    2.444880635721347e-07
+  ],
+  "fine_shared_node_ids_one_based": [
+    1,
+    17,
+    33,
+    49,
+    65,
+    81,
+    97,
+    113,
+    129,
+    145,
+    161,
+    177,
+    193,
+    209,
+    6689,
+    6705,
+    6721,
+    6737,
+    6753,
+    6769,
+    6785,
+    6801,
+    6817,
+    6833,
+    6849,
+    6865,
+    6881,
+    6897,
+    13377,
+    13393,
+    13409,
+    13425,
+    13441,
+    13457,
+    13473,
+    13489,
+    13505,
+    13521,
+    13537,
+    13553,
+    13569,
+    13585,
+    13586,
+    13602,
+    13618,
+    13634,
+    13650,
+    13666,
+    13682,
+    13698,
+    13714,
+    13730,
+    13746,
+    13762,
+    13778,
+    13794,
+    20274,
+    20290,
+    20306,
+    20322,
+    20338,
+    20354,
+    20370,
+    20386,
+    20402,
+    20418,
+    20434,
+    20450,
+    20466,
+    20482,
+    26962,
+    26978,
+    26994,
+    27010,
+    27026,
+    27042,
+    27058,
+    27074,
+    27090,
+    27106,
+    27122,
+    27138,
+    27154,
+    27170,
+    27171
+  ],
+  "target_status": "reconstructed from archived native F16 histories",
+  "dt_s": 4e-07,
+  "end_s": 0.074,
+  "rows": 185002,
+  "anchor_dt_s": 2e-05,
+  "position_and_velocity_anchors": "Linear interpolation on each archived native clock, separately",
+  "reconstruction": "Cubic Hermite correlated q/v anchors; consecutive 0.4 us q and angle differences; rigid top pose",
+  "half_step_phase": "Position row k at k*dt, velocity row k at (k-0.5)*dt; row zero uses the original initial condition",
+  "frames_mapped_fields": [
+    "absolute_x_m",
+    "absolute_y_m",
+    "half_step_vx_m_s",
+    "half_step_vy_m_s"
+  ],
+  "heel_vertical_clipping": {
+    "samples": 408,
+    "max_displacement_m": 1.822684314466406e-07
+  },
+  "frames_sha256": "e1b3d46bb9299ffcd852eb918036875d340f80e5ce1dcf9912eda3293a4afc1c",
+  "window_intervals_s": {
+    "whole": [
+      0.0,
+      0.074
+    ],
+    "front_touch": [
+      0.0595,
+      0.0604
+    ],
+    "shared_support": [
+      0.0668,
+      0.0697
+    ]
+  },
+  "audit": {
+    "whole": {
+      "local_q": {
+        "rms_error": 5.469485277316511e-18,
+        "reference_rms": 0.00028364273779553465,
+        "relative_rms_percent": 1.92830083358567e-12,
+        "maximum_error": 3.029564307160424e-17
+      },
+      "local_v": {
+        "rms_error": 0.00015271756529774405,
+        "reference_rms": 0.13423394607508735,
+        "relative_rms_percent": 0.11376970562447548,
+        "maximum_error": 0.02822209787247382
+      },
+      "global_q": {
+        "rms_error": 4.825870391022191e-18,
+        "reference_rms": 0.014707845503162219,
+        "relative_rms_percent": 3.281153850837377e-14,
+        "maximum_error": 3.469446951953614e-17
+      },
+      "global_v": {
+        "rms_error": 0.00015271926276450116,
+        "reference_rms": 0.43610771777899426,
+        "relative_rms_percent": 0.035018702155116294,
+        "maximum_error": 0.02822359666234216
+      }
+    },
+    "front_touch": {
+      "local_q": {
+        "rms_error": 5.2651792395105674e-18,
+        "reference_rms": 3.5914770373215464e-05,
+        "relative_rms_percent": 1.4660205772712488e-11,
+        "maximum_error": 2.841188977517478e-17
+      },
+      "local_v": {
+        "rms_error": 0.0003013740981604492,
+        "reference_rms": 0.1358918150399196,
+        "relative_rms_percent": 0.22177501865871577,
+        "maximum_error": 0.009757208809923066
+      },
+      "global_q": {
+        "rms_error": 6.232413605710918e-18,
+        "reference_rms": 0.02326313673163023,
+        "relative_rms_percent": 2.679094258701958e-14,
+        "maximum_error": 1.962615573354719e-17
+      },
+      "global_v": {
+        "rms_error": 0.00030131978008734377,
+        "reference_rms": 0.5865273026111039,
+        "relative_rms_percent": 0.05137353005493991,
+        "maximum_error": 0.009754738238137843
+      }
+    },
+    "shared_support": {
+      "local_q": {
+        "rms_error": 6.451141384201972e-18,
+        "reference_rms": 0.0004241223336606134,
+        "relative_rms_percent": 1.5210567499527709e-12,
+        "maximum_error": 2.9079264368403834e-17
+      },
+      "local_v": {
+        "rms_error": 0.00025108780075037724,
+        "reference_rms": 0.3800817258376488,
+        "relative_rms_percent": 0.06606152931899412,
+        "maximum_error": 0.008405785261063076
+      },
+      "global_q": {
+        "rms_error": 6.459322040840508e-18,
+        "reference_rms": 0.02406749752783894,
+        "relative_rms_percent": 2.683836170906008e-14,
+        "maximum_error": 2.8609792490763984e-17
+      },
+      "global_v": {
+        "rms_error": 0.0002510979548754299,
+        "reference_rms": 0.5128838984723105,
+        "relative_rms_percent": 0.04895804988679833,
+        "maximum_error": 0.008409495585745705
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "method": "Fit signed per-flank torque with bounded normal shifts and the elastic TYPE7 gap proxy.",
+  "normal_shift_smoothing_s": 2.5e-05,
+  "maximum_allowed_normal_shift_m": 1e-05,
+  "maximum_applied_shift_m": 5.395042269587092e-06,
+  "rms_applied_shift_m": 1.7579174523115069e-06,
+  "moved_flank_nodes": 48,
+  "minimum_finite_flank_gap_m_before": 2.2736135131354654e-05,
+  "minimum_finite_flank_gap_m_after": 2.6436841913920313e-05,
+  "minimum_corner_jacobian_ratio": 0.9304725565609531,
+  "maximum_tooth_overlap_m": 0.0,
+  "projection_scores": {
+    "full": {
+      "coincident": {
+        "all_flanks": {
+          "absolute_rms_nm": 0.44161734768836247,
+          "reference_rms_nm": 1.2011637003613158,
+          "relative_rms": 0.36765792002832076
+        },
+        "total_output": {
+          "absolute_rms_nm": 1.8733465991751093,
+          "reference_rms_nm": 5.094150588060472,
+          "relative_rms": 0.36774464491996106
+        }
+      },
+      "closest_feasible": {
+        "all_flanks": {
+          "absolute_rms_nm": 1.1355312444676874e-06,
+          "reference_rms_nm": 1.2011637003613158,
+          "relative_rms": 9.453592746152037e-07
+        },
+        "total_output": {
+          "absolute_rms_nm": 2.0215031918285027e-06,
+          "reference_rms_nm": 5.094150588060472,
+          "relative_rms": 3.9682831453126755e-07
+        }
+      },
+      "adjusted": {
+        "all_flanks": {
+          "absolute_rms_nm": 0.00030844827766939866,
+          "reference_rms_nm": 1.2011637003613158,
+          "relative_rms": 0.00025679120803984997
+        },
+        "total_output": {
+          "absolute_rms_nm": 0.0011968450382141482,
+          "reference_rms_nm": 5.094150588060472,
+          "relative_rms": 0.00023494496629512292
+        }
+      }
+    },
+    "hold": {
+      "coincident": {
+        "all_flanks": {
+          "absolute_rms_nm": 0.3897996779120618,
+          "reference_rms_nm": 1.0236780424528837,
+          "relative_rms": 0.3807834707268354
+        },
+        "total_output": {
+          "absolute_rms_nm": 1.6538003591746304,
+          "reference_rms_nm": 4.340949219058514,
+          "relative_rms": 0.38097666563658045
+        }
+      },
+      "closest_feasible": {
+        "all_flanks": {
+          "absolute_rms_nm": 1.3033520197986125e-06,
+          "reference_rms_nm": 1.0236780424528837,
+          "relative_rms": 1.2732050173466538e-06
+        },
+        "total_output": {
+          "absolute_rms_nm": 4.4714979677561857e-07,
+          "reference_rms_nm": 4.340949219058514,
+          "relative_rms": 1.0300737792841507e-07
+        }
+      },
+      "adjusted": {
+        "all_flanks": {
+          "absolute_rms_nm": 0.0004619627534250639,
+          "reference_rms_nm": 1.0236780424528837,
+          "relative_rms": 0.0004512773882676363
+        },
+        "total_output": {
+          "absolute_rms_nm": 0.0018742043903890969,
+          "reference_rms_nm": 4.340949219058514,
+          "relative_rms": 0.00043174989980545854
+        }
+      }
+    }
+  },
+  "maximum_discrete_boundary_speed_adjustment_m_s": 0.07082541795200283,
+  "rms_discrete_boundary_speed_adjustment_m_s": 0.0011421723884862964
+}

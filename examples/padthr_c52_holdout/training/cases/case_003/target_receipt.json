@@ -1,0 +1,153 @@
+{
+  "source_reference": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a18p50",
+  "source_history_sha256": "303e33e3e3a1bf41c2075ef458add06149593b7929a51bc8b69702ccdcb5e181",
+  "source_position_time_range_s": [
+    0.0,
+    0.0740402340888977
+  ],
+  "source_maximum_sample_interval_s": 2.022087574005127e-05,
+  "source_native_dt_range_s": [
+    2.3545362637378275e-07,
+    2.444880635721347e-07
+  ],
+  "fine_shared_node_ids_one_based": [
+    1,
+    17,
+    33,
+    49,
+    65,
+    81,
+    97,
+    113,
+    129,
+    145,
+    161,
+    177,
+    193,
+    209,
+    6689,
+    6705,
+    6721,
+    6737,
+    6753,
+    6769,
+    6785,
+    6801,
+    6817,
+    6833,
+    6849,
+    6865,
+    6881,
+    6897,
+    13377,
+    13393,
+    13409,
+    13425,
+    13441,
+    13457,
+    13473,
+    13489,
+    13505,
+    13521,
+    13537,
+    13553,
+    13569,
+    13585,
+    13586,
+    13602,
+    13618,
+    13634,
+    13650,
+    13666,
+    13682,
+    13698,
+    13714,
+    13730,
+    13746,
+    13762,
+    13778,
+    13794,
+    20274,
+    20290,
+    20306,
+    20322,
+    20338,
+    20354,
+    20370,
+    20386,
+    20402,
+    20418,
+    20434,
+    20450,
+    20466,
+    20482,
+    26962,
+    26978,
+    26994,
+    27010,
+    27026,
+    27042,
+    27058,
+    27074,
+    27090,
+    27106,
+    27122,
+    27138,
+    27154,
+    27170,
+    27171
+  ],
+  "target_status": "reconstructed from archived native F16 histories",
+  "dt_s": 4e-07,
+  "end_s": 0.074,
+  "rows": 185002,
+  "anchor_dt_s": 2e-05,
+  "position_and_velocity_anchors": "Linear interpolation on each archived native clock, separately",
+  "reconstruction": "Cubic Hermite correlated q/v anchors; consecutive 0.4 us q and angle differences; rigid top pose",
+  "half_step_phase": "Position row k at k*dt, velocity row k at (k-0.5)*dt; row zero uses the original initial condition",
+  "frames_mapped_fields": [
+    "absolute_x_m",
+    "absolute_y_m",
+    "half_step_vx_m_s",
+    "half_step_vy_m_s"
+  ],
+  "heel_vertical_clipping": {
+    "samples": 16730,
+    "max_displacement_m": 6.668305203282251e-07
+  },
+  "frames_sha256": "d985c8fdb0330e04a2fe020733ddb259b822bf56037e41988354abbd2ecea225",
+  "window_intervals_s": {
+    "whole": [
+      0.0,
+      0.074
+    ]
+  },
+  "audit": {
+    "whole": {
+      "local_q": {
+        "rms_error": 1.443649061141214e-12,
+        "reference_rms": 0.0002836970441888433,
+        "relative_rms_percent": 5.088699691140409e-07,
+        "maximum_error": 3.625675407793361e-11
+      },
+      "local_v": {
+        "rms_error": 0.00017782235536625317,
+        "reference_rms": 0.13166716660677563,
+        "relative_rms_percent": 0.1350544406391915,
+        "maximum_error": 0.0330886686481774
+      },
+      "global_q": {
+        "rms_error": 1.4436489960251955e-12,
+        "reference_rms": 0.014935936100973745,
+        "relative_rms_percent": 9.665607741392767e-09,
+        "maximum_error": 3.625674413476676e-11
+      },
+      "global_v": {
+        "rms_error": 0.00017781575067321302,
+        "reference_rms": 0.4361257450045907,
+        "relative_rms_percent": 0.04077167026022307,
+        "maximum_error": 0.0330884977780307
+      }
+    }
+  }
+}

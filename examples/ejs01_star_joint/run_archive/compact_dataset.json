@@ -1,0 +1,81 @@
+{
+  "schema": "ejs01-fixed-stroke-speed-compact-campaign-v1",
+  "training_data_spec": "gp-training-data-v1",
+  "manifest": "manifest.json",
+  "phase": "finished",
+  "counts": {
+    "accepted": 10,
+    "pending": 0,
+    "running": 0,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cases": {
+    "train": [
+      {
+        "case_id": "speed_4p00",
+        "peak_command_rad_s": 4.0,
+        "receipt": "cases/speed_4p00/compact_v1/receipt.json",
+        "retention": "cases/speed_4p00/retention.json"
+      },
+      {
+        "case_id": "speed_5p25",
+        "peak_command_rad_s": 5.25,
+        "receipt": "cases/speed_5p25/compact_v1/receipt.json",
+        "retention": "cases/speed_5p25/retention.json"
+      },
+      {
+        "case_id": "speed_5p00",
+        "peak_command_rad_s": 5.0,
+        "receipt": "cases/speed_5p00/compact_v1/receipt.json",
+        "retention": "cases/speed_5p00/retention.json"
+      },
+      {
+        "case_id": "speed_5p50",
+        "peak_command_rad_s": 5.5,
+        "receipt": "cases/speed_5p50/compact_v1/receipt.json",
+        "retention": "cases/speed_5p50/retention.json"
+      },
+      {
+        "case_id": "speed_4p25",
+        "peak_command_rad_s": 4.25,
+        "receipt": "cases/speed_4p25/compact_v1/receipt.json",
+        "retention": "cases/speed_4p25/retention.json"
+      },
+      {
+        "case_id": "speed_4p50",
+        "peak_command_rad_s": 4.5,
+        "receipt": "cases/speed_4p50/compact_v1/receipt.json",
+        "retention": "cases/speed_4p50/retention.json"
+      },
+      {
+        "case_id": "speed_4p75",
+        "peak_command_rad_s": 4.75,
+        "receipt": "cases/speed_4p75/compact_v1/receipt.json",
+        "retention": "cases/speed_4p75/retention.json"
+      }
+    ],
+    "dev": [
+      {
+        "case_id": "speed_4p625",
+        "peak_command_rad_s": 4.625,
+        "receipt": "cases/speed_4p625/compact_v1/receipt.json",
+        "retention": "cases/speed_4p625/retention.json"
+      }
+    ],
+    "holdout": [
+      {
+        "case_id": "speed_4p125",
+        "peak_command_rad_s": 4.125,
+        "receipt": "cases/speed_4p125/compact_v1/receipt.json",
+        "retention": "cases/speed_4p125/retention.json"
+      },
+      {
+        "case_id": "speed_5p375",
+        "peak_command_rad_s": 5.375,
+        "receipt": "cases/speed_5p375/compact_v1/receipt.json",
+        "retention": "cases/speed_5p375/retention.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "schema": "ejs01-fixed-stroke-speed-paired-gp-v1",
+  "kernel": "Matern-3/2",
+  "trend": "affine",
+  "parameter": "peak_command_speed_rad_s",
+  "length_scale_rad_s": 0.35,
+  "nugget": 1e-08,
+  "event_names": [
+    "forward_flank_engagement_s",
+    "reverse_flank_dominance_s",
+    "output_rate_reversal_s"
+  ],
+  "event_inverse_speed_coefficients": [
+    [
+      0.0014060296441138903,
+      0.01886405715870726,
+      0.017576825541321034
+    ],
+    [
+      0.06281993169661408,
+      0.13598289896981833,
+      0.2172965634226729
+    ]
+  ],
+  "donor_receipts": [
+    {
+      "case_id": "speed_4p00",
+      "peak_speed_rad_s": 4.0,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p00\\compact_v1\\receipt.json",
+      "bytes": 904,
+      "sha256": "6eee3999e21130ff0b5e7551dcac59f2a94b979114662228b0d2665d70fd770f"
+    },
+    {
+      "case_id": "speed_4p0625",
+      "peak_speed_rad_s": 4.0625,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r01\\cases\\speed_4p0625\\compact_v1\\receipt.json",
+      "bytes": 909,
+      "sha256": "9db93e5b4468bc7d4e979624dc3cfaa63cf45e0e21806ef3e10f80743a63dc36"
+    },
+    {
+      "case_id": "speed_4p105",
+      "peak_speed_rad_s": 4.105,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r02\\cases\\speed_4p105\\compact_v1\\receipt.json",
+      "bytes": 907,
+      "sha256": "65426e4c69804611559cd4ec529b2cb87b490de8d5195b659c3f30cb1c42e6d3"
+    },
+    {
+      "case_id": "speed_4p1875",
+      "peak_speed_rad_s": 4.1875,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r01\\cases\\speed_4p1875\\compact_v1\\receipt.json",
+      "bytes": 909,
+      "sha256": "515e8bf42afa47f3683ecc14980ef7e7dc8804ba10c348593d015978068b63c7"
+    },
+    {
+      "case_id": "speed_4p25",
+      "peak_speed_rad_s": 4.25,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p25\\compact_v1\\receipt.json",
+      "bytes": 905,
+      "sha256": "823f2bbb4fc23e1c55ce704853e34d1c51c90f04c1b4b99a3cfee35257cfad56"
+    },
+    {
+      "case_id": "speed_4p333",
+      "peak_speed_rad_s": 4.333,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r02\\cases\\speed_4p333\\compact_v1\\receipt.json",
+      "bytes": 907,
+      "sha256": "edd792a8984ee28426165ab4d1f0fcbd2855ad9e891f79140d034d4bdddd7960"
+    },
+    {
+      "case_id": "speed_4p417",
+      "peak_speed_rad_s": 4.417,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r02\\cases\\speed_4p417\\compact_v1\\receipt.json",
+      "bytes": 907,
+      "sha256": "5fc4627485292a7297dca46781836060ace82f17202918634a978f3ba61d4ab0"
+    },
+    {
+      "case_id": "speed_4p50",
+      "peak_speed_rad_s": 4.5,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p50\\compact_v1\\receipt.json",
+      "bytes": 904,
+      "sha256": "dd840cf6ffaef3cd51674c31be4784ff78a7fe3eda08594073ef84c8c3267c98"
+    },
+    {
+      "case_id": "speed_4p5625",
+      "peak_speed_rad_s": 4.5625,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r01\\cases\\speed_4p5625\\compact_v1\\receipt.json",
+      "bytes": 909,
+      "sha256": "947758493fd6feebc4e5e6bd4b9545200a26890b3fb49862adf4a34e0cc0c573"
+    },
+    {
+      "case_id": "speed_4p645",
+      "peak_speed_rad_s": 4.645,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r02\\cases\\speed_4p645\\compact_v1\\receipt.json",
+      "bytes": 907,
+      "sha256": "ca7628a4be0c6580d5bba5396b110793159124362a1fa1d1b4b5fa10f9eb183c"
+    },
+    {
+      "case_id": "speed_4p6875",
+      "peak_speed_rad_s": 4.6875,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r01\\cases\\speed_4p6875\\compact_v1\\receipt.json",
+      "bytes": 909,
+      "sha256": "9625040e50414e58f9d54177176a105278bb980934fa505e276ceb3b0782282f"
+    },
+    {
+      "case_id": "speed_4p75",
+      "peak_speed_rad_s": 4.75,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_4p75\\compact_v1\\receipt.json",
+      "bytes": 905,
+      "sha256": "36e19bb13dcc90a3dc5db9c8d50644cd7fe04f9266a89bd09784deba4ff33d85"
+    },
+    {
+      "case_id": "speed_4p833",
+      "peak_speed_rad_s": 4.833,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r02\\cases\\speed_4p833\\compact_v1\\receipt.json",
+      "bytes": 907,
+      "sha256": "50e3b714163222203b734ac598acf54296187217c09b16ea771dabbc0151af5b"
+    },
+    {
+      "case_id": "speed_4p917",
+      "peak_speed_rad_s": 4.917,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r02\\cases\\speed_4p917\\compact_v1\\receipt.json",
+      "bytes": 907,
+      "sha256": "1b65d2ab206a64179f926343400dfddc714751e15a675ffb35328cab567495d6"
+    },
+    {
+      "case_id": "speed_5p00",
+      "peak_speed_rad_s": 5.0,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p00\\compact_v1\\receipt.json",
+      "bytes": 904,
+      "sha256": "ee5ff93d28a29f3404d078d5194e8ac63f9487c98194fc1f7c9c3c064924f7fd"
+    },
+    {
+      "case_id": "speed_5p083",
+      "peak_speed_rad_s": 5.083,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r02\\cases\\speed_5p083\\compact_v1\\receipt.json",
+      "bytes": 907,
+      "sha256": "dfae444f1cea5f6e6fbb9270e82ef8b906de21a4beb4896d27286c6c708f1040"
+    },
+    {
+      "case_id": "speed_5p167",
+      "peak_speed_rad_s": 5.167,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r02\\cases\\speed_5p167\\compact_v1\\receipt.json",
+      "bytes": 907,
+      "sha256": "86653d347769327dd0d3e8342469314adb1374d7cc2c6d1d7154976f10313fbd"
+    },
+    {
+      "case_id": "speed_5p25",
+      "peak_speed_rad_s": 5.25,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p25\\compact_v1\\receipt.json",
+      "bytes": 905,
+      "sha256": "3a0a373decb9b51a35275ab3ee04f256f9b6aed627ec5b42d9e0c57ad4ba3575"
+    },
+    {
+      "case_id": "speed_5p333",
+      "peak_speed_rad_s": 5.333,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r02\\cases\\speed_5p333\\compact_v1\\receipt.json",
+      "bytes": 907,
+      "sha256": "39a2838c63197d82da4e5353ccf28029bf31c63efcf23b19924ad8fb627ef3f9"
+    },
+    {
+      "case_id": "speed_5p417",
+      "peak_speed_rad_s": 5.417,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r02\\cases\\speed_5p417\\compact_v1\\receipt.json",
+      "bytes": 907,
+      "sha256": "a6d229bde148780446412d5c1d02a0d458cd8429c04e7efee73df8acdc21b5e9"
+    },
+    {
+      "case_id": "speed_5p50",
+      "peak_speed_rad_s": 5.5,
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p50\\compact_v1\\receipt.json",
+      "bytes": 904,
+      "sha256": "c6b67f55f5d7a311a2bd724f095b763f7783a7a5abfc03bacfb3216669e53f41"
+    }
+  ],
+  "gain": [
+    400000000.0,
+    32000.0
+  ],
+  "source_index": {
+    "bytes": 2482,
+    "sha256": "60fcc901585cc066c5c04d3cae55e69faaae808457b5000d395b9ebdc664b458"
+  },
+  "implementation": {
+    "bytes": 17230,
+    "sha256": "f3e4b2e9eaa8a47163bb8c7dc96746a9cb71468451a9f42903e1b11ee248d661"
+  },
+  "reference_clock": "C1 contact warp into unit slope at stop; locally linear numerical tail",
+  "direct": "form aligned donor intercepts then apply common GP weights",
+  "explicit": "combine aligned q and impulse then form old-half-step feedback bias",
+  "fit_and_load_seconds": 177.05266589997336,
+  "supplemental_indices": [
+    {
+      "root": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r01",
+      "dataset": {
+        "bytes": 1676,
+        "sha256": "844328ec0a0a7840e8d81c1a6c5c44e11490fb2ffa57d6622e88d90eccc4e9a6"
+      },
+      "manifest": {
+        "bytes": 2107,
+        "sha256": "b3a44758dd956694d4d5693c630783cb2a0d093c3d07fbc1d2e92a3f0b325d94"
+      }
+    },
+    {
+      "root": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-expansion-20261209-r02",
+      "dataset": {
+        "bytes": 2504,
+        "sha256": "1c3615c886862040802d276a608945af2a5471086239a809d9895751b1db7811"
+      },
+      "manifest": {
+        "bytes": 3149,
+        "sha256": "0f2fa70bc0b63911727a4e8f36ab249dbcbb980481d8911f10cdb3f9d6070f4c"
+      }
+    }
+  ]
+}

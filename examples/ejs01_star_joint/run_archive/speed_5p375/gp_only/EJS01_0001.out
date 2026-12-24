@@ -1,0 +1,257 @@
+ EJS01_0001.out
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenRadioss Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                  Windows 64 bits, Intel compiler                   **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenRadioss Software                                               **
+** COPYRIGHT (C) 2026 Siemens                                         **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ NUMBER OF SPMD DOMAINS           1
+ NUMBER OF THREADS PER DOMAIN     1
+ NUMBER OF HMPP PROCESSES         1
+  
+ COMPUTATION HARDWARE DESCRIPTION
+  
+ HOSTNAME     CPU TYPE, FREQUENCY AND MEMORY
+ DESKTOP-6HSHIS9   11th Gen Intel(R) Core(TM) i7-11700K @ 3.60GHz (x86_64), 3600 MHz,  47119 MB RAM,  75101 MB swap
+  
+ STACKSIZE  . . . . . . . . . . . . . . . . . . . . 1430 MB
+ THREAD STACKSIZE . . . . . . . . . . . . . . . . . 400 MB
+ 
+************************************************************************
+
+
+ EJS01D01                                                                        
+
+
+ FINAL TIME . . . . . . . . . . . . . . . . . . .  0.1339000    
+
+ TIME INTERVAL FOR TIME HISTORY PLOTS . . . . . .  0.9000000E-06
+
+ TIME STEP SCALE FACTOR . . . . . . . . . . . . .  0.9000000    
+
+ MINIMUM TIME STEP  . . . . . . . . . . . . . . .   0.000000    
+
+
+ NODAL TIME STEP SCALE FACTOR,  . . . . . . . . .  0.6700000    
+ NODAL MINIMUM TIME STEP. . . . . . . . . . . . .  0.1000000E-09
+ MIN. TIME FLAG . . . . . . . . . . . . . . . . .     1
+    1:STOP. . . . . . . . . . . . . . . . . . . . 
+    3:INCREASE MASS, ORIGINAL FORMULATION . . . . 
+    8:INCREASE MASS, IMPROVED FORMULATION . . . . 
+
+
+ BRICK TIME STEP SCALE FACTOR . . . . . . . . . .  0.9000000    
+ BRICK MINIMUM TIME STEP. . . . . . . . . . . . .   0.000000    
+ MIN. TIME STEP FLAG (1:STOP RUN, 2:DELETE BRICK)     0
+
+ QUAD TIME STEP SCALE FACTOR. . . . . . . . . . .  0.9000000    
+ QUAD MINIMUM TIME STEP . . . . . . . . . . . . .   0.000000    
+ MIN. TIME STEP FLAG (1:STOP RUN, 2:DELETE QUAD).     0
+
+ SHELL TIME STEP SCALE FACTOR . . . . . . . . . .  0.9000000    
+ SHELL MINIMUM TIME STEP. . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP, 2:DELETE, 3:SMALL STRAIN)    0
+
+ TRUSS TIME STEP SCALE FACTOR . . . . . . . . . .  0.9000000    
+ TRUSS MINIMUM TIME STEP. . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP, 2:DELETE). . . . . . . .     0
+
+ BEAM TIME STEP SCALE FACTOR. . . . . . . . . . .  0.9000000    
+ BEAM MINIMUM TIME STEP . . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP, 2:DELETE). . . . . . . .     0
+
+ SPRING TIME STEP SCALE FACTOR. . . . . . . . . .  0.9000000    
+ SPRING MINIMUM TIME STEP . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP, 2:DELETE). . . . . . . .     0
+
+ AIRBAG TIME STEP SCALE FACTOR. . . . . . . . . .  0.9000000    
+ AIRBAG MINIMUM TIME STEP . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP). . . . . . . . . . . . .     0
+
+ CONTACT TIME STEP SCALE FACTOR . . . . . . . . .  0.9000000    
+ CONTACT MINIMUM TIME STEP. . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG(1:STOP, 2:REMOVE NODE FROM INTERF)    0
+
+ PRINTOUT CYCLE FREQUENCY . . . . . . . . . . . . 10000
+
+ RESTART CYCLE FREQUENCY. . . . . . . . . . . . .   10000000
+
+ MAXIMUM RESTART WRITE BEFORE OVERWRITE . . . . .     0
+
+ INVERS: INPUT DECK VERSION . . . . . . . . . . .  2023
+ ITTYP : FLAG FOR TYPE OF T-FILE. . . . . . . . .     4
+
+  /RFILE/OFF OPTION : NO RESTART FILES GENERATION
+ INITIAL TIME STEP. . . . . . . . . . . . . . . .  0.1000000E-05
+ MAXIMUM TIME STEP. . . . . . . . . . . . . . . .  0.1000000E-05
+
+ PARALLEL ARITHMETIC ON
+ NUMBER OF INTERFACES TO BE ELIMINATED. . . . . .        0
+
+ NUMBER OF PARTS TO BE ELIMINATED . . . . . . . .        0
+
+ NUMBER OF SOLID  ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF QUAD   ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF SHELL  ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF TRUSS  ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF BEAM   ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF SPRING ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF SH_3N  ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF  SPH PARTICLES BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF RIGID LINKS. . . . . . . . . . . . . .        0
+
+ NUMBER OF NEW BOUNDARY CONDITIONS. . . . . . . .        0
+
+
+ TIME FOR FIRST ANIMATION-FILE PLOT . . . . . . .  0.1000000E+31
+ TIME INTERVAL FOR ANIMATION-FILE PLOTS . . . . .   0.000000    
+ TIME TO STOP ANIMATION-FILE PLOTS. . . . . . . .  0.1000000E+21
+ SENSOR FOR ANIMATION-FILE PLOTS. . . . . . . . .          0
+ TIME INTERVAL FOR SENSOR ANIMATION-FILE PLOTS. .   0.000000    
+
+ VARIABLE SAVED ON ANIMATION FILES (1: YES) :
+      PLASTIC STRAIN. . . . . .     0
+      DENSITY     (SOLID ONLY).     0
+      SPECIFIC ENERGY . . . . .     0
+      HOURGLASS ENERGY. . . . .     0
+      TEMPERATURE (SOLID ONLY).     0
+      THICKNESS   (SHELL ONLY).     0
+      PRESSURE    (SOLID ONLY).     0
+      VON MISES . . . . . . . .     0
+      TURBULENT ENERGY (FLUID).     0
+      TURBULENT VISCOSITY(FLUID)    0
+      VORTICITY (FLUID) . . . .     0
+ NODAL VALUES SAVED ON ANIMATION FILES (1: YES) :
+      PRESSURE. . . . . . . . .     0
+      DENSITY . . . . . . . . .     0
+      TEMPERATURE . . . . . . .     0
+ VECTOR SAVED ON ANIMATION FILES (1: YES) :
+      VELOCITY VECTOR . . . . .     0
+      DISPLACEMENT VECTOR . . .     0
+      ACCELERATION VECTOR . . .     0
+      CONTACT FORCES. . . . . .     0
+      INTERNAL FORCES . . . . .     0
+      EXTERNAL FORCES . . . . .     0
+      SECTION RBY RWALL FORCES.     0
+      ROTATIONAL VELOCITY VECTOR    0
+      CONTACT PRESSURE (VECTORS)    0
+ SHELL TENSOR SAVED ON ANIMATION FILES (1: YES) :
+      MEMBRANE STRESS . . . . .     0
+      BENDING STRESS(MOMENT/T^2)    0
+      UPPER LAYER STRESS. . . .     0
+      LOWER LAYER STRESS. . . .     0
+      MEMBRANE STRAIN . . . . .     0
+      CURVATURE . . . . . . . .     0
+      UPPER LAYER STRAIN. . . .     0
+      LOWER LAYER STRAIN. . . .     0
+ NODAL MASS SAVED ON ANIMATION FILES (1: YES) :    0
+ KEEP DELETED ELEMENT (1: YES) :    0
+
+
+ 14/12/2026
+   CYCLE    TIME      TIME-STEP  ELEMENT          ERROR  I-ENERGY    K-ENERGY T  K-ENERGY R  EXT-WORK     MAS.ERR     TOTAL MASS  MASS ADDED
+       0   0.000      0.1000E-05 NODE          11   0.0%   0.000       0.000       0.000       0.000       0.000       1.159       0.000    
+   10000  0.1000E-01  0.1000E-05 NODE          12  -0.1%  0.2267E-04  0.4334E-04  0.1233E-02  0.1300E-02   0.000       1.159       0.000    
+   20000  0.2000E-01  0.1000E-05 NODE          36  -4.2%  0.9621E-01  0.2351E-03  0.2922E-01  0.1311       0.000       1.159       0.000    
+   30000  0.3000E-01  0.1000E-05 NODE          24  -1.0%  0.2014      0.4901E-03  0.5472      0.7570       0.000       1.159       0.000    
+   40000  0.4000E-01  0.1000E-05 NODE          12  -0.0%  0.6333E-01  0.6652E-03  0.9220      0.9860       0.000       1.159       0.000    
+   50000  0.5000E-01  0.1000E-05 NODE           5  -1.1%  0.2572      0.4719E-03  0.6080      0.8753       0.000       1.159       0.000    
+   60000  0.6000E-01  0.1000E-05 NODE          17  -2.5%  0.6462      0.1938E-03  0.5066E-01  0.7146       0.000       1.159       0.000    
+   70000  0.7000E-01  0.1000E-05 NODE          29  -0.1%  0.2445      0.8210E-03  0.7256      0.9722       0.000       1.159       0.000    
+   80000  0.8000E-01  0.1000E-05 NODE          18  -0.0%  0.2285      0.9745E-03  0.7660      0.9955       0.000       1.159       0.000    
+   90000  0.9000E-01  0.1000E-05 NODE          36  -0.7%  0.3285      0.4839E-03  0.4522      0.7866       0.000       1.159       0.000    
+  100000  0.1000      0.1000E-05 NODE          36  -1.2%  0.3355      0.1084E-03  0.5994E-01  0.4002       0.000       1.159       0.000    
+  110000  0.1100      0.1000E-05 NODE          36  -0.6%  0.2858      0.1087E-04  0.2569E-02  0.2902       0.000       1.159       0.000    
+  120000  0.1200      0.1000E-05 NODE          23  -0.0%  0.2609      0.1051E-04  0.2481E-01  0.2858       0.000       1.159       0.000    
+  130000  0.1300      0.1000E-05 NODE          23  -0.0%  0.2608      0.4679E-05  0.2492E-01  0.2858       0.000       1.159       0.000    
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  CONTSORT  CONTFOR   ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .9250E+01 .9984E+01 .1201E+03 .4195E+02 .1422E+01 .4172E+02 .4672E+01 .2562E+01 .2380E+03
+  
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .9250E+01     3.89 % 
+ CONTACT FORCES..............: .9984E+01     4.19 % 
+ ELEMENT FORCES..............: .1201E+03    50.47 % 
+ KINEMATIC COND..............: .4195E+02    17.63 % 
+ INTEGRATION.................: .1422E+01     0.60 % 
+ ASSEMBLING..................: .2562E+01     1.08 % 
+ OTHERS (including I/O)......: .5272E+02    22.15 % 
+ TOTAL.......................: .2380E+03   100.00 % 
+  
+  
+                           ** ELAPSED TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  CONTSORT  CONTFOR   ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .9689E+01 .1018E+02 .1204E+03 .4305E+02 .1617E+01 .4085E+02 .4971E+01 .2733E+01 .2391E+03
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:      880 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:      880 MB
+ MINIMUM MEMORY PER PROCESSOR...............:      880 MB
+ AVERAGE MEMORY PER PROCESSOR...............:      880 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:        924 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:        924 MB
+ RESTART FILE SIZE .........................:          0 MB
+  
+                   ** COMPUTE TIME INFORMATION **
+                        ** CURRENT ENGINE **
+  
+ EXECUTION STARTED .........................:      2026/12/14  21:03:53
+ EXECUTION COMPLETED .......................:      2026/12/14  21:07:52
+  
+ ELAPSED TIME     =        244.61 s
+                          0:04:04
+
+
+
+     NORMAL TERMINATION      
+
+
+
+     TOTAL NUMBER OF CYCLES  :  133900
+
+  
+                   ** COMPUTE RUNTIME INFORMATION SUMMARY **
+  
+        STARTER RUNTIME =        232.59s (00:03:52)
+ # 001   ENGINE RUNTIME =        244.61s (00:04:04)
+ ------------------------------ 
+ STARTER+ENGINE RUNTIME =        477.20s (00:07:57)
+  

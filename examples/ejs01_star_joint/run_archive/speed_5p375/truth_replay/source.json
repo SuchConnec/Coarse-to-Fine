@@ -1,0 +1,96 @@
+{
+  "case": "EJS01",
+  "split": "holdout",
+  "drive_scale": 1.0,
+  "coarse": {
+    "EJS01_0000.rad": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144\\EJS01_0000.rad",
+      "bytes": 125309,
+      "sha256": "aaec08a42ca30b82a2aca5d3c01ea73d175e6c7a99f61953f06b77e38fd6fcc4"
+    },
+    "EJS01_0001.rad": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144\\EJS01_0001.rad",
+      "bytes": 216,
+      "sha256": "b28255dbb463de494e9a0c74bf758a06335a4cc5a0d733108a862bdd203fc389"
+    },
+    "EJS01T01": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144\\EJS01T01",
+      "bytes": 14748996,
+      "sha256": "e57a5023ce4f0767e69b45b0d354c8db752ac8289d514d6307f6bb31fa31fca1"
+    },
+    "mesh.npz": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144\\mesh.npz",
+      "bytes": 34968,
+      "sha256": "3188929e190fff2df5cd2abf7dee068824053cdcf4be41ff417dcf36fe3824ea"
+    },
+    "trajectory.npz": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144\\trajectory.npz",
+      "bytes": 11330272,
+      "sha256": "d44034f3178623106637db160529b2ee2f9db973355b2cc96543620b3a2ec193"
+    },
+    "receipt.json": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\C144\\receipt.json",
+      "bytes": 2396,
+      "sha256": "afafa8d879f27097a1765bd62bcb82c2c6ddfbf780e1c0d1cd0a43f373eed05b"
+    }
+  },
+  "fine": {
+    "EJS01_0000.rad": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\F3\\EJS01_0000.rad",
+      "bytes": 1924793,
+      "sha256": "7f0d2d00c405a9af77cb57910d13367752ce93c811f47a6a2ef84bf5e261e101"
+    },
+    "EJS01_0001.rad": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\F3\\EJS01_0001.rad",
+      "bytes": 216,
+      "sha256": "1dad9339e768f28022f84fd0501e6464578ff4b75343a8b70cf553c28544c8a7"
+    },
+    "EJS01T01": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\F3\\EJS01T01",
+      "bytes": 524400996,
+      "sha256": "a8f2aaa2c7c2c3d78154455809a7d079bb99b289ce240f92bef1891f9dd83834"
+    },
+    "mesh.npz": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\F3\\mesh.npz",
+      "bytes": 1251328,
+      "sha256": "61e11d7b72f862f06367fdcae850182b51e072b8f9e6cdb16b738960b17c07e4"
+    },
+    "trajectory.npz": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\F3\\trajectory.npz",
+      "bytes": 696754313,
+      "sha256": "f7fafbfe045dff3db499de50158755366ba67befdeb787f5375ee0738b7a7797"
+    },
+    "receipt.json": {
+      "path": "F:\\Coarse-to-Fine\\EJS01-fixed-stroke-speed-compact-20261202-r01\\cases\\speed_5p375\\F3\\receipt.json",
+      "bytes": 2263,
+      "sha256": "9668356657a9b46dc9286effccc0ed64677163d6eb8ae269a31de9eb0c295688"
+    }
+  },
+  "material_mapping": {
+    "common_rubber_nodes": 216,
+    "common_interior_nodes": 72,
+    "maximum_coordinate_difference_m": 0.0
+  },
+  "implementation": {
+    "campaign_labels.py": {
+      "path": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\elastic_joint_reversal_r01\\campaign_labels.py",
+      "bytes": 9707,
+      "sha256": "ad1bdbde84bdeb54e57443d9c3155b271ef3eb1a08afcf77851bca671f264ec7"
+    },
+    "drive_scale_labels.py": {
+      "path": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\elastic_joint_reversal_r01\\drive_scale_labels.py",
+      "bytes": 20998,
+      "sha256": "d3c86baaeb37e75cc2bfb9d50b9a2624ff10be57393383e82e33f439fbd22bf3"
+    },
+    "oracle_probe.py": {
+      "path": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\elastic_joint_reversal_r01\\oracle_probe.py",
+      "bytes": 12915,
+      "sha256": "bae7d4adc0351a0a8f1f13b4e53acd193bbd831d30c904e2d91fdac12f30b541"
+    },
+    "oracle_replay.py": {
+      "path": "D:\\2026Spring\\Coarse-to-Fine\\FEM\\v016_learning\\elastic_joint_reversal_r01\\oracle_replay.py",
+      "bytes": 15540,
+      "sha256": "acb8e447f0da443a2fb20f96670d66987b38b3238180ceca8937d8392f1aebfb"
+    }
+  }
+}
