@@ -4,6 +4,14 @@
 
 > 本仓库为**研究存档**，不是开箱即用的产品。算例复算需要自行构建求解器；历史轨迹、GP 模型缓存和大规模求解输出不入库，详见 `docs/DATA_INVENTORY.md`。
 
+## 两阶段接触预测论文工作稿（2026-12-24）
+
+[英文稿 PDF](paper/arxiv_closeout_20261224/preview.pdf) · [LaTeX 源码包](paper/arxiv_closeout_20261224/preview_source.zip) · [八张结果图](paper/arxiv_closeout_20261224/figures.pdf)
+
+本版共 33 页，含 11 张图和 10 张表，涵盖双圆盘碰撞、机器人触探硅胶、弹性轮越障、星形弹性关节和足垫落地。解压源码包后，在解压目录中用 pdfLaTeX 或 Tectonic 编译 `main.tex`。作者署名和单位待补。
+
+**[作者备答](paper/arxiv_closeout_20261224/reviewer_scope.md)** 单独收录模拟审稿问题、英文拟答和直接数据驱动对照。备答中的 TeX 链接可在同目录解压源码包后查看，部分证据链接依赖原研究工作区。
+
 ## 目录结构
 
 ```
@@ -14,7 +22,8 @@
 ├── REPOSITORY_AUDIT.md            入库审计（文件统计、验证、待确认项）
 ├── .gitignore
 ├── paper/
-│   └── main.tex                   最新英文稿件（自包含，源自 paper/main7.4.tex，2026-12-20）
+│   ├── main.tex                   2026-12-20 英文稿（自包含，源自 paper/main7.4.tex）
+│   └── arxiv_closeout_20261224/   2026-12-24 英文稿、源码包、结果图和作者备答
 ├── OPENRADIOSS_SOURCE.json        上游版本与本次修改/新增文件清单
 ├── provenance/
 │   ├── OPENRADIOSS_PATCH.diff     5 个修改文件的完整 diff
