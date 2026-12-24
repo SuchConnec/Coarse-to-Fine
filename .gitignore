@@ -67,6 +67,8 @@ force_correct_mode.on
 !examples/palp01/sample.npz
 !examples/padthr_c52_holdout/data/a18p25/prediction.npz
 !examples/padthr_c52_holdout/data/a19p75/prediction.npz
+!examples/padthr_c52_holdout/contact_cards/*/C52_model.npz
+!examples/padthr_c52_holdout/contact_cards/*/F16_model.npz
 
 # ---- 例外：extlib v75 历史副本（已授权纳入，构建必需；自带 14 份许可证）----
 # 注意：必须取消对二进制扩展名的忽略，否则 CMake 构建时找不到静态/动态库

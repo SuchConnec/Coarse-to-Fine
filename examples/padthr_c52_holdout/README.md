@@ -21,6 +21,15 @@
 - `scoring/e19p75_20261217/`：`score.py`、`fit.py`、`native.py`、`present.py`、`parity.py`、`media.py`（19.75° 专项评分/校核脚本）
 - `f16_force_balance_tilt18/`：`forces_100us.csv`（271 KiB，18° F16 反馈下 100 μs 分箱的名义/ PD 跟掌力与细解原生力对照）、`force_balance.json`
 
+### 100 μs 分区竖向力平衡（`force_balance/`）
+
+与 18° 同格式的另外两幅 `forces_100us.csv`（33 列、740 个 100 μs 分箱），覆盖 **18.25° 与 19.75°** 的四条分支：`fine`（F16 细解 26,624 单元）、`raw`（原粗 52 单元）、`nominal`（仅补力 52 单元）、`pd`（PD 思路 52 单元）的**后跟与前掌原生竖向力**，以及名义/PD 施加补力、亏损量与力平衡残差。详见 `force_balance/README.md`。
+
+### C52/F16 接触卡与生成脚本（`contact_cards/`、`scripts/`）
+
+- `contact_cards/`：`a18p25/` 与 `a19p75/` 下 C52（52 单元）与 F16（26,624 单元）的 `PADTHR_0000.rad`（含 `/INTER/TYPE24/2`）、`PADTHR_0001.rad`、`model.npz`；`scripts/generate_contact_card.py` 已验证可逐字节复现四份 Starter 卡。
+- `scripts/`：`export_forces_100us.py`（自包含 CSV 导出）、`generate_contact_card.py`（自包含接触卡生成）及 13 个原始生成链脚本（`threshold.py`、`run.py`、`threshold_active_mesh.py` 等）。详见 `scripts/README.md`。
+
 ## 校验
 
 四个大文件的 SHA-256 与 `prediction_lock.json` 中的冻结值完全一致：
