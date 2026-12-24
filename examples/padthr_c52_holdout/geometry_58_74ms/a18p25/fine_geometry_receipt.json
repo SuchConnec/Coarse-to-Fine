@@ -1,0 +1,111 @@
+{
+  "angle_deg": 18.25,
+  "lane": "fine",
+  "source": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\references\\a18p25",
+  "t01_sha256": "27e96652cc3c1b8bf480556666410e734afef4e0a29bd5003d3eeefc73b600cd",
+  "model_sha256": "d9fed80690e73f101c3a7f69c2f806d2d22ac1e036d2d0e52f1e28b0b0c11fc2",
+  "frames": 801,
+  "frame_dt_us": 20.0,
+  "interval_ms": [
+    58.0,
+    74.0
+  ],
+  "candidate_nodes": 335,
+  "force_bins": 160,
+  "gap_cap_um": 10.0,
+  "sign": "positive upward in global Y; penetration_um = max(0, -gap_um)",
+  "velocity_note": "native saved VX/VY at 20 us T01 stamps (half-step clock convention applies)",
+  "native_interface_force_note": "TYPE24/T01 records interface resultant FNX/FNY, not per-node contact force",
+  "arrays": {
+    "time_s": [
+      801
+    ],
+    "frame_dt_s": [],
+    "node_ids": [
+      335
+    ],
+    "node_xy_m": [
+      801,
+      335,
+      2
+    ],
+    "node_vxy_m_s": [
+      801,
+      335,
+      2
+    ],
+    "gap_um": [
+      801,
+      335
+    ],
+    "penetration_um": [
+      801,
+      335
+    ],
+    "activation": [
+      801,
+      335
+    ],
+    "min_node_gap_um": [
+      801
+    ],
+    "min_edge_gap_um": [
+      801
+    ],
+    "edge_penetration_um": [
+      801
+    ],
+    "contact_active": [
+      801
+    ],
+    "vn_mm_s": [
+      801,
+      335
+    ],
+    "vt_mm_s": [
+      801,
+      335
+    ],
+    "plate_master_xy_m": [
+      801,
+      2
+    ],
+    "plate_master_vxy_m_s": [
+      801,
+      2
+    ],
+    "plate_angle_deg": [
+      801
+    ],
+    "plate_corners_xy_m": [
+      801,
+      4,
+      2
+    ],
+    "force_edges_ms": [
+      161
+    ],
+    "heel_fy_N": [
+      160
+    ],
+    "forefoot_fy_N": [
+      160
+    ],
+    "heel_fx_N": [
+      160
+    ],
+    "forefoot_fx_N": [
+      160
+    ],
+    "forefoot_active_100us": [
+      160
+    ],
+    "forefoot_active_20us": [
+      801
+    ],
+    "ground_profile_m": [
+      59,
+      2
+    ]
+  }
+}

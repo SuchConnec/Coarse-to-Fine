@@ -25,6 +25,10 @@
 
 与 18° 同格式的另外两幅 `forces_100us.csv`（33 列、740 个 100 μs 分箱），覆盖 **18.25° 与 19.75°** 的四条分支：`fine`（F16 细解 26,624 单元）、`raw`（原粗 52 单元）、`nominal`（仅补力 52 单元）、`pd`（PD 思路 52 单元）的**后跟与前掌原生竖向力**，以及名义/PD 施加补力、亏损量与力平衡残差。详见 `force_balance/README.md`。
 
+### 58–74 ms 几何与接触诊断（`geometry_58_74ms/`）
+
+两个留出角的 **F16 细解**与 **GP 补力 + PD（reference_pd）** 在 58–74 ms、20 μs/帧（801 帧）的前掌候选节点全局坐标/速度、足板位姿、间隙/压入量/激活掩码、逐节点施加 PD 反馈力与界面接触力；另附对应的 `audit.json`、`PADTHR_0000.out`、`PADTHR_0001.out`、`threshold_pd.cfg`、原始 `threshold_autonomous_gp_userwi.c` 及编译运行说明。详见 `geometry_58_74ms/README.md`。
+
 ### C52/F16 接触卡与生成脚本（`contact_cards/`、`scripts/`）
 
 - `contact_cards/`：`a18p25/` 与 `a19p75/` 下 C52（52 单元）与 F16（26,624 单元）的 `PADTHR_0000.rad`（含 `/INTER/TYPE24/2`）、`PADTHR_0001.rad`、`model.npz`；`scripts/generate_contact_card.py` 已验证可逐字节复现四份 Starter 卡。

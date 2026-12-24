@@ -1,0 +1,308 @@
+ PADTHR_0001.out
+************************************************************************
+**                                                                    **
+**                                                                    **
+**                         OpenRadioss Engine                         **
+**                                                                    **
+**            Non-linear Finite Element Analysis Software             **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+**                  Windows 64 bits, Intel compiler                   **
+**                      Double Precision Version                      **
+**                                                                    **
+**                                                                    **
+**                                                                    **
+************************************************************************
+** OpenRadioss Software                                               **
+** COPYRIGHT (C) 2026 Siemens                                         **
+** Licensed under GNU Affero General Public License.                  **
+** See License file.                                                  **
+************************************************************************
+ 
+ NUMBER OF SPMD DOMAINS           1
+ NUMBER OF THREADS PER DOMAIN     6
+ NUMBER OF HMPP PROCESSES         6
+  
+ COMPUTATION HARDWARE DESCRIPTION
+  
+ HOSTNAME     CPU TYPE, FREQUENCY AND MEMORY
+ DESKTOP-6HSHIS9   11th Gen Intel(R) Core(TM) i7-11700K @ 3.60GHz (x86_64), 3600 MHz,  42173 MB RAM,  75101 MB swap
+  
+ STACKSIZE  . . . . . . . . . . . . . . . . . . . . 1430 MB
+ THREAD STACKSIZE . . . . . . . . . . . . . . . . . 400 MB
+ 
+************************************************************************
+
+
+ PADTHRD01                                                                       
+
+
+ FINAL TIME . . . . . . . . . . . . . . . . . . .  0.7406000E-01
+
+ TIME INTERVAL FOR TIME HISTORY PLOTS . . . . . .  0.2000000E-04
+
+ TIME STEP SCALE FACTOR . . . . . . . . . . . . .  0.9000000    
+
+ MINIMUM TIME STEP  . . . . . . . . . . . . . . .   0.000000    
+
+
+ NODAL TIME STEP SCALE FACTOR,  . . . . . . . . .  0.6700000    
+ NODAL MINIMUM TIME STEP. . . . . . . . . . . . .  0.1000000E-09
+ MIN. TIME FLAG . . . . . . . . . . . . . . . . .     1
+    1:STOP. . . . . . . . . . . . . . . . . . . . 
+    3:INCREASE MASS, ORIGINAL FORMULATION . . . . 
+    8:INCREASE MASS, IMPROVED FORMULATION . . . . 
+
+
+ BRICK TIME STEP SCALE FACTOR . . . . . . . . . .  0.9000000    
+ BRICK MINIMUM TIME STEP. . . . . . . . . . . . .   0.000000    
+ MIN. TIME STEP FLAG (1:STOP RUN, 2:DELETE BRICK)     0
+
+ QUAD TIME STEP SCALE FACTOR. . . . . . . . . . .  0.9000000    
+ QUAD MINIMUM TIME STEP . . . . . . . . . . . . .   0.000000    
+ MIN. TIME STEP FLAG (1:STOP RUN, 2:DELETE QUAD).     0
+
+ SHELL TIME STEP SCALE FACTOR . . . . . . . . . .  0.9000000    
+ SHELL MINIMUM TIME STEP. . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP, 2:DELETE, 3:SMALL STRAIN)    0
+
+ TRUSS TIME STEP SCALE FACTOR . . . . . . . . . .  0.9000000    
+ TRUSS MINIMUM TIME STEP. . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP, 2:DELETE). . . . . . . .     0
+
+ BEAM TIME STEP SCALE FACTOR. . . . . . . . . . .  0.9000000    
+ BEAM MINIMUM TIME STEP . . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP, 2:DELETE). . . . . . . .     0
+
+ SPRING TIME STEP SCALE FACTOR. . . . . . . . . .  0.9000000    
+ SPRING MINIMUM TIME STEP . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP, 2:DELETE). . . . . . . .     0
+
+ AIRBAG TIME STEP SCALE FACTOR. . . . . . . . . .  0.9000000    
+ AIRBAG MINIMUM TIME STEP . . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG (1:STOP). . . . . . . . . . . . .     0
+
+ CONTACT TIME STEP SCALE FACTOR . . . . . . . . .  0.9000000    
+ CONTACT MINIMUM TIME STEP. . . . . . . . . . . .   0.000000    
+ MIN. TIME FLAG(1:STOP, 2:REMOVE NODE FROM INTERF)    0
+
+ PRINTOUT CYCLE FREQUENCY . . . . . . . . . . . .  5000
+
+ RESTART CYCLE FREQUENCY. . . . . . . . . . . . .   10000000
+
+ MAXIMUM RESTART WRITE BEFORE OVERWRITE . . . . .     0
+
+ INVERS: INPUT DECK VERSION . . . . . . . . . . .  2023
+ ITTYP : FLAG FOR TYPE OF T-FILE. . . . . . . . .     4
+
+ INITIAL TIME STEP. . . . . . . . . . . . . . . .  0.4000000E-06
+ MAXIMUM TIME STEP. . . . . . . . . . . . . . . .  0.4000000E-06
+
+ PARALLEL ARITHMETIC ON
+ NUMBER OF INTERFACES TO BE ELIMINATED. . . . . .        0
+
+ NUMBER OF PARTS TO BE ELIMINATED . . . . . . . .        0
+
+ NUMBER OF SOLID  ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF QUAD   ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF SHELL  ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF TRUSS  ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF BEAM   ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF SPRING ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF SH_3N  ELEMENT BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF  SPH PARTICLES BLOCKS TO BE ELIMINATED        0
+
+ NUMBER OF RIGID LINKS. . . . . . . . . . . . . .        0
+
+ NUMBER OF NEW BOUNDARY CONDITIONS. . . . . . . .        0
+
+
+ TIME FOR FIRST ANIMATION-FILE PLOT . . . . . . .  0.1000000E+31
+ TIME INTERVAL FOR ANIMATION-FILE PLOTS . . . . .   0.000000    
+ TIME TO STOP ANIMATION-FILE PLOTS. . . . . . . .  0.1000000E+21
+ SENSOR FOR ANIMATION-FILE PLOTS. . . . . . . . .          0
+ TIME INTERVAL FOR SENSOR ANIMATION-FILE PLOTS. .   0.000000    
+
+ VARIABLE SAVED ON ANIMATION FILES (1: YES) :
+      PLASTIC STRAIN. . . . . .     0
+      DENSITY     (SOLID ONLY).     0
+      SPECIFIC ENERGY . . . . .     0
+      HOURGLASS ENERGY. . . . .     0
+      TEMPERATURE (SOLID ONLY).     0
+      THICKNESS   (SHELL ONLY).     0
+      PRESSURE    (SOLID ONLY).     0
+      VON MISES . . . . . . . .     0
+      TURBULENT ENERGY (FLUID).     0
+      TURBULENT VISCOSITY(FLUID)    0
+      VORTICITY (FLUID) . . . .     0
+ NODAL VALUES SAVED ON ANIMATION FILES (1: YES) :
+      PRESSURE. . . . . . . . .     0
+      DENSITY . . . . . . . . .     0
+      TEMPERATURE . . . . . . .     0
+ VECTOR SAVED ON ANIMATION FILES (1: YES) :
+      VELOCITY VECTOR . . . . .     0
+      DISPLACEMENT VECTOR . . .     0
+      ACCELERATION VECTOR . . .     0
+      CONTACT FORCES. . . . . .     0
+      INTERNAL FORCES . . . . .     0
+      EXTERNAL FORCES . . . . .     0
+      SECTION RBY RWALL FORCES.     0
+      ROTATIONAL VELOCITY VECTOR    0
+      CONTACT PRESSURE (VECTORS)    0
+ SHELL TENSOR SAVED ON ANIMATION FILES (1: YES) :
+      MEMBRANE STRESS . . . . .     0
+      BENDING STRESS(MOMENT/T^2)    0
+      UPPER LAYER STRESS. . . .     0
+      LOWER LAYER STRESS. . . .     0
+      MEMBRANE STRAIN . . . . .     0
+      CURVATURE . . . . . . . .     0
+      UPPER LAYER STRAIN. . . .     0
+      LOWER LAYER STRAIN. . . .     0
+ NODAL MASS SAVED ON ANIMATION FILES (1: YES) :    0
+ KEEP DELETED ELEMENT (1: YES) :    0
+
+
+ 29/11/2026
+   CYCLE    TIME      TIME-STEP  ELEMENT          ERROR  I-ENERGY    K-ENERGY T  K-ENERGY R  EXT-WORK     MAS.ERR     TOTAL MASS  MASS ADDED
+       0   0.000      0.2445E-06 NODE       13794   0.0%   0.000      0.4119E-01   0.000       0.000       0.000       3.261       0.000    
+    5000  0.1222E-02  0.2445E-06 NODE       13794   0.0% -0.2776E-25  0.4628E-01  0.1945E-34  0.5088E-02   0.000       3.261       0.000    
+   10000  0.2445E-02  0.2445E-06 NODE       13794  -0.0%  0.5585E-05  0.5166E-01  0.3236E-28  0.1047E-01   0.000       3.261       0.000    
+   15000  0.3667E-02  0.2444E-06 NODE         209  -0.0%  0.1168E-02  0.5615E-01  0.7570E-05  0.1613E-01   0.000       3.261       0.000    
+   20000  0.4889E-02  0.2445E-06 NODE       13586  -0.0%  0.4864E-02  0.5815E-01  0.1364E-03  0.2196E-01   0.000       3.261       0.000    
+   25000  0.6112E-02  0.2445E-06 NODE       13586   0.0%  0.1101E-01  0.5723E-01  0.7566E-03  0.2781E-01   0.000       3.261       0.000    
+   30000  0.7334E-02  0.2445E-06 NODE       13586   0.0%  0.1871E-01  0.5351E-01  0.2516E-02  0.3354E-01   0.000       3.261       0.000    
+   35000  0.8556E-02  0.2445E-06 NODE       13586   0.0%  0.2639E-01  0.4757E-01  0.6236E-02  0.3901E-01   0.000       3.261       0.000    
+   40000  0.9778E-02  0.2444E-06 NODE         209   0.0%  0.3223E-01  0.4034E-01  0.1272E-01  0.4409E-01   0.000       3.261       0.000    
+   45000  0.1100E-01  0.2445E-06 NODE       13586   0.0%  0.3466E-01  0.3294E-01  0.2230E-01  0.4871E-01   0.000       3.261       0.000    
+   50000  0.1222E-01  0.2445E-06 NODE         209   0.0%  0.3297E-01  0.2635E-01  0.3470E-01  0.5283E-01   0.000       3.261       0.000    
+   55000  0.1344E-01  0.2445E-06 NODE       13586   0.0%  0.2761E-01  0.2118E-01  0.4887E-01  0.5647E-01   0.000       3.261       0.000    
+   60000  0.1467E-01  0.2445E-06 NODE       13586   0.0%  0.2001E-01  0.1780E-01  0.6309E-01  0.5970E-01   0.000       3.261       0.000    
+   65000  0.1589E-01  0.2445E-06 NODE       13586   0.0%  0.1208E-01  0.1596E-01  0.7581E-01  0.6265E-01   0.000       3.261       0.000    
+   70000  0.1711E-01  0.2444E-06 NODE         209   0.0%  0.5524E-02  0.1562E-01  0.8550E-01  0.6546E-01   0.000       3.261       0.000    
+   75000  0.1833E-01  0.2445E-06 NODE       13586   0.0%  0.1430E-02  0.1670E-01  0.9134E-01  0.6827E-01   0.000       3.261       0.000    
+   80000  0.1956E-01  0.2445E-06 NODE         209   0.0%  0.2254E-04  0.1899E-01  0.9342E-01  0.7125E-01   0.000       3.261       0.000    
+   85000  0.2078E-01  0.2445E-06 NODE       13586   0.0%  0.1061E-04  0.2233E-01  0.9333E-01  0.7449E-01   0.000       3.261       0.000    
+   90000  0.2200E-01  0.2444E-06 NODE         209   0.0%  0.8473E-05  0.2587E-01  0.9333E-01  0.7802E-01   0.000       3.261       0.000    
+   95000  0.2322E-01  0.2444E-06 NODE           1   0.0%  0.1149E-04  0.2968E-01  0.9336E-01  0.8185E-01   0.000       3.261       0.000    
+  100000  0.2444E-01  0.2444E-06 NODE         209   0.0%  0.5811E-05  0.3387E-01  0.9330E-01  0.8598E-01   0.000       3.261       0.000    
+  105000  0.2567E-01  0.2444E-06 NODE         209   0.0%  0.1167E-04  0.3823E-01  0.9335E-01  0.9041E-01   0.000       3.261       0.000    
+  110000  0.2689E-01  0.2444E-06 NODE         209   0.0%  0.7600E-05  0.4294E-01  0.9337E-01  0.9513E-01   0.000       3.261       0.000    
+  115000  0.2811E-01  0.2444E-06 NODE           1   0.0%  0.9484E-05  0.4798E-01  0.9334E-01  0.1001       0.000       3.261       0.000    
+  120000  0.2933E-01  0.2444E-06 NODE         209   0.0%  0.6910E-05  0.5318E-01  0.9346E-01  0.1055       0.000       3.261       0.000    
+  125000  0.3055E-01  0.2445E-06 NODE         209   0.0%  0.1023E-04  0.5888E-01  0.9336E-01  0.1111       0.000       3.261       0.000    
+  130000  0.3178E-01  0.2444E-06 NODE         209   0.0%  0.1022E-04  0.6482E-01  0.9333E-01  0.1170       0.000       3.261       0.000    
+  135000  0.3300E-01  0.2445E-06 NODE           1   0.0%  0.8072E-05  0.7098E-01  0.9338E-01  0.1232       0.000       3.261       0.000    
+  140000  0.3422E-01  0.2445E-06 NODE         209   0.0%  0.1120E-04  0.7754E-01  0.9330E-01  0.1297       0.000       3.261       0.000    
+  145000  0.3544E-01  0.2444E-06 NODE           1   0.0%  0.8873E-05  0.8430E-01  0.9334E-01  0.1365       0.000       3.261       0.000    
+  150000  0.3667E-01  0.2444E-06 NODE           1   0.0%  0.1179E-04  0.9135E-01  0.9337E-01  0.1435       0.000       3.261       0.000    
+  155000  0.3789E-01  0.2443E-06 NODE           1   0.0%  0.7023E-05  0.9879E-01  0.9332E-01  0.1509       0.000       3.261       0.000    
+  160000  0.3911E-01  0.2444E-06 NODE         209   0.0%  0.1149E-04  0.1064      0.9338E-01  0.1586       0.000       3.261       0.000    
+  165000  0.4033E-01  0.2445E-06 NODE       13794   0.0%  0.7717E-05  0.1144      0.9339E-01  0.1666       0.000       3.261       0.000    
+  170000  0.4155E-01  0.2445E-06 NODE           1   0.0%  0.9483E-05  0.1227      0.9337E-01  0.1749       0.000       3.261       0.000    
+  175000  0.4278E-01  0.2444E-06 NODE         209   0.0%  0.8626E-05  0.1312      0.9341E-01  0.1834       0.000       3.261       0.000    
+  180000  0.4400E-01  0.2445E-06 NODE           1   0.0%  0.1081E-04  0.1402      0.9332E-01  0.1923       0.000       3.261       0.000    
+  185000  0.4522E-01  0.2444E-06 NODE         209   0.0%  0.1101E-04  0.1493      0.9330E-01  0.2015       0.000       3.261       0.000    
+  190000  0.4644E-01  0.2444E-06 NODE           1   0.0%  0.8167E-05  0.1587      0.9337E-01  0.2109       0.000       3.261       0.000    
+  195000  0.4766E-01  0.2444E-06 NODE         209   0.0%  0.1274E-04  0.1685      0.9332E-01  0.2207       0.000       3.261       0.000    
+  200000  0.4889E-01  0.2444E-06 NODE           1   0.0%  0.9696E-05  0.1785      0.9336E-01  0.2307       0.000       3.261       0.000    
+  205000  0.5011E-01  0.2444E-06 NODE           1   0.0%  0.1160E-04  0.1888      0.9340E-01  0.2411       0.000       3.261       0.000    
+  210000  0.5133E-01  0.2443E-06 NODE           1   0.0%  0.7652E-05  0.1995      0.9338E-01  0.2517       0.000       3.261       0.000    
+  215000  0.5255E-01  0.2444E-06 NODE           1   0.0%  0.1150E-04  0.2104      0.9338E-01  0.2626       0.000       3.261       0.000    
+  220000  0.5377E-01  0.2445E-06 NODE       13586   0.0%  0.9452E-05  0.2217      0.9338E-01  0.2739       0.000       3.261       0.000    
+  225000  0.5500E-01  0.2445E-06 NODE           1   0.0%  0.1013E-04  0.2333      0.9332E-01  0.2854       0.000       3.261       0.000    
+  230000  0.5622E-01  0.2444E-06 NODE           1   0.0%  0.9787E-05  0.2450      0.9337E-01  0.2972       0.000       3.261       0.000    
+  235000  0.5744E-01  0.2444E-06 NODE           1   0.0%  0.1093E-04  0.2572      0.9333E-01  0.3093       0.000       3.261       0.000    
+  240000  0.5866E-01  0.2444E-06 NODE           1   0.0%  0.1194E-04  0.2696      0.9330E-01  0.3218       0.000       3.261       0.000    
+  245000  0.5989E-01  0.2444E-06 NODE         209   0.0%  0.9165E-05  0.2823      0.9339E-01  0.3345       0.000       3.261       0.000    
+  250000  0.6111E-01  0.2437E-06 NODE       13794  -0.0%  0.7718E-02  0.2895      0.9141E-01  0.3474       0.000       3.261       0.000    
+  255000  0.6232E-01  0.2410E-06 NODE       13794  -0.0%  0.6245E-01  0.2675      0.7139E-01  0.3602       0.000       3.261       0.000    
+  260000  0.6352E-01  0.2406E-06 NODE       13794  -0.0%  0.2026      0.1843      0.2580E-01  0.3716       0.000       3.261       0.000    
+  265000  0.6471E-01  0.2385E-06 NODE       13794  -0.1%  0.3487      0.7190E-01  0.3348E-03  0.3800       0.000       3.261       0.000    
+  270000  0.6591E-01  0.2377E-06 NODE       13794  -0.1%  0.3659      0.7520E-02  0.5156E-01  0.3840       0.000       3.261       0.000    
+   CYCLE    TIME      TIME-STEP  ELEMENT          ERROR  I-ENERGY    K-ENERGY T  K-ENERGY R  EXT-WORK     MAS.ERR     TOTAL MASS  MASS ADDED
+  275000  0.6710E-01  0.2385E-06 NODE       13794  -0.0%  0.2367      0.1470E-01  0.1732      0.3836       0.000       3.261       0.000    
+  280000  0.6830E-01  0.2403E-06 NODE       13794  -0.0%  0.8312E-01  0.5270E-01  0.2850      0.3797       0.000       3.261       0.000    
+  285000  0.6951E-01  0.2427E-06 NODE           1  -0.0%  0.3637E-01  0.8944E-01  0.2889      0.3735       0.000       3.261       0.000    
+  290000  0.7072E-01  0.2426E-06 NODE           1  -0.0%  0.5680E-01  0.1272      0.2230      0.3659       0.000       3.261       0.000    
+  295000  0.7193E-01  0.2423E-06 NODE         209  -0.0%  0.6823E-01  0.1805      0.1491      0.3567       0.000       3.261       0.000    
+  300000  0.7314E-01  0.2425E-06 NODE         209  -0.0%  0.5652E-01  0.2394      0.9100E-01  0.3457       0.000       3.261       0.000    
+
+     RESTART FILES: PADTHR_0001_[0001-0001].rst WRITTEN
+     -------------
+
+  
+                           ** CPU USER TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  CONTSORT  CONTFOR   ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .1133E+04 .1882E+03 .4255E+05 .1999E+04 .1253E+04 .4814E+03 .3480E+02 .2072E+04 .5099E+05
+  
+ 
+                   ** CUMULATIVE CPU TIME SUMMARY **
+  
+ CONTACT SORTING.............: .1133E+04     2.22 % 
+ CONTACT FORCES..............: .1882E+03     0.37 % 
+ ELEMENT FORCES..............: .4255E+05    83.44 % 
+ KINEMATIC COND..............: .1999E+04     3.92 % 
+ INTEGRATION.................: .1253E+04     2.46 % 
+ ASSEMBLING..................: .2072E+04     4.06 % 
+ OTHERS (including I/O)......: .1801E+04     3.53 % 
+ TOTAL.......................: .5099E+05   100.00 % 
+  
+  
+                           ** ELAPSED TIME **
+  
+  
+                        ** SUMMARY **
+  
+ #PROC  CONTSORT  CONTFOR   ELEMENT   KINCOND   INTEG     IO        T0        ASM       RESOL    
+   1   .5859E+03 .8564E+02 .8228E+04 .9940E+03 .5727E+03 .2160E+03 .1070E+02 .9131E+03 .1219E+05
+  
+                   ** MEMORY USAGE STATISTICS **
+  
+ TOTAL MEMORY USED .........................:      230 MB
+ MAXIMUM MEMORY PER PROCESSOR...............:      230 MB
+ MINIMUM MEMORY PER PROCESSOR...............:      230 MB
+ AVERAGE MEMORY PER PROCESSOR...............:      230 MB
+  
+                   ** DISK USAGE STATISTICS **
+  
+ TOTAL DISK SPACE USED .....................:       1647 MB
+ ANIMATION/H3D/TH/OUTP SIZE ................:       1547 MB
+ RESTART FILE SIZE .........................:        100 MB
+  
+                   ** COMPUTE TIME INFORMATION **
+                        ** CURRENT ENGINE **
+  
+ EXECUTION STARTED .........................:      2026/11/29  15:29:52
+ EXECUTION COMPLETED .......................:      2026/11/29  18:53:05
+  
+ ELAPSED TIME     =      12193.98 s
+                          3:23:13
+
+
+
+     NORMAL TERMINATION      
+
+
+
+     TOTAL NUMBER OF CYCLES  :  303773
+
+  
+                   ** COMPUTE RUNTIME INFORMATION SUMMARY **
+  
+        STARTER RUNTIME =          2.74s (00:00:02)
+ # 001   ENGINE RUNTIME =      12193.98s (03:23:13)
+ ------------------------------ 
+ STARTER+ENGINE RUNTIME =      12196.72s (03:23:16)
+  

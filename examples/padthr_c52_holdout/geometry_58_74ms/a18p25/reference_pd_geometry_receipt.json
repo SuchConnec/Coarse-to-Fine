@@ -1,0 +1,122 @@
+{
+  "angle_deg": 18.25,
+  "lane": "reference_pd",
+  "source": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\a18p25\\reference_pd",
+  "t01_sha256": "62c0a87ba1d5b7104a4d3cedfcb3a5d90181046b051db88a740c78341bfcb0ee",
+  "model_sha256": "e202115147554bf8ba684591b36e16b50ef0e35adc4a129f90caaa1877829e32",
+  "frames": 801,
+  "frame_dt_us": 20.0,
+  "interval_ms": [
+    58.0,
+    74.0
+  ],
+  "candidate_nodes": 16,
+  "force_bins": 160,
+  "gap_cap_um": 10.0,
+  "sign": "positive upward in global Y; penetration_um = max(0, -gap_um)",
+  "velocity_note": "native saved VX/VY at 20 us T01 stamps (half-step clock convention applies)",
+  "native_interface_force_note": "TYPE24/T01 records interface resultant FNX/FNY, not per-node contact force",
+  "arrays": {
+    "time_s": [
+      801
+    ],
+    "frame_dt_s": [],
+    "node_ids": [
+      16
+    ],
+    "node_xy_m": [
+      801,
+      16,
+      2
+    ],
+    "node_vxy_m_s": [
+      801,
+      16,
+      2
+    ],
+    "gap_um": [
+      801,
+      16
+    ],
+    "penetration_um": [
+      801,
+      16
+    ],
+    "activation": [
+      801,
+      16
+    ],
+    "min_node_gap_um": [
+      801
+    ],
+    "min_edge_gap_um": [
+      801
+    ],
+    "edge_penetration_um": [
+      801
+    ],
+    "contact_active": [
+      801
+    ],
+    "vn_mm_s": [
+      801,
+      16
+    ],
+    "vt_mm_s": [
+      801,
+      16
+    ],
+    "plate_master_xy_m": [
+      801,
+      2
+    ],
+    "plate_master_vxy_m_s": [
+      801,
+      2
+    ],
+    "plate_angle_deg": [
+      801
+    ],
+    "plate_corners_xy_m": [
+      801,
+      4,
+      2
+    ],
+    "force_edges_ms": [
+      161
+    ],
+    "heel_fy_N": [
+      160
+    ],
+    "forefoot_fy_N": [
+      160
+    ],
+    "heel_fx_N": [
+      160
+    ],
+    "forefoot_fx_N": [
+      160
+    ],
+    "forefoot_active_100us": [
+      160
+    ],
+    "forefoot_active_20us": [
+      801
+    ],
+    "ground_profile_m": [
+      59,
+      2
+    ],
+    "pd_node_ids": [
+      56
+    ],
+    "pd_node_fx_N": [
+      801,
+      56
+    ],
+    "pd_node_fy_N": [
+      801,
+      56
+    ]
+  }
+}

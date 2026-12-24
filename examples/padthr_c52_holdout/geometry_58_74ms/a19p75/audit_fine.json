@@ -1,0 +1,56 @@
+{
+  "status": "postprocessed",
+  "reference_certified": false,
+  "min_saved_corner_jacobian_ratio": 0.32200897639262854,
+  "max_heel_vertical_overlap_um": 0.000420511847565308,
+  "max_forefoot_vertical_overlap_um": 0.0,
+  "rigid_attachment_max_error_m": 2.988826547367651e-10,
+  "fixed_ground_max_abs_displacement_or_velocity": 0.0,
+  "expected_total_native_mass_kg": 3.2610750309375334,
+  "native_mass_kg": 3.261075019836426,
+  "max_native_mass_change_kg": 0.0,
+  "peak_100us_vertical_force_n": [
+    143.61050963982134,
+    372.1086925958865
+  ],
+  "peak_absolute_100us_forefoot_horizontal_force_n": 2.436259088107353,
+  "pad_contact_impulse_xy_ns": [
+    [
+      0.0,
+      1.0182794326354603
+    ],
+    [
+      0.007146025076508522,
+      1.825559377670288
+    ]
+  ],
+  "max_energy_ledger_residual_over_initial_kinetic": 0.001209110044430765,
+  "max_xy_momentum_residual_over_initial_vertical_momentum": 0.0002165007511995319,
+  "final_xy_momentum_residual_ns": [
+    7.858015244853467e-06,
+    -3.166814430932696e-05
+  ],
+  "estimated_heel_wall_work_j": -9.457490755648834e-06,
+  "final_type24_global_contact_energy_j": 0.0,
+  "source_t01_sha256": "ac1cdbef6bb5398d3fa194878feb0bbf06fa65eb955f3c7dfe1760d7e45a5fa6",
+  "notes": [
+    "Overlap is sampled vertical node-to-faceted-heightfield geometry, not internal native penalty depth.",
+    "Ledger includes contact elastic/dissipated energy and heel-wall work; it is not a no-dissipation claim.",
+    "Momentum uses saved native samples; it is a global audit, not an exact single-step force certification.",
+    "Raw velocity clock is time_s minus half the actual native dt; trajectory exports both clocks."
+  ],
+  "checks": {
+    "positive_jacobian": true,
+    "heel_overlap_below_5um": true,
+    "forefoot_overlap_below_5um": true,
+    "all_forefoot_nodes_within_terrain": true,
+    "rigid_bond_error_below_0p1um": true,
+    "ground_fixed": true,
+    "native_mass_error_below_1mg": true,
+    "native_mass_constant": true,
+    "requested_time_step": false,
+    "ledger_residual_below_2pct": true,
+    "momentum_residual_below_2pct": true,
+    "both_pads_activate": true
+  }
+}

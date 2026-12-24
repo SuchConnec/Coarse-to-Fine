@@ -1,0 +1,30 @@
+{
+  "status": "native_completed",
+  "method": "reference_pd",
+  "elements": 52,
+  "tilt_deg": 18.25,
+  "dt_s": 4e-07,
+  "end_s": 0.074,
+  "nominal_update_s": 2e-06,
+  "feedback_update_s": 8e-07,
+  "starter_wall_s": 1.440864900010638,
+  "starter_sha256": "4826f3010ef520ebb85281b21ab102ba96604f064d4436ad20b1d4a05f61d194",
+  "restart_sha256": "8260ba672003a8e50fa96f0fe1401b3cda48c6aacb53c845366d7107c75f6600",
+  "nominal_sha256": "3d7a5851d41bc66311f0263cd9ce89e9465606da5708ea1e042135e2207d834f",
+  "callback_sha256": "7de5b1fdea129566f42dbd13f6108daa67df772a5b4dd14d41cf6e540582f973",
+  "phase_sha256": "4f977715f8817362b509e142d6f8665de5f800e6f69f0a4075e57a50766f8bd5",
+  "proportional_damping_gains": [
+    100000000.0,
+    20000.0
+  ],
+  "artificial_pulse": false,
+  "uses_holdout_fine": false,
+  "engine_wall_s": 136.2713356000604,
+  "max_native_nominal_delta": 0.0,
+  "max_abs_feedback_N": 7.083291334676272,
+  "nominal_work_J": 0.008643851647008576,
+  "feedback_work_J": -0.0012274003043423894,
+  "nominal_prediction_bins": 37000,
+  "feedback_update_cycles": 2,
+  "physical_checks_passed": true
+}

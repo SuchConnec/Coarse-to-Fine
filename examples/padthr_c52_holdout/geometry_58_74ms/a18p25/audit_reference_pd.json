@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "no_imposed_motion": true,
+    "both_contact_algorithms_present": true,
+    "both_pad_reactions_positive": true,
+    "positive_jacobians": true,
+    "fixed_terrain": true,
+    "native_mass_constant": true,
+    "rigid_bond_geometry": true,
+    "energy_residual_below_2pct": true,
+    "xy_momentum_residual_below_2pct": true,
+    "heel_node_gap_above_minus_5um": true,
+    "fore_node_gap_above_minus_5um": true
+  },
+  "imposed_motion_cards": 0,
+  "native_rwall_cards": 1,
+  "native_type24_cards": 1,
+  "cload_cards": 0,
+  "applied_xy_impulse_Ns": [
+    0.0070680081542683635,
+    1.5340501426888842
+  ],
+  "applied_work_estimate_J": 0.007954435717176576,
+  "estimated_wall_work_J": -0.0006788667997997804,
+  "max_relative_energy_residual": 0.0031800092897572474,
+  "max_relative_xy_momentum_residual": 0.0008563832547257241,
+  "pad_vertical_peak_N": [
+    153.21731567384595,
+    23.160576820375994
+  ],
+  "pad_impulse_xy_Ns": [
+    [
+      0.0,
+      1.3189798593521118
+    ],
+    [
+      0.0012031893711537123,
+      0.11165052652359009
+    ]
+  ],
+  "min_heel_node_gap_m": -3.103947203431101e-10,
+  "min_fore_node_gap_m": 1.2083949187120802e-05,
+  "min_fore_edge_gap_m": -0.0002660712775627589,
+  "minimum_quad_jacobian_ratio": 0.7558486798552723,
+  "max_rigid_bond_error_m": 2.845376573246128e-10
+}

@@ -1,0 +1,115 @@
+{
+  "case": "PADTHR",
+  "tilt_deg": 18.25,
+  "refinement": 16,
+  "dt_s": 4e-07,
+  "end_s": 0.074,
+  "history_dt_s": 2e-05,
+  "requested_openmp_threads": 6,
+  "status": "reference_run_completed",
+  "bump_height_mm": 1.25,
+  "bump_support_width_mm": 14.0,
+  "bump_center_global_x_mm": 54.0,
+  "terrain_step_mm": 0.25,
+  "gap_cap_per_side_m": 1e-05,
+  "stiffness_scale": 1.0,
+  "numerical_contact_viscosity": 0.05,
+  "ground_contact_support_young_pa": 100000000.0,
+  "ground_contact_support_thickness_m": 0.05,
+  "nominal_type24_stiffness_per_secondary_n_m": 2500000.0,
+  "force_window_s": 0.0001,
+  "run_authorization": "PADTHR one-dimensional angle campaign after the coarse mesh gate",
+  "contact_template": "F:/Coarse-to-Fine/COMAN-C2F-v02/eccentric_AC_F2_contact_30ms_02/A_landing/HEELAX_0000.rad",
+  "contact_reference": "https://help.altair.com/hwsolvers/rad/topics/solvers/rad/inter_type24_starter_r.htm",
+  "base_source_sha256": "115a87a54320527b97482560aa5171c71cfb244573461153ca258cdc7abec250",
+  "threshold_source_sha256": "ec12b3aafb55deae823accf2cc0575092d8718684924ac6a0b899e58f6d94fc9",
+  "starter_sha256": "43e04aaafad058697796f549a144b967b65d81f42ef451b50cdee74cba14dd5c",
+  "engine_sha256": "c01922df0a6b7fcba14b2c2fa9414ae139fcab56e46be52e5f757f66681a9ea6",
+  "model_sha256": "d9fed80690e73f101c3a7f69c2f806d2d22ac1e036d2d0e52f1e28b0b0c11fc2",
+  "geometry": {
+    "checks": {
+      "positive_pad_jacobian": true,
+      "upward_terrain_normals": true,
+      "disjoint_contact_groups": true,
+      "positive_forefoot_initial_clearance": true
+    },
+    "moving_mass_kg": 2.059617475760342,
+    "fixed_ground_mass_kg": 1.2014575551771918,
+    "forefoot_min_initial_vertical_clearance_mm": 28.684744048856285,
+    "terrain_midpoint_linearization_error_um": 1.1931228968424696,
+    "terrain_facets": 58,
+    "moving_q4": 26624
+  },
+  "notes": [
+    "Preparation does not constitute native-card validation or a successful solve.",
+    "Zero-height TYPE24 control is required to isolate terrain from RWALL-to-TYPE24 changes.",
+    "Ground is a faceted approximation to a C2 profile; terrain is identical across pad meshes.",
+    "Ground mass is fixed and excluded from moving-body gravity and momentum.",
+    "Ground E times thickness sets TYPE24 penalty stiffness; it is a numerical support, not a calibrated floor material.",
+    "Normal reaction on a slope can contain X force with zero friction.",
+    "Existing flat-ground visualizer needs ground_profile_m support for this case."
+  ],
+  "reference_role": "F16 PADTHR angle sample with stock native physical audit",
+  "certification_driver_sha256": "33416979a1dc8bab6f3ef80bcf115efe29d14c219f5c2f3d451acd37766978c4",
+  "starter_execution": {
+    "command": [
+      "D:\\2026Spring\\Coarse-to-Fine\\FEM\\Fortran\\OpenRadioss_win64_latest-20260728\\OpenRadioss\\exec\\starter_win64.exe",
+      "-i",
+      "PADTHR_0000.rad",
+      "-np",
+      "1",
+      "-nt",
+      "6"
+    ],
+    "elapsed_s": 2.9547028000233695,
+    "timeout_s": 16000.0,
+    "requested_openmp_threads": 6,
+    "omp_dynamic": false,
+    "kmp_affinity": "disabled",
+    "executable_sha256": "961eca1640c321b0cb4893c8481942e5162e89ea292d64e964deea1b5ead96d6"
+  },
+  "starter_warning_ids": [
+    "1912",
+    "312"
+  ],
+  "engine_execution": {
+    "command": [
+      "D:\\2026Spring\\Coarse-to-Fine\\FEM\\Fortran\\OpenRadioss_win64_latest-20260728\\OpenRadioss\\exec\\engine_win64.exe",
+      "-i",
+      "PADTHR_0001.rad",
+      "-nt",
+      "6"
+    ],
+    "elapsed_s": 12194.170878999983,
+    "timeout_s": 16000.0,
+    "requested_openmp_threads": 6,
+    "omp_dynamic": false,
+    "kmp_affinity": "disabled",
+    "executable_sha256": "53625d1fdc32991b0f51c368c648a5c184fd3bc43875553b4653132445e4b8e8"
+  },
+  "reference_certified": false,
+  "actual_dt_range_s": [
+    2.3524411574271653e-07,
+    2.444880635721347e-07
+  ],
+  "native_history_time_range_s": [
+    0.0,
+    0.07404008507728577
+  ],
+  "native_history_sample_count": 3703,
+  "t01_sha256": "27e96652cc3c1b8bf480556666410e734afef4e0a29bd5003d3eeefc73b600cd",
+  "checks": {
+    "positive_jacobian": true,
+    "heel_overlap_below_5um": true,
+    "forefoot_overlap_below_5um": true,
+    "all_forefoot_nodes_within_terrain": true,
+    "rigid_bond_error_below_0p1um": true,
+    "ground_fixed": true,
+    "native_mass_error_below_1mg": true,
+    "native_mass_constant": true,
+    "requested_time_step": false,
+    "ledger_residual_below_2pct": true,
+    "momentum_residual_below_2pct": true,
+    "both_pads_activate": true
+  }
+}
