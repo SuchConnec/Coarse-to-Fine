@@ -1,0 +1,1260 @@
+{
+  "training": [
+    {
+      "angle_deg": 18.0,
+      "path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a18p00",
+      "sha256": "2649958d33bb3cbb43efd98d8d2ebf201b0ae656dac96dcfcf72fdcc852b6c36",
+      "events_s": [
+        0.0,
+        0.0027,
+        0.0194,
+        0.059800000000000006,
+        0.0669,
+        0.0697,
+        0.074
+      ],
+      "case_score": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\gate_c52_oracle\\case_score.json"
+    },
+    {
+      "angle_deg": 18.3,
+      "path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a18p30",
+      "sha256": "c9bf28fe0cc81b1b60fbc8b7db61de7ca72c95c3d8ad169972c3ca423e800253",
+      "events_s": [
+        0.0,
+        0.0027,
+        0.0194,
+        0.060500000000000005,
+        0.0671,
+        0.0703,
+        0.074
+      ],
+      "case_score": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\training\\C52\\a18p30\\case_score.json"
+    },
+    {
+      "angle_deg": 18.5,
+      "path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a18p50",
+      "sha256": "303e33e3e3a1bf41c2075ef458add06149593b7929a51bc8b69702ccdcb5e181",
+      "events_s": [
+        0.0,
+        0.0027,
+        0.0194,
+        0.0609,
+        0.06720000000000001,
+        0.0708,
+        0.074
+      ],
+      "case_score": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\training\\C52\\a18p50\\case_score.json"
+    },
+    {
+      "angle_deg": 18.75,
+      "path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a18p75",
+      "sha256": "a9ae953b854b6f87b8804a222e32e59f356a4ff7097a8a0aa3c0dde2fad8b318",
+      "events_s": [
+        0.0,
+        0.0027,
+        0.0194,
+        0.061500000000000006,
+        0.0674,
+        0.0713,
+        0.074
+      ],
+      "case_score": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\training\\C52\\a18p75\\case_score.json"
+    },
+    {
+      "angle_deg": 18.95,
+      "path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a18p95",
+      "sha256": "7cd755e914fa2cb01e2dd3366b0512b0f66b71f8162169f48fcbd4a254fd7802",
+      "events_s": [
+        0.0,
+        0.0027,
+        0.0195,
+        0.061900000000000004,
+        0.06760000000000001,
+        0.0717,
+        0.074
+      ],
+      "case_score": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\training\\C52\\a18p95\\case_score.json"
+    },
+    {
+      "angle_deg": 19.2,
+      "path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a19p20",
+      "sha256": "01071c790fb8426bff2b5c268f339bc8920b2d89ba8406f3a6584bde18c04a47",
+      "events_s": [
+        0.0,
+        0.0027,
+        0.0195,
+        0.0625,
+        0.0679,
+        0.0722,
+        0.074
+      ],
+      "case_score": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\training\\C52\\a19p20\\case_score.json"
+    },
+    {
+      "angle_deg": 19.45,
+      "path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a19p45",
+      "sha256": "43e986244dbde9b7739906d288973a371f26c2f3147af9c63bf3626788ad5385",
+      "events_s": [
+        0.0,
+        0.0027,
+        0.0195,
+        0.063,
+        0.06810000000000001,
+        0.0728,
+        0.074
+      ],
+      "case_score": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\training\\C52\\a19p45\\case_score.json"
+    },
+    {
+      "angle_deg": 19.7,
+      "path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a19p70",
+      "sha256": "80c4723451f01b453c48697db4bf3bec9fb9577bf77b450b60f24a2cc5a3f686",
+      "events_s": [
+        0.0,
+        0.0027,
+        0.0195,
+        0.0636,
+        0.0684,
+        0.0733,
+        0.074
+      ],
+      "case_score": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\training\\C52\\a19p70\\case_score.json"
+    },
+    {
+      "angle_deg": 19.85,
+      "path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a19p85",
+      "sha256": "7800c0301ee7a72da5c556a39c953ef2fc904a12b573c08ca5364ce85fe6911b",
+      "events_s": [
+        0.0,
+        0.0027,
+        0.0196,
+        0.0639,
+        0.06860000000000001,
+        0.0736,
+        0.074
+      ],
+      "case_score": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\training\\C52\\a19p85\\case_score.json"
+    },
+    {
+      "angle_deg": 20.0,
+      "path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\references\\a20p00",
+      "sha256": "ea71cde65a8e1ad7de0c3263a74f84311c8e4eb230f99891286927426bd8a9cb",
+      "events_s": [
+        0.0,
+        0.0027,
+        0.0196,
+        0.06420000000000001,
+        0.0688,
+        0.07390000000000001,
+        0.074
+      ],
+      "case_score": "F:\\Coarse-to-Fine\\PADTHR-C2F\\tilt_active_20261127_r01\\gate_c52_a20p00\\case_score.json"
+    }
+  ],
+  "frozen_model": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\model\\model_receipt.json",
+  "methods": [
+    "linear",
+    "gp",
+    "linear_aligned",
+    "gp_aligned"
+  ],
+  "queries": {
+    "a18p25": {
+      "angle_deg": 18.25,
+      "scores": {
+        "whole": {
+          "raw": {
+            "local_q_um": 37.472106579730195,
+            "local_v_mm_s": 97.35465898284066,
+            "heel_fy_n": 3.0830497878843195,
+            "forefoot_fy_n": 2.5693929726507276,
+            "global_q_um": 54.74294450529682,
+            "global_v_mm_s": 97.31198091494288
+          },
+          "nominal": {
+            "local_q_um": 3.909101551710685,
+            "local_v_mm_s": 43.343482507963145,
+            "heel_fy_n": 3.408583528898435,
+            "forefoot_fy_n": 74.50355921265121,
+            "global_q_um": 3.9216467456856634,
+            "global_v_mm_s": 43.337840780195634
+          },
+          "reference_pd": {
+            "local_q_um": 3.318778087988889,
+            "local_v_mm_s": 39.305221797098255,
+            "heel_fy_n": 3.3567462399311516,
+            "forefoot_fy_n": 74.4512149101415,
+            "global_q_um": 3.3384747468825102,
+            "global_v_mm_s": 39.30013051008253
+          },
+          "linear": {
+            "local_q_um": 8.959794595272191,
+            "local_v_mm_s": 72.8642639310706,
+            "global_q_um": 8.966670808878723,
+            "global_v_mm_s": 72.84258968065186,
+            "heel_fy_n": 0.4445412875502463,
+            "forefoot_fy_n": 1.7583399017656052
+          },
+          "gp": {
+            "local_q_um": 8.219044054799927,
+            "local_v_mm_s": 73.30321014125828,
+            "global_q_um": 8.177045474057792,
+            "global_v_mm_s": 73.27925431290572,
+            "heel_fy_n": 0.38893757407250745,
+            "forefoot_fy_n": 1.887953439683749
+          },
+          "linear_aligned": {
+            "local_q_um": 3.841921864681179,
+            "local_v_mm_s": 40.32989064260807,
+            "global_q_um": 3.8727731345940546,
+            "global_v_mm_s": 40.32413600051934,
+            "heel_fy_n": 0.1297494722793028,
+            "forefoot_fy_n": 0.8396748919728702
+          },
+          "gp_aligned": {
+            "local_q_um": 3.354101646660828,
+            "local_v_mm_s": 39.51102318294734,
+            "global_q_um": 3.415336304324636,
+            "global_v_mm_s": 39.51542085856942,
+            "heel_fy_n": 0.17939460590785866,
+            "forefoot_fy_n": 0.7384029736787942
+          }
+        },
+        "front_touch": {
+          "raw": {
+            "local_q_um": 16.408278653030717,
+            "local_v_mm_s": 94.31366623446111,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 5.8670295645820785,
+            "global_q_um": 54.32967850321807,
+            "global_v_mm_s": 94.35251250345753
+          },
+          "nominal": {
+            "local_q_um": 1.7820596954889916,
+            "local_v_mm_s": 12.22448126014815,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 9.964131483541607,
+            "global_q_um": 1.7806288258165477,
+            "global_v_mm_s": 12.226110717842241
+          },
+          "reference_pd": {
+            "local_q_um": 1.5111159961077485,
+            "local_v_mm_s": 10.913958983466447,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 9.959377853528013,
+            "global_q_um": 1.5482759477157086,
+            "global_v_mm_s": 10.914588628689925
+          },
+          "linear": {
+            "local_q_um": 10.538270715521655,
+            "local_v_mm_s": 68.76684478606705,
+            "global_q_um": 10.64049640323427,
+            "global_v_mm_s": 68.66172704311248,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 1.3655476077334177
+          },
+          "gp": {
+            "local_q_um": 8.375217704278443,
+            "local_v_mm_s": 67.80988518584743,
+            "global_q_um": 8.384696014704614,
+            "global_v_mm_s": 67.74333129183164,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 1.1401611451502245
+          },
+          "linear_aligned": {
+            "local_q_um": 1.6508380934427702,
+            "local_v_mm_s": 11.791623781406727,
+            "global_q_um": 1.6440981908010854,
+            "global_v_mm_s": 11.788343780161366,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 0.014190016987546178
+          },
+          "gp_aligned": {
+            "local_q_um": 1.5032974044874192,
+            "local_v_mm_s": 10.814858421856837,
+            "global_q_um": 1.5242529033042669,
+            "global_v_mm_s": 10.817457559153072,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 0.01167957915558512
+          }
+        },
+        "shared_support": {
+          "raw": {
+            "local_q_um": 78.52431796744862,
+            "local_v_mm_s": 234.4680220533058,
+            "heel_fy_n": 11.116249242471515,
+            "forefoot_fy_n": 3.826680630199571,
+            "global_q_um": 83.59736356953461,
+            "global_v_mm_s": 234.78472788027457
+          },
+          "nominal": {
+            "local_q_um": 10.051923470936687,
+            "local_v_mm_s": 103.20654566483528,
+            "heel_fy_n": 2.233918678141144,
+            "forefoot_fy_n": 135.0112450524095,
+            "global_q_um": 10.058123208638117,
+            "global_v_mm_s": 103.17792744144397
+          },
+          "reference_pd": {
+            "local_q_um": 6.771340490335963,
+            "local_v_mm_s": 86.02368564173835,
+            "heel_fy_n": 1.8905623659419195,
+            "forefoot_fy_n": 135.18202113040547,
+            "global_q_um": 6.785508404988242,
+            "global_v_mm_s": 86.01730906482943
+          },
+          "linear": {
+            "local_q_um": 21.347896066776627,
+            "local_v_mm_s": 180.88483561421805,
+            "global_q_um": 21.443748501269628,
+            "global_v_mm_s": 180.88008059556736,
+            "heel_fy_n": 1.248649446485081,
+            "forefoot_fy_n": 3.1621275497549903
+          },
+          "gp": {
+            "local_q_um": 20.19705823725595,
+            "local_v_mm_s": 182.79216547264795,
+            "global_q_um": 19.71773711296692,
+            "global_v_mm_s": 182.74295386367555,
+            "heel_fy_n": 1.1074635540929398,
+            "forefoot_fy_n": 4.023616244285264
+          },
+          "linear_aligned": {
+            "local_q_um": 7.704997949274716,
+            "local_v_mm_s": 88.12111294463185,
+            "global_q_um": 7.721357993159481,
+            "global_v_mm_s": 88.13286473472111,
+            "heel_fy_n": 0.4296571981679752,
+            "forefoot_fy_n": 1.6823158753062284
+          },
+          "gp_aligned": {
+            "local_q_um": 6.664555913461238,
+            "local_v_mm_s": 84.62852735420469,
+            "global_q_um": 6.659667882350298,
+            "global_v_mm_s": 84.63392579163747,
+            "heel_fy_n": 0.5021829411852969,
+            "forefoot_fy_n": 1.6138500952714154
+          }
+        }
+      },
+      "windows_s": {
+        "whole": [
+          0.0,
+          0.07400000000000001
+        ],
+        "front_touch": [
+          0.0601,
+          0.061000000000000006
+        ],
+        "shared_support": [
+          0.067,
+          0.0702
+        ]
+      },
+      "angle_weights": {
+        "linear": [
+          0.16666666666666863,
+          0.8333333333333314,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gp": [
+          0.12595451649647954,
+          0.9187972695087683,
+          -0.06794062224383607,
+          0.020427024031756964,
+          0.007051265956618622,
+          0.006029513179629802,
+          0.0017807687668251594,
+          -0.0015693506553822085,
+          -0.0014886350339944868,
+          -0.009041750006865516
+        ],
+        "linear_aligned": [
+          0.16666666666666863,
+          0.8333333333333314,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gp_aligned": [
+          0.12595451649647954,
+          0.9187972695087683,
+          -0.06794062224383607,
+          0.020427024031756964,
+          0.007051265956618622,
+          0.006029513179629802,
+          0.0017807687668251594,
+          -0.0015693506553822085,
+          -0.0014886350339944868,
+          -0.009041750006865516
+        ]
+      },
+      "predicted_events_s": {
+        "linear_aligned": [
+          0.0,
+          0.0027,
+          0.0194,
+          0.06038333333333334,
+          0.06706666666666668,
+          0.0702,
+          0.074
+        ],
+        "gp_aligned": [
+          0.0,
+          0.0027,
+          0.019399223142716596,
+          0.06038808451302961,
+          0.06706462907056003,
+          0.07019449292470652,
+          0.07399999999999998
+        ]
+      },
+      "true_events_s": [
+        0.0,
+        0.0027,
+        0.0194,
+        0.0604,
+        0.067,
+        0.0702,
+        0.074
+      ],
+      "min_predicted_vertical_force_N": {
+        "linear": [
+          0.0,
+          0.0
+        ],
+        "gp": [
+          -0.0029613438812248205,
+          -2.329098177584754
+        ],
+        "linear_aligned": [
+          0.0,
+          0.0
+        ],
+        "gp_aligned": [
+          0.0,
+          -0.001227681816207138
+        ]
+      },
+      "reference_t01_sha256": "27e96652cc3c1b8bf480556666410e734afef4e0a29bd5003d3eeefc73b600cd",
+      "reference_path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\references\\a18p25",
+      "native_scores": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\a18p25\\final_score.json",
+      "native_score_sha256": "c51109b6af32447173ab44ce32512c4a1657e0fef21834ec800ada6b6601c4ed",
+      "native_audits": {
+        "raw": {
+          "checks": {
+            "no_imposed_motion": true,
+            "both_contact_algorithms_present": true,
+            "both_pad_reactions_positive": true,
+            "positive_jacobians": true,
+            "fixed_terrain": true,
+            "native_mass_constant": true,
+            "rigid_bond_geometry": true,
+            "energy_residual_below_2pct": false,
+            "xy_momentum_residual_below_2pct": true,
+            "heel_node_gap_above_minus_5um": true,
+            "fore_node_gap_above_minus_5um": false
+          },
+          "passed": false,
+          "failed_checks": [
+            "energy_residual_below_2pct",
+            "fore_node_gap_above_minus_5um"
+          ]
+        },
+        "nominal": {
+          "checks": {
+            "no_imposed_motion": true,
+            "both_contact_algorithms_present": true,
+            "both_pad_reactions_positive": true,
+            "positive_jacobians": true,
+            "fixed_terrain": true,
+            "native_mass_constant": true,
+            "rigid_bond_geometry": true,
+            "energy_residual_below_2pct": true,
+            "xy_momentum_residual_below_2pct": true,
+            "heel_node_gap_above_minus_5um": true,
+            "fore_node_gap_above_minus_5um": true
+          },
+          "passed": true,
+          "failed_checks": []
+        },
+        "reference_pd": {
+          "checks": {
+            "no_imposed_motion": true,
+            "both_contact_algorithms_present": true,
+            "both_pad_reactions_positive": true,
+            "positive_jacobians": true,
+            "fixed_terrain": true,
+            "native_mass_constant": true,
+            "rigid_bond_geometry": true,
+            "energy_residual_below_2pct": true,
+            "xy_momentum_residual_below_2pct": true,
+            "heel_node_gap_above_minus_5um": true,
+            "fore_node_gap_above_minus_5um": true
+          },
+          "passed": true,
+          "failed_checks": []
+        }
+      },
+      "archived_wall_s": {
+        "F16": {
+          "starter": 2.9547028000233695,
+          "engine": 12194.170878999983,
+          "native_total": 12197.125581800006
+        },
+        "raw": {
+          "starter": 1.5579613000154495,
+          "engine": 126.69746000005398,
+          "native_total": 128.25542130006943
+        },
+        "nominal": {
+          "starter": 1.440864900010638,
+          "engine": 138.95559769996908,
+          "native_total": 140.3964625999797
+        },
+        "reference_pd": {
+          "starter": 1.440864900010638,
+          "engine": 136.2713356000604,
+          "native_total": 137.71220050007105
+        }
+      },
+      "verification": {
+        "max_absolute_difference_SI": {
+          "local_q": 1.3010426069826053e-18,
+          "local_v": 4.440892098500626e-16
+        },
+        "frozen_prediction": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\model\\a18p25\\prediction.npz",
+        "sha256": "b829b9c0c9bf1f7390026f30600be75150dd3a78bd45b726f694f88831359a1e",
+        "lock_sha256": "3a40e169d08b8a492737cf0645c367610d944bc5dc15a5c1dcfead293d17dc19"
+      }
+    },
+    "a19p75": {
+      "angle_deg": 19.75,
+      "scores": {
+        "whole": {
+          "raw": {
+            "local_q_um": 38.12918863783398,
+            "local_v_mm_s": 84.42085359641926,
+            "heel_fy_n": 3.782049320886763,
+            "forefoot_fy_n": 2.9981100417274504,
+            "global_q_um": 61.97625329235178,
+            "global_v_mm_s": 84.39706821836701
+          },
+          "nominal": {
+            "local_q_um": 1.9702293058229956,
+            "local_v_mm_s": 27.11859574026598,
+            "heel_fy_n": 4.006383243472994,
+            "forefoot_fy_n": 77.5880329348533,
+            "global_q_um": 1.9730012363979093,
+            "global_v_mm_s": 27.11650694667606
+          },
+          "reference_pd": {
+            "local_q_um": 1.360276202314362,
+            "local_v_mm_s": 24.14465942572803,
+            "heel_fy_n": 4.034639943751133,
+            "forefoot_fy_n": 78.22277241516362,
+            "global_q_um": 1.5419302245022408,
+            "global_v_mm_s": 24.14452255977608
+          },
+          "linear": {
+            "local_q_um": 4.931088014777718,
+            "local_v_mm_s": 58.49213097698488,
+            "global_q_um": 4.9324985399112595,
+            "global_v_mm_s": 58.48594046623383,
+            "heel_fy_n": 0.11044095122355756,
+            "forefoot_fy_n": 1.7123289838825502
+          },
+          "gp": {
+            "local_q_um": 4.630844243066759,
+            "local_v_mm_s": 59.50128709086022,
+            "global_q_um": 4.6626262637243086,
+            "global_v_mm_s": 59.49445267962497,
+            "heel_fy_n": 0.10210212837943974,
+            "forefoot_fy_n": 1.7698721322337174
+          },
+          "linear_aligned": {
+            "local_q_um": 1.7830162622946077,
+            "local_v_mm_s": 25.000976366849372,
+            "global_q_um": 1.8689844604291004,
+            "global_v_mm_s": 25.007174117649715,
+            "heel_fy_n": 0.2932187176297398,
+            "forefoot_fy_n": 0.4862468531289488
+          },
+          "gp_aligned": {
+            "local_q_um": 1.4610189108951936,
+            "local_v_mm_s": 24.47015976219027,
+            "global_q_um": 1.6034167574721692,
+            "global_v_mm_s": 24.475962699632184,
+            "heel_fy_n": 0.23661417411867916,
+            "forefoot_fy_n": 0.4139400581530639
+          }
+        },
+        "front_touch": {
+          "raw": {
+            "local_q_um": 17.850008094666343,
+            "local_v_mm_s": 99.9240027779874,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 7.284995321604719,
+            "global_q_um": 78.95169693517822,
+            "global_v_mm_s": 99.7151332226692
+          },
+          "nominal": {
+            "local_q_um": 0.7100373921554328,
+            "local_v_mm_s": 8.81486807333062,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 10.328169044908726,
+            "global_q_um": 0.7260808484550311,
+            "global_v_mm_s": 8.81488412357511
+          },
+          "reference_pd": {
+            "local_q_um": 0.6001093105823276,
+            "local_v_mm_s": 8.1213700117596,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 10.318457027911347,
+            "global_q_um": 0.6701514142450531,
+            "global_v_mm_s": 8.12337121195016
+          },
+          "linear": {
+            "local_q_um": 5.694108323050054,
+            "local_v_mm_s": 57.85352908395339,
+            "global_q_um": 5.716076057222542,
+            "global_v_mm_s": 57.85663330818726,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 0.9179401785559588
+          },
+          "gp": {
+            "local_q_um": 5.135957007546378,
+            "local_v_mm_s": 58.747533642599684,
+            "global_q_um": 5.638603280652645,
+            "global_v_mm_s": 58.7018292209496,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 1.015331852005252
+          },
+          "linear_aligned": {
+            "local_q_um": 0.7298685537024648,
+            "local_v_mm_s": 11.075367498277432,
+            "global_q_um": 0.7270809118835831,
+            "global_v_mm_s": 11.075947607145736,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 0.01659477822481489
+          },
+          "gp_aligned": {
+            "local_q_um": 0.5945834778242213,
+            "local_v_mm_s": 7.950609717830377,
+            "global_q_um": 0.6297301382181837,
+            "global_v_mm_s": 7.950941043816278,
+            "heel_fy_n": 0.0,
+            "forefoot_fy_n": 0.008675460325270813
+          }
+        },
+        "shared_support": {
+          "raw": {
+            "local_q_um": 101.87285461581463,
+            "local_v_mm_s": 235.08607575360756,
+            "heel_fy_n": 13.274165139589254,
+            "forefoot_fy_n": 5.024524039340976,
+            "global_q_um": 107.94923316060483,
+            "global_v_mm_s": 234.90452048332025
+          },
+          "nominal": {
+            "local_q_um": 5.888435927660079,
+            "local_v_mm_s": 81.58298425417792,
+            "heel_fy_n": 2.8362567040134072,
+            "forefoot_fy_n": 225.76143691717505,
+            "global_q_um": 5.895123650279297,
+            "global_v_mm_s": 81.57736759536029
+          },
+          "reference_pd": {
+            "local_q_um": 4.335758519323284,
+            "local_v_mm_s": 73.98530377259925,
+            "heel_fy_n": 3.2784755420261225,
+            "forefoot_fy_n": 228.17341991989014,
+            "global_q_um": 4.887539456823013,
+            "global_v_mm_s": 73.98668129511002
+          },
+          "linear": {
+            "local_q_um": 14.061685447194625,
+            "local_v_mm_s": 167.00285380621642,
+            "global_q_um": 14.047065152114243,
+            "global_v_mm_s": 166.9905287042471,
+            "heel_fy_n": 0.38238815133088866,
+            "forefoot_fy_n": 2.909717397518094
+          },
+          "gp": {
+            "local_q_um": 13.17893260250526,
+            "local_v_mm_s": 170.01710155008655,
+            "global_q_um": 13.26210736312943,
+            "global_v_mm_s": 170.0040701820694,
+            "heel_fy_n": 0.3560017640211782,
+            "forefoot_fy_n": 2.9803274576225505
+          },
+          "linear_aligned": {
+            "local_q_um": 5.640293215461612,
+            "local_v_mm_s": 75.66907896506115,
+            "global_q_um": 6.020683270109027,
+            "global_v_mm_s": 75.69202983969906,
+            "heel_fy_n": 1.0911839091530868,
+            "forefoot_fy_n": 1.2720353682923284
+          },
+          "gp_aligned": {
+            "local_q_um": 4.622285702345281,
+            "local_v_mm_s": 73.86379983125545,
+            "global_q_um": 4.914551529100631,
+            "global_v_mm_s": 73.88632351571087,
+            "heel_fy_n": 0.8791242920585027,
+            "forefoot_fy_n": 1.0452437909995003
+          }
+        }
+      },
+      "windows_s": {
+        "whole": [
+          0.0,
+          0.07400000000000001
+        ],
+        "front_touch": [
+          0.06340000000000001,
+          0.06430000000000001
+        ],
+        "shared_support": [
+          0.0684,
+          0.0734
+        ]
+      },
+      "angle_weights": {
+        "linear": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6666666666666666,
+          0.3333333333333333,
+          0.0
+        ],
+        "gp": [
+          -0.0023553265456899793,
+          -0.0010177902032985058,
+          -0.000452916022329096,
+          4.799592688011713e-05,
+          -1.800866786223239e-05,
+          0.0053034256592538465,
+          -0.036641846814751834,
+          0.7314371600233947,
+          0.357055412512189,
+          -0.05335810586778585
+        ],
+        "linear_aligned": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.6666666666666666,
+          0.3333333333333333,
+          0.0
+        ],
+        "gp_aligned": [
+          -0.0023553265456899793,
+          -0.0010177902032985058,
+          -0.000452916022329096,
+          4.799592688011713e-05,
+          -1.800866786223239e-05,
+          0.0053034256592538465,
+          -0.036641846814751834,
+          0.7314371600233947,
+          0.357055412512189,
+          -0.05335810586778585
+        ]
+      },
+      "predicted_events_s": {
+        "linear_aligned": [
+          0.0,
+          0.0027,
+          0.019533333333333333,
+          0.0637,
+          0.06846666666666668,
+          0.0734,
+          0.074
+        ],
+        "gp_aligned": [
+          0.0,
+          0.0027,
+          0.019530747534348886,
+          0.06370451118714972,
+          0.06846377470868716,
+          0.07340018657366021,
+          0.07400000000000001
+        ]
+      },
+      "true_events_s": [
+        0.0,
+        0.0027,
+        0.0195,
+        0.0637,
+        0.0684,
+        0.0734,
+        0.074
+      ],
+      "min_predicted_vertical_force_N": {
+        "linear": [
+          0.0,
+          0.0
+        ],
+        "gp": [
+          -0.19669872798777632,
+          -1.3388999133308235
+        ],
+        "linear_aligned": [
+          0.0,
+          0.0
+        ],
+        "gp_aligned": [
+          -0.002085688600717006,
+          -0.010168554760436876
+        ]
+      },
+      "reference_t01_sha256": "ac1cdbef6bb5398d3fa194878feb0bbf06fa65eb955f3c7dfe1760d7e45a5fa6",
+      "reference_path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\references\\a19p75_serial",
+      "native_scores": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\a19p75\\final_score.json",
+      "native_score_sha256": "8e78b54a73736ffc813ee0387e3a3a416a5eb09d68521450c11ba2eacfa58e92",
+      "native_audits": {
+        "raw": {
+          "checks": {
+            "no_imposed_motion": true,
+            "both_contact_algorithms_present": true,
+            "both_pad_reactions_positive": true,
+            "positive_jacobians": true,
+            "fixed_terrain": true,
+            "native_mass_constant": true,
+            "rigid_bond_geometry": true,
+            "energy_residual_below_2pct": false,
+            "xy_momentum_residual_below_2pct": true,
+            "heel_node_gap_above_minus_5um": true,
+            "fore_node_gap_above_minus_5um": false
+          },
+          "passed": false,
+          "failed_checks": [
+            "energy_residual_below_2pct",
+            "fore_node_gap_above_minus_5um"
+          ]
+        },
+        "nominal": {
+          "checks": {
+            "no_imposed_motion": true,
+            "both_contact_algorithms_present": true,
+            "both_pad_reactions_positive": true,
+            "positive_jacobians": true,
+            "fixed_terrain": true,
+            "native_mass_constant": true,
+            "rigid_bond_geometry": true,
+            "energy_residual_below_2pct": true,
+            "xy_momentum_residual_below_2pct": true,
+            "heel_node_gap_above_minus_5um": true,
+            "fore_node_gap_above_minus_5um": true
+          },
+          "passed": true,
+          "failed_checks": []
+        },
+        "reference_pd": {
+          "checks": {
+            "no_imposed_motion": true,
+            "both_contact_algorithms_present": true,
+            "both_pad_reactions_positive": true,
+            "positive_jacobians": true,
+            "fixed_terrain": true,
+            "native_mass_constant": true,
+            "rigid_bond_geometry": true,
+            "energy_residual_below_2pct": true,
+            "xy_momentum_residual_below_2pct": true,
+            "heel_node_gap_above_minus_5um": true,
+            "fore_node_gap_above_minus_5um": true
+          },
+          "passed": true,
+          "failed_checks": []
+        }
+      },
+      "archived_wall_s": {
+        "F16": {
+          "starter": 2.7331762000685558,
+          "engine": 8224.368621699978,
+          "native_total": 8227.101797900046
+        },
+        "raw": {
+          "starter": 1.4850705999415368,
+          "engine": 123.64789070002735,
+          "native_total": 125.13296129996888
+        },
+        "nominal": {
+          "starter": 1.5679628000361845,
+          "engine": 133.64646610000636,
+          "native_total": 135.21442890004255
+        },
+        "reference_pd": {
+          "starter": 1.5679628000361845,
+          "engine": 137.87048120005056,
+          "native_total": 139.43844400008675
+        }
+      },
+      "verification": {
+        "max_absolute_difference_SI": {
+          "local_q": 8.673617379884035e-19,
+          "local_v": 2.220446049250313e-16
+        },
+        "frozen_prediction": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\model\\a19p75\\prediction.npz",
+        "sha256": "013a90bed7584c7a4cdcf58cfa38c0f4d45e60e458b05dd72b38e4bfaf34a90e",
+        "lock_sha256": "068b8440398bea6764d1720147a2d0d35c62ff36c3eaab406f9d830b597450f9"
+      }
+    }
+  },
+  "resident_prediction": {
+    "a18p25": {
+      "linear": {
+        "median_s": 0.013736400054767728,
+        "min_s": 0.010698899975977838,
+        "max_s": 0.02090390003286302,
+        "samples_s": [
+          0.013736400054767728,
+          0.012584400014020503,
+          0.014841100084595382,
+          0.02090390003286302,
+          0.016307199955917895,
+          0.012502999976277351,
+          0.010698899975977838,
+          0.014354599989019334,
+          0.013738499954342842,
+          0.01331519999075681,
+          0.01153859996702522
+        ]
+      },
+      "gp": {
+        "median_s": 0.06105689995456487,
+        "min_s": 0.04222910001408309,
+        "max_s": 0.08807299996260554,
+        "samples_s": [
+          0.058497300022281706,
+          0.06630129995755851,
+          0.06760599999688566,
+          0.08807299996260554,
+          0.06082749995402992,
+          0.0517643999774009,
+          0.04222910001408309,
+          0.043204299989156425,
+          0.07219489989802241,
+          0.07464230002369732,
+          0.06105689995456487
+        ]
+      },
+      "linear_aligned": {
+        "median_s": 0.062169100041501224,
+        "min_s": 0.04404549999162555,
+        "max_s": 0.074228800018318,
+        "samples_s": [
+          0.050428899936378,
+          0.06837229989469051,
+          0.062169100041501224,
+          0.074228800018318,
+          0.06979830004274845,
+          0.0558669000165537,
+          0.04404549999162555,
+          0.04445389995817095,
+          0.064517299993895,
+          0.0696546999970451,
+          0.04720729996915907
+        ]
+      },
+      "gp_aligned": {
+        "median_s": 0.27952370001003146,
+        "min_s": 0.20946240006014705,
+        "max_s": 0.3946228000568226,
+        "samples_s": [
+          0.2638849000213668,
+          0.3030201999936253,
+          0.2876572000095621,
+          0.3946228000568226,
+          0.2984783999854699,
+          0.2726644999347627,
+          0.20946240006014705,
+          0.22523880004882812,
+          0.27952370001003146,
+          0.2972701999824494,
+          0.24554779997561127
+        ]
+      }
+    },
+    "a19p75": {
+      "linear": {
+        "median_s": 0.013947799918241799,
+        "min_s": 0.009822200052440166,
+        "max_s": 0.01580109994392842,
+        "samples_s": [
+          0.013381400029174984,
+          0.01580109994392842,
+          0.014164800057187676,
+          0.014893999905325472,
+          0.015407999977469444,
+          0.009822200052440166,
+          0.01177440001629293,
+          0.010890200035646558,
+          0.012740899925120175,
+          0.013947799918241799,
+          0.01466340001206845
+        ]
+      },
+      "gp": {
+        "median_s": 0.06233729992527515,
+        "min_s": 0.04025109997019172,
+        "max_s": 0.07172360003460199,
+        "samples_s": [
+          0.05746529996395111,
+          0.06336649996228516,
+          0.05933550000190735,
+          0.06653370009735227,
+          0.0605148000176996,
+          0.040891999960877,
+          0.04025109997019172,
+          0.0689259999198839,
+          0.06333909998647869,
+          0.06233729992527515,
+          0.07172360003460199
+        ]
+      },
+      "linear_aligned": {
+        "median_s": 0.058663200004957616,
+        "min_s": 0.04398720001336187,
+        "max_s": 0.07594779995270073,
+        "samples_s": [
+          0.05812880001030862,
+          0.05480130005162209,
+          0.06191799999214709,
+          0.054254200076684356,
+          0.07291980006266385,
+          0.04398720001336187,
+          0.044044199981726706,
+          0.07594779995270073,
+          0.06686129991430789,
+          0.058663200004957616,
+          0.059824800002388656
+        ]
+      },
+      "gp_aligned": {
+        "median_s": 0.28870359994471073,
+        "min_s": 0.21027309994678944,
+        "max_s": 0.3950718999840319,
+        "samples_s": [
+          0.3060635000001639,
+          0.25748040003236383,
+          0.28870359994471073,
+          0.3950718999840319,
+          0.3094632000429556,
+          0.25786989997141063,
+          0.21027309994678944,
+          0.3312720999820158,
+          0.2605041000060737,
+          0.3349636000348255,
+          0.24188670003786683
+        ]
+      }
+    }
+  },
+  "timing_note": "Seconds. 2 warm-ups and 11 repeats per angle and method, single-thread. Each call includes angle weights, predicted time map if used, 3701 samples of local/global 56-node XY q and v and two pad XY impulses, 740 bins of each vertical force. No I/O or training. No solver invocation.",
+  "historical_native_timing_19p75": {
+    "raw": {
+      "count": 2,
+      "cycles": 185000,
+      "end_time_s": 0.07399999999977758,
+      "measurements": {
+        "prediction_s": {
+          "median": 0.0,
+          "range": [
+            0.0,
+            0.0
+          ],
+          "samples": [
+            0.0,
+            0.0
+          ]
+        },
+        "integration_s": {
+          "median": 58.440065428500006,
+          "range": [
+            56.507709537000004,
+            60.37242132
+          ],
+          "samples": [
+            60.37242132,
+            56.507709537000004
+          ]
+        },
+        "pure_compute_s": {
+          "median": 58.440065428500006,
+          "range": [
+            56.507709537000004,
+            60.37242132
+          ],
+          "samples": [
+            60.37242132,
+            56.507709537000004
+          ]
+        }
+      }
+    },
+    "nominal": {
+      "count": 2,
+      "cycles": 185000,
+      "end_time_s": 0.07399999999977758,
+      "measurements": {
+        "prediction_s": {
+          "median": 0.72719695,
+          "range": [
+            0.7026494,
+            0.7517445
+          ],
+          "samples": [
+            0.7517445,
+            0.7026494
+          ]
+        },
+        "integration_s": {
+          "median": 58.486610845,
+          "range": [
+            58.414760807,
+            58.558460883
+          ],
+          "samples": [
+            58.414760807,
+            58.558460883
+          ]
+        },
+        "pure_compute_s": {
+          "median": 59.213807795,
+          "range": [
+            59.166505307,
+            59.261110283
+          ],
+          "samples": [
+            59.166505307,
+            59.261110283
+          ]
+        }
+      }
+    },
+    "reference_pd": {
+      "count": 2,
+      "cycles": 185000,
+      "end_time_s": 0.07399999999977758,
+      "measurements": {
+        "prediction_s": {
+          "median": 1.36879735,
+          "range": [
+            1.3076996,
+            1.4298951
+          ],
+          "samples": [
+            1.4298951,
+            1.3076996
+          ]
+        },
+        "integration_s": {
+          "median": 57.6689331815,
+          "range": [
+            57.151721166,
+            58.186145197
+          ],
+          "samples": [
+            57.151721166,
+            58.186145197
+          ]
+        },
+        "pure_compute_s": {
+          "median": 59.0377305315,
+          "range": [
+            58.581616266000005,
+            59.493844797
+          ],
+          "samples": [
+            58.581616266000005,
+            59.493844797
+          ]
+        }
+      }
+    }
+  },
+  "historical_source": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_19p75_pure_timing_20261208_r01\\full\\comparison.json",
+  "historical_source_sha256": "9ac26e8778139673152f8340a2fdf58e7b33acae91681e66812996f14de44ac7",
+  "historical_fine": {
+    "method": "fine",
+    "source": "/mnt/f/Coarse-to-Fine/PADTHR-C2F/c52_gp_angle_holdout_20261129_r01/references/a19p75_serial/receipt.json",
+    "source_sha256": "0da3b29112b99ced1da39a9a5b0687020f683af63cf3dfa6f1ce7f3807102722",
+    "fine_history_sha256": "ac1cdbef6bb5398d3fa194878feb0bbf06fa65eb955f3c7dfe1760d7e45a5fa6",
+    "status": "reference_run_completed",
+    "requested_end_s": 0.074,
+    "native_history_end_s": 0.0740402340888977,
+    "native_cycles_including_guard": 303688,
+    "starter_s": 2.7331762000685558,
+    "archived_engine_s": 8224.368621699978,
+    "threads": 8,
+    "dt_range_s": [
+      2.3568837548282318e-07,
+      2.444883193675196e-07
+    ],
+    "output_interval_s": 2e-05,
+    "resident_prediction_s": 0.0,
+    "pure_integration_s": null,
+    "pure_compute_s": null
+  },
+  "load_and_verify_seconds": 118.00371890002862,
+  "software": {
+    "python": "3.10.20 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:42:35) [MSC v.1942 64 bit (AMD64)]",
+    "executable": "E:\\Anaconda\\envs\\python-3.10\\python.exe",
+    "platform": "Windows-10-10.0.19041-SP0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "E:\\Anaconda\\envs\\python-3.10\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+        "version": "0.3.29",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "filepath": "E:\\Anaconda\\envs\\python-3.10\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+        "version": "0.3.28",
+        "threading_layer": "pthreads",
+        "architecture": "SkylakeX"
+      }
+    ]
+  },
+  "hashes": {
+    "D:\\2026Spring\\Coarse-to-Fine\\tmp\\direct_compare_20261217\\pad\\pad_compare.py": "8c50a07acd8c9f39223e7da85fa451cef7e93c68376dfd350a478eaeee6c563e",
+    "D:\\2026Spring\\Coarse-to-Fine\\dual_pad_landing_r01\\threshold_active_case.py": "8880ff386d79b35a51f6828045cae53cc6580ac00069213aad418051cfb67524",
+    "D:\\2026Spring\\Coarse-to-Fine\\dual_pad_landing_r01\\threshold_active_gp_predict.py": "3866aedb790a57894b57901f392bc609df09bdbc4dbbb9553fe789c0ed744323",
+    "D:\\2026Spring\\Coarse-to-Fine\\dual_pad_landing_r01\\threshold_tilt_gp_score.py": "3d4ebe9baebd33f5176558a0ee1481df1bb2de019e7bc0e8497d32662b9558fc",
+    "D:\\2026Spring\\Coarse-to-Fine\\dual_pad_landing_r01\\certify_threshold.py": "5534f2d2928cfa672df45b9d91d05c0ece9a17bfa1b93e6f09be8614bc42a777",
+    "D:\\2026Spring\\Coarse-to-Fine\\dual_pad_landing_r01\\threshold_replay.py": "503dfa5e2fc3f7acfd2fcdbd8d065e5c7ee2638fcf498e07b0ae4000dd9be485",
+    "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\model\\dataset_frozen.json": "14c7779f10e1f28e39d310921573975884a376aa956956fabe2e975fe6f00690"
+  }
+}

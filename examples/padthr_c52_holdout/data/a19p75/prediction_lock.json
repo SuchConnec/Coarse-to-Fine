@@ -1,0 +1,23 @@
+{
+  "angle_deg": 19.75,
+  "training_angles_deg": [
+    18.0,
+    18.3,
+    18.5,
+    18.75,
+    18.95,
+    19.2,
+    19.45,
+    19.7,
+    19.85,
+    20.0
+  ],
+  "uses_holdout_fine": false,
+  "prediction_path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\model\\a19p75\\prediction.npz",
+  "prediction_sha256": "013a90bed7584c7a4cdcf58cfa38c0f4d45e60e458b05dd72b38e4bfaf34a90e",
+  "model_receipt_path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\model\\model_receipt.json",
+  "model_receipt_sha256": "2cbcf0cdb771d00fffa46fbca5e39664f3f69282307c615d4626da8995144fa5",
+  "nominal_sha256": "7ec251dedf4053b8cee2cddb46006858c5840e67138998926cd203eb8b5321f1",
+  "phase_sha256": "453fc0e85377ce19e1ce8ae372856aef050eee766ca459d92e351737e4049734",
+  "frozen_at": "2026-11-29T15:22:19.719749+08:00"
+}

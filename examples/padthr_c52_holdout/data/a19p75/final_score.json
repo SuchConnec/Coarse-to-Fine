@@ -1,0 +1,354 @@
+{
+  "held_angle_deg": 19.75,
+  "coarse_elements": 52,
+  "fine_elements": 26624,
+  "common_free_rubber_nodes": 56,
+  "comparison_clock_s": 2e-05,
+  "force_bin_s": 0.0001,
+  "native_coarse_dt_s": 4e-07,
+  "duration_s": 0.074,
+  "reference_use": "Final physical-time scoring and event detection only",
+  "training_angles_deg": [
+    18.0,
+    18.3,
+    18.5,
+    18.75,
+    18.95,
+    19.2,
+    19.45,
+    19.7,
+    19.85,
+    20.0
+  ],
+  "prediction_lock_sha256": "068b8440398bea6764d1720147a2d0d35c62ff36c3eaab406f9d830b597450f9",
+  "rollout_receipt_sha256": "afca100f938bfd37d34ec24b7005ffc12ac540ddbb9ca71d18b33456fd53a17c",
+  "prediction_sha256": "013a90bed7584c7a4cdcf58cfa38c0f4d45e60e458b05dd72b38e4bfaf34a90e",
+  "model_receipt_sha256": "2cbcf0cdb771d00fffa46fbca5e39664f3f69282307c615d4626da8995144fa5",
+  "fine_t01_sha256": "ac1cdbef6bb5398d3fa194878feb0bbf06fa65eb955f3c7dfe1760d7e45a5fa6",
+  "fine_path": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\references\\a19p75_serial",
+  "lane_paths": {
+    "raw": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\a19p75\\raw",
+    "nominal": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\a19p75\\nominal",
+    "reference_pd": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\a19p75\\reference_pd"
+  },
+  "native_lane_physical_audits": {
+    "raw": {
+      "checks": {
+        "no_imposed_motion": true,
+        "both_contact_algorithms_present": true,
+        "both_pad_reactions_positive": true,
+        "positive_jacobians": true,
+        "fixed_terrain": true,
+        "native_mass_constant": true,
+        "rigid_bond_geometry": true,
+        "energy_residual_below_2pct": false,
+        "xy_momentum_residual_below_2pct": true,
+        "heel_node_gap_above_minus_5um": true,
+        "fore_node_gap_above_minus_5um": false
+      },
+      "passed": false,
+      "failed_checks": [
+        "energy_residual_below_2pct",
+        "fore_node_gap_above_minus_5um"
+      ]
+    },
+    "nominal": {
+      "checks": {
+        "no_imposed_motion": true,
+        "both_contact_algorithms_present": true,
+        "both_pad_reactions_positive": true,
+        "positive_jacobians": true,
+        "fixed_terrain": true,
+        "native_mass_constant": true,
+        "rigid_bond_geometry": true,
+        "energy_residual_below_2pct": true,
+        "xy_momentum_residual_below_2pct": true,
+        "heel_node_gap_above_minus_5um": true,
+        "fore_node_gap_above_minus_5um": true
+      },
+      "passed": true,
+      "failed_checks": []
+    },
+    "reference_pd": {
+      "checks": {
+        "no_imposed_motion": true,
+        "both_contact_algorithms_present": true,
+        "both_pad_reactions_positive": true,
+        "positive_jacobians": true,
+        "fixed_terrain": true,
+        "native_mass_constant": true,
+        "rigid_bond_geometry": true,
+        "energy_residual_below_2pct": true,
+        "xy_momentum_residual_below_2pct": true,
+        "heel_node_gap_above_minus_5um": true,
+        "fore_node_gap_above_minus_5um": true
+      },
+      "passed": true,
+      "failed_checks": []
+    }
+  },
+  "windows_s": {
+    "whole": [
+      0.0,
+      0.07400000000000001
+    ],
+    "front_touch": [
+      0.06340000000000001,
+      0.06430000000000001
+    ],
+    "shared_support": [
+      0.0684,
+      0.0734
+    ]
+  },
+  "contact": {
+    "source": "Held-angle native F16 impulse history, opened after all three rollouts",
+    "threshold_N": 2.0,
+    "impulse_bin_s": 0.0001,
+    "minimum_consecutive_bins": 2,
+    "sustained_heel_intervals_s": [
+      [
+        0.0027,
+        0.0195
+      ],
+      [
+        0.0684,
+        0.07400000000000001
+      ]
+    ],
+    "sustained_forefoot_intervals_s": [
+      [
+        0.0637,
+        0.0734
+      ]
+    ],
+    "shared_support_rule": "First contiguous overlap of sustained forefoot contact and later heel contact"
+  },
+  "scores": {
+    "whole": {
+      "raw": {
+        "local_q_um": 38.12918863783398,
+        "local_v_mm_s": 84.42085359641926,
+        "heel_fy_n": 3.782049320886763,
+        "forefoot_fy_n": 2.9981100417274504,
+        "global_q_um": 61.97625329235178,
+        "global_v_mm_s": 84.39706821836701
+      },
+      "nominal": {
+        "local_q_um": 1.9702293058229956,
+        "local_v_mm_s": 27.11859574026598,
+        "heel_fy_n": 4.006383243472994,
+        "forefoot_fy_n": 77.5880329348533,
+        "global_q_um": 1.9730012363979093,
+        "global_v_mm_s": 27.11650694667606
+      },
+      "reference_pd": {
+        "local_q_um": 1.360276202314362,
+        "local_v_mm_s": 24.14465942572803,
+        "heel_fy_n": 4.034639943751133,
+        "forefoot_fy_n": 78.22277241516362,
+        "global_q_um": 1.5419302245022408,
+        "global_v_mm_s": 24.14452255977608
+      }
+    },
+    "front_touch": {
+      "raw": {
+        "local_q_um": 17.850008094666343,
+        "local_v_mm_s": 99.9240027779874,
+        "heel_fy_n": 0.0,
+        "forefoot_fy_n": 7.284995321604719,
+        "global_q_um": 78.95169693517822,
+        "global_v_mm_s": 99.7151332226692
+      },
+      "nominal": {
+        "local_q_um": 0.7100373921554328,
+        "local_v_mm_s": 8.81486807333062,
+        "heel_fy_n": 0.0,
+        "forefoot_fy_n": 10.328169044908726,
+        "global_q_um": 0.7260808484550311,
+        "global_v_mm_s": 8.81488412357511
+      },
+      "reference_pd": {
+        "local_q_um": 0.6001093105823276,
+        "local_v_mm_s": 8.1213700117596,
+        "heel_fy_n": 0.0,
+        "forefoot_fy_n": 10.318457027911347,
+        "global_q_um": 0.6701514142450531,
+        "global_v_mm_s": 8.12337121195016
+      }
+    },
+    "shared_support": {
+      "raw": {
+        "local_q_um": 101.87285461581463,
+        "local_v_mm_s": 235.08607575360756,
+        "heel_fy_n": 13.274165139589254,
+        "forefoot_fy_n": 5.024524039340976,
+        "global_q_um": 107.94923316060483,
+        "global_v_mm_s": 234.90452048332025
+      },
+      "nominal": {
+        "local_q_um": 5.888435927660079,
+        "local_v_mm_s": 81.58298425417792,
+        "heel_fy_n": 2.8362567040134072,
+        "forefoot_fy_n": 225.76143691717505,
+        "global_q_um": 5.895123650279297,
+        "global_v_mm_s": 81.57736759536029
+      },
+      "reference_pd": {
+        "local_q_um": 4.335758519323284,
+        "local_v_mm_s": 73.98530377259925,
+        "heel_fy_n": 3.2784755420261225,
+        "forefoot_fy_n": 228.17341991989014,
+        "global_q_um": 4.887539456823013,
+        "global_v_mm_s": 73.98668129511002
+      }
+    }
+  },
+  "comparisons": {
+    "whole": {
+      "reference_pd_vs_raw": {
+        "local_q_um": {
+          "improved": true,
+          "reduction_percent": 96.43245437180738
+        },
+        "local_v_mm_s": {
+          "improved": true,
+          "reduction_percent": 71.3996502082844
+        },
+        "heel_fy_n": {
+          "improved": false,
+          "reduction_percent": -6.678670779606488
+        },
+        "forefoot_fy_n": {
+          "improved": false,
+          "reduction_percent": -2509.0694246196927
+        },
+        "local_q_and_v_both_improved": true
+      },
+      "reference_pd_vs_nominal": {
+        "local_q_um": {
+          "improved": true,
+          "reduction_percent": 30.958482939316887
+        },
+        "local_v_mm_s": {
+          "improved": true,
+          "reduction_percent": 10.966409702852786
+        },
+        "heel_fy_n": {
+          "improved": false,
+          "reduction_percent": -0.7052919943236313
+        },
+        "forefoot_fy_n": {
+          "improved": false,
+          "reduction_percent": -0.8180894092820745
+        },
+        "local_q_and_v_both_improved": true
+      }
+    },
+    "front_touch": {
+      "reference_pd_vs_raw": {
+        "local_q_um": {
+          "improved": true,
+          "reduction_percent": 96.6380446025588
+        },
+        "local_v_mm_s": {
+          "improved": true,
+          "reduction_percent": 91.8724532785143
+        },
+        "heel_fy_n": {
+          "improved": false,
+          "reduction_percent": null
+        },
+        "forefoot_fy_n": {
+          "improved": false,
+          "reduction_percent": -41.63985798742318
+        },
+        "local_q_and_v_both_improved": true
+      },
+      "reference_pd_vs_nominal": {
+        "local_q_um": {
+          "improved": true,
+          "reduction_percent": 15.482013030243492
+        },
+        "local_v_mm_s": {
+          "improved": true,
+          "reduction_percent": 7.867367450106244
+        },
+        "heel_fy_n": {
+          "improved": false,
+          "reduction_percent": null
+        },
+        "forefoot_fy_n": {
+          "improved": true,
+          "reduction_percent": 0.09403425675112986
+        },
+        "local_q_and_v_both_improved": true
+      }
+    },
+    "shared_support": {
+      "reference_pd_vs_raw": {
+        "local_q_um": {
+          "improved": true,
+          "reduction_percent": 95.7439510891548
+        },
+        "local_v_mm_s": {
+          "improved": true,
+          "reduction_percent": 68.52841941598325
+        },
+        "heel_fy_n": {
+          "improved": true,
+          "reduction_percent": 75.30183248776751
+        },
+        "forefoot_fy_n": {
+          "improved": false,
+          "reduction_percent": -4441.194710849024
+        },
+        "local_q_and_v_both_improved": true
+      },
+      "reference_pd_vs_nominal": {
+        "local_q_um": {
+          "improved": true,
+          "reduction_percent": 26.368248333030444
+        },
+        "local_v_mm_s": {
+          "improved": true,
+          "reduction_percent": 9.312824912003116
+        },
+        "heel_fy_n": {
+          "improved": false,
+          "reduction_percent": -15.591636588710722
+        },
+        "forefoot_fy_n": {
+          "improved": false,
+          "reduction_percent": -1.0683768829837792
+        },
+        "local_q_and_v_both_improved": true
+      }
+    }
+  },
+  "timing_s": {
+    "F16": {
+      "starter": 2.7331762000685558,
+      "engine": 8224.368621699978,
+      "native_total": 8227.101797900046
+    },
+    "raw": {
+      "starter": 1.4850705999415368,
+      "engine": 123.64789070002735,
+      "native_total": 125.13296129996888
+    },
+    "nominal": {
+      "starter": 1.5679628000361845,
+      "engine": 133.64646610000636,
+      "native_total": 135.21442890004255
+    },
+    "reference_pd": {
+      "starter": 1.5679628000361845,
+      "engine": 137.87048120005056,
+      "native_total": 139.43844400008675
+    }
+  },
+  "fine_stage_elapsed_s": 8365.419842700008,
+  "final_scoring_workflow_elapsed_s": 8369.347918399959,
+  "scored_at": "2026-11-29T21:13:54.496375+08:00"
+}

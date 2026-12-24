@@ -1,0 +1,13 @@
+{
+  "angle_deg": 18.25,
+  "elements": 52,
+  "prediction_lock_sha256": "3a40e169d08b8a492737cf0645c367610d944bc5dc15a5c1dcfead293d17dc19",
+  "identical_nominal_trace": true,
+  "max_nominal_trace_difference": 0.0,
+  "lanes": {
+    "raw": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\a18p25\\raw",
+    "nominal": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\a18p25\\nominal",
+    "reference_pd": "F:\\Coarse-to-Fine\\PADTHR-C2F\\c52_gp_angle_holdout_20261129_r01\\a18p25\\reference_pd"
+  },
+  "completed_at": "2026-11-29T15:22:17.024336+08:00"
+}
