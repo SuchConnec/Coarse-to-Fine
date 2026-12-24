@@ -13,6 +13,8 @@
 ├── handoff.md                     研究进度、技术决策、已知问题
 ├── REPOSITORY_AUDIT.md            入库审计（文件统计、验证、待确认项）
 ├── .gitignore
+├── paper/
+│   └── main.tex                   最新英文稿件（自包含，源自 paper/main7.4.tex，2026-12-20）
 ├── OPENRADIOSS_SOURCE.json        上游版本与本次修改/新增文件清单
 ├── provenance/
 │   ├── OPENRADIOSS_PATCH.diff     5 个修改文件的完整 diff

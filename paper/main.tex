@@ -1,0 +1,1519 @@
+% Self-contained English manuscript: body, appendices, and references.
+\documentclass[final,3p]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{newtxtext,newtxmath}
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposition}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,backgrounds}
+\definecolor{ink73}{HTML}{183653}
+\definecolor{teal73}{HTML}{006D70}
+\definecolor{warm73}{HTML}{9B4C26}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Finite-horizon contact prediction with corrected finite element dynamics},
+  pdfsubject={Contact prediction with coarse finite element dynamics and intergrid transfer}
+}
+\urlstyle{same}
+\pagestyle{plain}
+
+\begin{document}
+
+\section{Introduction}
+\label{sec:introduction}
+
+A small error in local deformation can change when two bodies first
+touch. Once contact begins, the resulting forces alter their subsequent
+motion. Predicting repeated interactions therefore requires both the
+motion of each body and the local geometry at which forces develop.
+Fine finite element (FE) meshes can resolve this coupling~\cite{li2020ipc},
+but the cost of assembling forces and the small time steps required by
+explicit integration can limit the number of forecasts.
+
+We consider finite-horizon predictions for families of linear-elastic
+bodies with specified initial conditions and prescribed loads or motions.
+Such a predictor can serve as the dynamics component of a world model.
+We ask how much of the fine motion can be recovered by correcting the
+coarse dynamics, and which spatial details require a separate reconstruction.
+
+\paragraph{Learning motion and correcting dynamics}
+MeshGraphNets learns state updates on meshes and uses spatial proximity
+to represent interactions~\cite{pfaff2021meshgraphnets}.
+WorldContact uses predictions of deformable interactions to generate
+robot manipulation data~\cite{wang2026worldcontact}.
+For parametrized problems, Guo and Hesthaven~\cite{guo2019rom}
+predict reduced coordinates directly from parameters and time using
+Gaussian process regression (GPR). Direct prediction provides a natural
+comparison whenever the prescribed inputs are known over the forecast
+horizon.
+
+A hybrid model can also evaluate forces on the evolving configuration.
+Gao et al.~\cite{gao2024residualphysics} learn additional nodal forces
+for a differentiable FE model of soft robots. PhysCoRe~\cite{yin2026physcore}
+couples material identification with learned grid velocity corrections.
+In a contact problem, a small force error can change the active contact
+set. Later forces then act on a trajectory different from the one used to
+construct the correction. A force fit evaluated along a prescribed
+trajectory therefore tells us little about how errors accumulate
+once the solver advances freely.
+
+\paragraph{Discretization error and local deformation}
+Fabra et al.~\cite{fabra2022coarsewave} construct corrections from
+fine solutions transferred to coarse FE models of acoustic waves.
+Venturelli and Celes~\cite{venturelli2026solid} use a message passing
+network to correct discretization errors in coarse simulations of
+deformable solids. A separate limitation comes from the spatial
+resolution of the output. For instance, the displacement along an edge
+of a bilinear quadrilateral varies linearly between its end nodes.
+Even exact endpoint motion can miss a local indentation.
+Romero et al.~\cite{romero2021contact} learn local contact deformations
+in a subspace model. In a coarse FE simulation, the challenge is to
+isolate such unresolved motion from errors already present in the
+nodal trajectory.
+
+We use one coarse reference trajectory to define both learning targets.
+A force correction acts during time integration, and a displacement
+correction recovers the remaining spatial detail at output.
+The analysis and method have three parts.
+\begin{enumerate}
+  \item We separate the fine displacement error into a coarse trajectory
+  error and a representation residual. For a mass-weighted best fit,
+  we identify the minimum error attainable by changing the coarse
+  trajectory alone (Section~\ref{sec:errors}).
+  \item We derive the force that reproduces the reference under the
+  discrete FE update. We propagate force and reference prediction
+  errors over the forecast horizon to screen feedback gains
+  (Sections~\ref{sec:dynamical-learning} and~\ref{sec:stabilization}).
+  \item We reconstruct the residual in a frame attached to each body.
+  A spatial estimate relates the residual to interpolation and
+  geometric mismatch and guides the choice of reconstruction features
+  (Sections~\ref{sec:representation-error} and~\ref{sec:boundary-reconstruction}).
+\end{enumerate}
+
+\section{Problem definition and discrete dynamics}
+\label{sec:problem}
+
+\subsection{Finite-horizon contact prediction}
+\label{sec:contact-task}
+
+Let $\boldsymbol\mu$ specify the geometry, isotropic linear-elastic
+properties, initial state and prescribed loading or motion.
+Over $[0,T]$ we seek the motion of the bodies and the evolution of the
+normal gap between a designated pair of surfaces. At reference position
+$\boldsymbol X$, the displacement $\boldsymbol u$ determines the
+current position
+$\boldsymbol x(\boldsymbol X,t)=\boldsymbol X+\boldsymbol u(\boldsymbol X,t)$.
+The gap depends on the relative positions of the two deformed surfaces.
+We use fine simulations as references for training and evaluation.
+For a new $\boldsymbol\mu$ in the same family, the predictor has access
+to the initial meshes and the prescribed inputs.
+
+\subsection{Finite element equations}
+\label{sec:fe-dynamics}
+
+A finite element mesh partitions each body into cells called elements.
+Following the notation of Zhang~\cite{zhang2023fem}, we use
+$\boldsymbol u$ for the displacement field and $\boldsymbol d$ for the
+vector of nodal displacements. In element $e$,
+\begin{equation}
+  \boldsymbol d^e=\boldsymbol L^e\boldsymbol d,\qquad
+  \boldsymbol u^e=\boldsymbol N^e\boldsymbol d^e ,
+  \label{eq:fe-interpolation}
+\end{equation}
+where $\boldsymbol L^e$ extracts the element's nodal values and
+$\boldsymbol N^e$ is the shape function matrix. We use four-node
+quadrilaterals (Q4) with bilinear shape functions.
+
+Let $\boldsymbol f$ be the applied nodal load. The solver assembles
+the resultant nodal force $\boldsymbol F$ on either mesh as
+\begin{equation}
+  \boldsymbol F
+  =\boldsymbol f+\boldsymbol f^c+\boldsymbol f^s+\boldsymbol f^q
+  -\sum_e(\boldsymbol L^e)^{\mathsf T}
+    \int_{\Omega^e(t)}(\boldsymbol B^e)^{\mathsf T}
+          \boldsymbol D\boldsymbol\varepsilon^e\,\mathrm d\Omega .
+  \label{eq:nodal-force}
+\end{equation}
+Here $\boldsymbol f^c$, $\boldsymbol f^s$ and $\boldsymbol f^q$
+denote the contact force, numerical stabilization force and reaction
+to imposed motion, respectively.
+The sum assembles the elastic internal forces over the current element
+domains $\Omega^e(t)$.
+In the corotating frame, the strain--displacement matrix
+$\boldsymbol B^e=\nabla_s\boldsymbol N^e$ uses the symmetric gradient,
+and the elastic matrix $\boldsymbol D$ maps strain
+$\boldsymbol\varepsilon^e$ to stress. We evaluate $\boldsymbol D$
+with the material parameters of each element.
+
+OpenRadioss advances the element stresses and corotating frames. In the
+two-body collision setup, the contact routine evaluates a frictionless
+normal penalty on the current geometry and reuses previous projection
+coordinates to initialize the next search. The native force includes
+the enabled element damping and stabilization
+(see \ref{app:assembly}).
+
+For the coarse mesh $H$ and fine mesh $h$, the semidiscrete equations with
+lumped mass matrices are
+\begin{equation}
+  \boldsymbol M_H\ddot{\boldsymbol d}_H=\boldsymbol F_H,\qquad
+  \boldsymbol M_h\ddot{\boldsymbol d}_h=\boldsymbol F_h .
+  \label{eq:semidiscrete}
+\end{equation}
+Dots in Eq.~\eqref{eq:semidiscrete} denote time derivatives.
+On the discrete grid, we use the same notation for the corresponding
+finite differences. For $\ell\in\{H,h\}$, the explicit update is
+\begin{equation}
+  \begin{aligned}
+    \dot{\boldsymbol d}_{\ell,n+1/2}
+      &=\dot{\boldsymbol d}_{\ell,n-1/2}
+         +\alpha_{\ell,n}\boldsymbol M_\ell^{-1}\boldsymbol F_{\ell,n},\\
+    \boldsymbol d_{\ell,n+1}
+      &=\boldsymbol d_{\ell,n}
+        +\Delta t_{\ell,n}\dot{\boldsymbol d}_{\ell,n+1/2}.
+  \end{aligned}
+  \label{eq:explicit-update}
+\end{equation}
+The incoming and outgoing velocities lie at the midpoints of the
+adjacent displacement steps. We write
+$\Delta t_{\ell,n}=t_{\ell,n+1}-t_{\ell,n}$ for the displacement step
+and $\alpha_{\ell,n}$ for the time between the velocity samples.
+At startup, the incoming velocity is the prescribed initial velocity
+and $\alpha_{\ell,0}=\Delta t_{\ell,0}/2$ (see \ref{app:force-consistency}).
+
+The two meshes can have different time grids. We align their trajectories
+by physical time and interpolate saved fine displacements at the coarse
+displacement times. Reference velocities for force labels are constructed
+on the coarse grid, as specified in Section~\ref{sec:force-target} and
+\ref{app:force-consistency}.
+
+\subsection{Intergrid transfer operators}
+\label{sec:prediction-targets}
+
+Changing mesh resolution changes both the representable displacement
+fields and the geometry used to assemble elastic and contact forces.
+The prolongation $\boldsymbol P$ evaluates a coarse displacement at
+locations paired with the fine nodes. For each fine node $j$, let
+$\boldsymbol\xi_j$ denote the natural coordinates of its paired location
+in coarse element $e(j)$. Then
+\begin{equation}
+  (\boldsymbol P\boldsymbol d_H)_j=
+  \boldsymbol N^{e(j)}(\boldsymbol\xi_j)\boldsymbol L^{e(j)}
+  \boldsymbol d_H .
+  \label{eq:prolongation}
+\end{equation}
+The pairing is fixed on the reference meshes, and each mesh measures
+displacements from its own reference configuration. If $n_h$ and $n_H$
+count scalar nodal displacement components, then
+$\boldsymbol P\in\mathbb R^{n_h\times n_H}$.
+
+The fixed linear restriction $\boldsymbol R$ transfers fine motion to
+the coarse degrees of freedom. It defines the trajectory that the
+coarse model should follow,
+\begin{equation}
+  \boldsymbol d_H^\star(t)=\boldsymbol R\boldsymbol d_h(t),
+  \qquad \boldsymbol R\in\mathbb R^{n_H\times n_h}.
+  \label{eq:transfers}
+\end{equation}
+
+\section{Error decomposition and correction targets}
+\label{sec:errors}
+
+\subsection{Error decomposition}
+\label{sec:error-decomposition}
+
+The coarse simulation and the restricted fine solution assign two
+trajectories to the same degrees of freedom. To isolate their difference
+in the fine displacement error, we add and subtract the prolongation
+of the reference (Fig.~\ref{fig:split}).
+\begin{equation}
+  \begin{aligned}
+    \boldsymbol e_h
+      &=\boldsymbol d_h-\boldsymbol P\boldsymbol d_H\\
+      &=\boldsymbol d_h-\boldsymbol P\boldsymbol d_H^\star
+        +\boldsymbol P\boldsymbol d_H^\star-\boldsymbol P\boldsymbol d_H\\
+      &=\underbrace{\bigl(\boldsymbol d_h-\boldsymbol P\boldsymbol d_H^\star\bigr)}
+         _{\boldsymbol e_h^{\mathrm r}}
+        +\boldsymbol P\underbrace{\bigl(\boldsymbol d_H^\star-\boldsymbol d_H\bigr)}
+         _{\boldsymbol e_H}.
+  \end{aligned}
+  \label{eq:error-decomposition}
+\end{equation}
+The dynamical error $\boldsymbol e_H$ measures the departure of the
+coarse trajectory from the reference. The representation error
+$\boldsymbol e_h^{\mathrm r}$ remains when the reference is reproduced
+exactly. This identity holds for any fixed linear restriction.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,
+  every node/.style={font=\small,inner sep=1pt,text=ink73},
+  transfer/.style={line width=.8pt,draw=ink73,-{Stealth[length=4pt]}},
+  measure/.style={line width=.8pt,{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]}}]
+  \node[anchor=west,font=\small\bfseries] at (0,125) {(a) Mesh transfer};
+  \node[anchor=west,font=\small\bfseries] at (162,125) {(b) Displacement at a fixed time};
+  \draw[ink73!38,fill=ink73!3] (20,78) rectangle (116,108);
+  \foreach \x in {44,68,92} \draw[ink73!45] (\x,78)--(\x,108);
+  \draw[ink73!45] (20,93)--(116,93);
+  \foreach \x in {20,44,...,116} \foreach \y in {78,93,108}
+     \fill[ink73] (\x,\y) circle[radius=1.4pt];
+  \draw[ink73,line width=1.1pt] (20,93)--(116,93);
+  \node[anchor=east] at (13,93) {$h$};
+  \draw[teal73,fill=teal73!4,line width=.65pt] (20,7) rectangle (116,37);
+  \foreach \x in {20,116} \foreach \y in {7,37}
+    \fill[teal73] (\x,\y) circle[radius=2pt];
+  \draw[teal73,densely dashed] (20,22)--(116,22);
+  \node[anchor=east,text=teal73] at (13,22) {$H$};
+  \draw[transfer] (43,72)--node[left=3pt] {$\boldsymbol R$} (43,43);
+  \draw[transfer] (93,43)--node[right=3pt] {$\boldsymbol P$} (93,72);
+  \draw[ink73!70,thin] (170,110)--(170,15)--(350,15);
+  \draw[ink73,line width=1pt] (178,47)--(219,75)--(260,103)--(301,75)--(342,47);
+  \foreach \x/\y in {178/47,219/75,260/103,301/75,342/47}
+    \fill[ink73] (\x,\y) circle[radius=2pt];
+  \draw[teal73,line width=1.1pt,dash pattern=on 5pt off 2pt] (178,69.4)--(342,69.4);
+  \draw[warm73,line width=1.05pt] (178,31)--(342,31);
+  \draw[measure,ink73] (260,99)--node[right=2pt,pos=.64] {$e_{h,j}^{\mathrm r}$} (260,70);
+  \draw[measure,teal73] (260,68)--node[right=2pt,fill=white] {$(\boldsymbol P\boldsymbol e_H)_j$} (260,32);
+  \node[above right=1pt] at (260,103) {$d_{h,j}$};
+  \node[anchor=west,text=teal73] at (348,69.4) {$\boldsymbol P\boldsymbol d_H^\star$};
+  \node[anchor=west,text=warm73] at (348,31) {$\boldsymbol P\boldsymbol d_H$};
+  \node at (260,3) {Position along the midline};
+\end{tikzpicture}
+\caption{Two sources of displacement error. (a) Restriction defines a
+coarse reference. Prolongation evaluates a coarse field on the fine mesh.
+(b) One displacement component along the midline. At sample $j$, the
+upper arrow gives the representation error and the lower arrow gives
+the contribution from the coarse trajectory error.}
+\label{fig:split}
+\end{figure}
+
+\begin{proposition}[Minimum error with fixed prolongation]
+\label{prop:minimum}
+Let $\boldsymbol W_h$ be a positive diagonal matrix of fine nodal mass
+weights and write $\|\boldsymbol v\|_{\boldsymbol W_h}^2
+=\boldsymbol v^{\mathsf T}\boldsymbol W_h\boldsymbol v$.
+If $\boldsymbol R$ gives the mass-weighted least-squares fit, then
+at each time, for every coarse displacement $\boldsymbol v_H$,
+\[
+ \|\boldsymbol d_h-\boldsymbol P\boldsymbol v_H\|_{\boldsymbol W_h}^2
+ =
+ \|\boldsymbol e_h^{\mathrm r}\|_{\boldsymbol W_h}^2+
+ \|\boldsymbol P(\boldsymbol d_H^\star-\boldsymbol v_H)\|_{\boldsymbol W_h}^2
+ \ \geq\ \|\boldsymbol e_h^{\mathrm r}\|_{\boldsymbol W_h}^2 .
+\]
+\end{proposition}
+\begin{proof}
+The normal equations give
+$\boldsymbol P^{\mathsf T}\boldsymbol W_h\boldsymbol e_h^{\mathrm r}=\boldsymbol 0$.
+The two terms in Eq.~\eqref{eq:error-decomposition} are therefore
+orthogonal in this inner product for any choice of $\boldsymbol d_H=\boldsymbol v_H$.
+\end{proof}
+The reference $\boldsymbol v_H=\boldsymbol d_H^\star$ attains this
+lower bound. With this fit, changing the forces alone cannot reduce
+the error below $\|\boldsymbol e_h^{\mathrm r}\|_{\boldsymbol W_h}$.
+Further improvement requires displacement patterns outside the range
+of $\boldsymbol P$.
+
+\subsection{Dynamical correction force}
+\label{sec:force-target}
+
+To reduce $\boldsymbol e_H$, we add a nodal force $\boldsymbol r_H$ to
+the coarse balance in Eq.~\eqref{eq:semidiscrete}. Along the reference
+trajectory, the required force $\boldsymbol r_H^\star$ must reproduce
+the acceleration of the restricted fine motion,
+\begin{equation}
+  \begin{aligned}
+    \boldsymbol M_H\ddot{\boldsymbol d}_H^\star
+      &=\boldsymbol F_H^\star+\boldsymbol r_H^\star,\qquad
+      \boldsymbol F_H^\star(t)=\boldsymbol F_H[\boldsymbol d_H^\star](t),\\
+    \boldsymbol r_H^\star
+      &=\boldsymbol M_H\ddot{\boldsymbol d}_H^\star-\boldsymbol F_H^\star
+       =\boldsymbol M_H \boldsymbol R\boldsymbol M_h^{-1}\boldsymbol F_h
+         -\boldsymbol F_H^\star .
+  \end{aligned}
+  \label{eq:continuous-force-target}
+\end{equation}
+The brackets denote evaluation of the native coarse force along the
+reference history. The second line uses the fine balance and the fact
+that $\boldsymbol R$ is time independent.
+
+On the coarse time grid, set
+$\boldsymbol d_{H,n}^\star=\boldsymbol R\boldsymbol d_h(t_{H,n})$.
+Solving the displacement update in Eq.~\eqref{eq:explicit-update}
+for the outgoing velocity and then the velocity update for the force gives
+\begin{equation}
+  \begin{aligned}
+    \dot{\boldsymbol d}_{H,n+1/2}^\star
+      &=\frac{\boldsymbol d_{H,n+1}^\star-\boldsymbol d_{H,n}^\star}
+                   {\Delta t_{H,n}},\\
+    \boldsymbol r_{H,n}^\star
+      &=\boldsymbol M_H
+        \frac{\dot{\boldsymbol d}_{H,n+1/2}^\star
+             -\dot{\boldsymbol d}_{H,n-1/2}^\star}{\alpha_{H,n}}
+          -\boldsymbol F_{H,n}^\star .
+  \end{aligned}
+  \label{eq:ideal-force}
+\end{equation}
+A coarse probe follows the reference history to evaluate the native
+force $\boldsymbol F_{H,n}^\star$ (see \ref{app:force-consistency}).
+With matching initial data, prescribed motion and time grid, applying
+this correction at every step reproduces the reference trajectory,
+provided the probe and the solver start from the same internal state.
+
+For an applied correction $\boldsymbol r_{H,n}$, let
+$\widetilde{\boldsymbol d}_{H,n}$ be the resulting displacement and
+$\widetilde{\boldsymbol e}_{H,n}=\boldsymbol d_{H,n}^\star
+-\widetilde{\boldsymbol d}_{H,n}$ its tracking error. By
+Eq.~\eqref{eq:explicit-update}, the discrete derivatives of this error are
+\[
+  \dot{\widetilde{\boldsymbol e}}_{H,n+1/2}
+  =\frac{\widetilde{\boldsymbol e}_{H,n+1}-\widetilde{\boldsymbol e}_{H,n}}
+         {\Delta t_{H,n}},
+  \qquad
+  \ddot{\widetilde{\boldsymbol e}}_{H,n}
+  =\frac{\dot{\widetilde{\boldsymbol e}}_{H,n+1/2}
+        -\dot{\widetilde{\boldsymbol e}}_{H,n-1/2}}{\alpha_{H,n}} .
+\]
+At startup, $\dot{\widetilde{\boldsymbol e}}_{H,-1/2}$ is the
+difference of the initial velocities. Subtracting the corrected balance
+from the reference balance gives
+\begin{equation}
+  \boldsymbol M_H\ddot{\widetilde{\boldsymbol e}}_{H,n}
+    =\boldsymbol F_{H,n}^\star-\widetilde{\boldsymbol F}_{H,n}
+      +\boldsymbol r_{H,n}^\star-\boldsymbol r_{H,n}.
+  \label{eq:force-consistency-error}
+\end{equation}
+The first difference measures the change in native force along the
+corrected history. The second measures the error in the applied correction.
+
+\subsection{Representation error}
+\label{sec:representation-error}
+
+The residual $\boldsymbol e_h^{\mathrm r}=(\boldsymbol I-\boldsymbol P
+\boldsymbol R)\boldsymbol d_h$ measures the displacement lost in transferring
+the fine solution to the coarse mesh and back. It includes variations
+within a coarse element that the shape functions cannot reproduce.
+Geometric mismatch also contributes. Under a common rigid rotation,
+points at different initial positions undergo different displacements.
+
+To identify spatial quantities for reconstruction, we compare this
+residual with the error of coarse nodal interpolation.
+At a fixed time, assume the fine nodal
+values sample a smooth displacement field $\boldsymbol u$ on a
+neighborhood $U$ of the two reference domains $\Omega$ and $\Omega_H$.
+Let $\delta_g$ be the largest distance between paired reference
+locations. For a shape-regular planar mesh of size $H$ and polynomial
+degree $p$, under the sampling, restriction and interpolation assumptions in
+\ref{app:global-representation},
+\begin{equation}
+  \|\boldsymbol e_h^{\mathrm r}\|_{L^2(\Omega)}
+    \leq C H^{p+1}|\boldsymbol u|_{H^{p+1}(\Omega_H)}
+       + C|\Omega|^{1/2}\delta_g|\boldsymbol u|_{W^{1,\infty}(U)} .
+  \label{eq:representation-bound}
+\end{equation}
+The norm on the left uses the fine finite element reconstruction of
+the nodal residual. For Q4 elements ($p=1$), the first term scales with
+$H^2$ and the second derivatives of $\boldsymbol u$. The second
+couples the geometric offset to the displacement gradient. These
+dependencies guide the reconstruction features in
+Section~\ref{sec:boundary-reconstruction}.
+
+\section{Two-stage learning method}
+\label{sec:method}
+
+The two terms in Eq.~\eqref{eq:error-decomposition} determine where the
+learned corrections enter the prediction (Fig.~\ref{fig:workflow}).
+The first stage uses Gaussian process (GP) predictions to correct the
+coarse dynamics over $[0,T]$. The second stage recovers the spatial
+residual from the resulting trajectory.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,
+  every node/.style={font=\small,align=center,text=ink73,inner sep=0pt},
+  block/.style={minimum height=35pt,rounded corners=1.5pt,line width=.55pt},
+  data/.style={block,minimum width=86pt,draw=ink73!55,fill=ink73!4},
+  dyn/.style={block,minimum width=123pt,draw=teal73!80,fill=teal73!5},
+  geom/.style={block,minimum width=133pt,draw=warm73!74,fill=warm73!5},
+  flow/.style={draw=ink73,line width=.75pt,-{Stealth[length=4pt,width=4pt]}},
+  model/.style={flow,dash pattern=on 3pt off 2pt}]
+  \node[font=\small\bfseries] at (84,115) {Inputs};
+  \node[font=\small\bfseries,text=teal73] at (209,115) {1. Coarse dynamics};
+  \node[font=\small\bfseries,text=warm73] at (359,115) {2. Fine geometry};
+  \node[anchor=west,font=\small\bfseries] at (0,74) {Offline};
+  \node[anchor=west,font=\small\bfseries] at (0,15) {Online};
+  \node[data] (pair) at (84,74) {Paired FE runs\\[1pt]
+    $\boldsymbol d_H^\star=\boldsymbol R\boldsymbol d_h$};
+  \node[dyn] (fitting) at (209,74) {Fit GPs to the force\\[1pt]
+    $\boldsymbol r_H^\star$ and motion $\boldsymbol d_H^\star$};
+  \node[geom] (basis) at (359,74) {Learn selected components\\[1pt]
+    of $\boldsymbol d_h-\boldsymbol P\boldsymbol d_H^\star$};
+  \node[data] (query) at (84,15) {New conditions\\[1pt]$\boldsymbol\mu$};
+  \node[dyn] (solve) at (209,15) {Advance the coarse model\\[1pt]
+    with the correction $\boldsymbol r_H$};
+  \node[geom] (output) at (359,15) {Prolong $\widetilde{\boldsymbol d}_H$ and add\\[1pt]
+    the predicted residual};
+  \draw[flow] (pair.east) -- (fitting.west);
+  \draw[flow,rounded corners=2pt] (137,74) -- (137,101) -| (basis.north);
+  \fill[ink73] (137,74) circle[radius=1.35pt];
+  \draw[model,teal73] (fitting.south) -- (solve.north);
+  \draw[model,warm73] (basis.south) -- (output.north);
+  \draw[flow] (query.east) -- (solve.west);
+  \draw[flow] (solve.east) -- (output.west);
+\end{tikzpicture}
+\caption{Two-stage prediction. The restricted trajectory defines both training targets.
+Dashed arrows denote the models learned offline. Only the coarse solver advances
+the state at prediction time. Reconstruction acts on its output.}
+\label{fig:workflow}
+\end{figure}
+
+\subsection{Learning the nodal correction force}
+\label{sec:dynamical-learning}
+
+Within a given family, we vary one component $a$ of $\boldsymbol\mu$,
+such as impact speed or load amplitude. For a training value $a_i$,
+Eq.~\eqref{eq:ideal-force} gives a time history of nodal correction
+forces. A peak associated with contact may occur at different times
+for different $a_i$. We therefore regress across conditions at a common
+phase $s=s(t,a)$. For a monotone prescribed drive, for example, two
+times have the same phase when the drive has covered the same distance.
+Any fitted time map uses training cases only.
+
+At fixed $s$, let $y_i$ denote one component of the aligned force
+$\boldsymbol r_H^\star(a_i,s)$. We model its variation with $a$ by a
+Gaussian process with an affine mean $m$ and a Mat\'ern $3/2$ covariance
+kernel $k$. Given the training values $\boldsymbol y=(y_i)_i$, the
+posterior mean is~\cite{rasmussen2006gp}
+\begin{equation}
+  \widehat y(a)=m(a)+\boldsymbol k_a^{\mathsf T}
+  (\mathcal K+\sigma^2\boldsymbol I)^{-1}(\boldsymbol y-\boldsymbol m),
+  \qquad
+  \mathcal K_{ij}=k(a_i,a_j),\quad
+  (\boldsymbol k_a)_i=k(a_i,a),\quad
+  m_i=m(a_i).
+  \label{eq:method-gp-posterior}
+\end{equation}
+The second term adjusts the fitted trend using the deviations observed
+at the training conditions. We fit $m$ by generalized least squares and
+regularize the covariance matrix with $\sigma^2>0$.
+A second GP with a Wendland $C^2$ kernel smooths the data along the
+phase grid. We fix both kernel length scales and the regularization
+before evaluating held-out conditions (see \ref{app:force-consistency}).
+
+To transfer a force history between time grids, we apply
+Eq.~\eqref{eq:method-gp-posterior} to cumulative correction impulses at
+matched phases. Over an interval $\mathcal I$ of consecutive coarse
+steps, the training impulse and the predicted constant force satisfy
+\begin{equation}
+  \Delta\boldsymbol J^\star_{\mathcal I}
+    =\sum_{j\in\mathcal I}\alpha_{H,j}\boldsymbol r_{H,j}^\star,
+  \qquad
+  \widehat{\boldsymbol r}_{H,n}
+    =\frac{\Delta\widehat{\boldsymbol J}_{\mathcal I}}
+           {\sum_{j\in\mathcal I}\alpha_{H,j}},
+  \quad n\in\mathcal I .
+  \label{eq:method-gp-impulse}
+\end{equation}
+We obtain $\Delta\widehat{\boldsymbol J}_{\mathcal I}$ by differencing
+the predicted cumulative impulse at the interval endpoints.
+The denominator uses the time increments of the velocity update in
+Eq.~\eqref{eq:explicit-update}, so the applied force delivers the
+predicted impulse. For directly sampled intervals, the training label
+follows from the impulse balance in \ref{app:force-consistency}.
+The nominal force history depends only on the prescribed inputs.
+During integration, the FE solver evaluates the native force on the
+evolving coarse configuration.
+
+\subsection{Tracking error and reference feedback}
+\label{sec:stabilization}
+
+\paragraph{Propagation of force errors}
+With $\boldsymbol r_{H,n}=\widehat{\boldsymbol r}_{H,n}$, an early
+prediction error can shift the onset of contact and change the native
+force at later steps. Equation~\eqref{eq:force-consistency-error}
+separates this response from the instantaneous force error
+$\boldsymbol\varepsilon_{r,n}=\boldsymbol r_{H,n}^\star
+-\widehat{\boldsymbol r}_{H,n}$.
+
+On a smooth contact branch, linearize the native force in
+Eq.~\eqref{eq:nodal-force} at the reference state. At fixed time and
+internal state, define the tangent stiffness and velocity sensitivity by
+\[
+  \boldsymbol K_n=-\left.\frac{\partial\boldsymbol F_H}
+                 {\partial\boldsymbol d_H}\right|_{\star,n},
+  \qquad
+  \boldsymbol C_n=-\left.\frac{\partial\boldsymbol F_H}
+                 {\partial\dot{\boldsymbol d}_H}\right|_{\star,n}.
+\]
+For linear elasticity on a fixed geometry, the elastic contribution to
+$\boldsymbol K_n$ is the assembled stiffness matrix. Here the derivatives
+also include the active contact and numerical forces. Since the tracking
+error is the reference minus the corrected motion,
+\begin{equation}
+  \boldsymbol F_{H,n}^\star-\widetilde{\boldsymbol F}_{H,n}
+   =-\boldsymbol C_n\dot{\widetilde{\boldsymbol e}}_{H,n-1/2}
+    -\boldsymbol K_n\widetilde{\boldsymbol e}_{H,n}+\boldsymbol\rho_n .
+  \label{eq:native-force-remainder}
+\end{equation}
+The remainder $\boldsymbol\rho_n$ accounts for nonlinear force changes,
+differences in solver history and errors in the estimated tangents.
+Substitution into Eq.~\eqref{eq:force-consistency-error} gives
+\begin{equation}
+  \boldsymbol M_H\ddot{\widetilde{\boldsymbol e}}_{H,n}
+    +\boldsymbol C_n\dot{\widetilde{\boldsymbol e}}_{H,n-1/2}
+    +\boldsymbol K_n\widetilde{\boldsymbol e}_{H,n}
+    =\boldsymbol\varepsilon_{r,n}+\boldsymbol\rho_n .
+  \label{eq:nominal-tracking-balance}
+\end{equation}
+In a weakly restrained direction, a persistent force error can
+accumulate into appreciable displacement drift.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1pt,y=1pt,
+  every node/.style={font=\small,align=center,text=ink73,inner sep=0pt},
+  block/.style={minimum height=23pt,rounded corners=1.5pt,line width=.55pt},
+  gp/.style={block,minimum width=82pt,draw=ink73!55,fill=ink73!4},
+  sum/.style={circle,draw=ink73,line width=.7pt,minimum size=15pt,fill=white},
+  flow/.style={draw=ink73,line width=.75pt,-{Stealth[length=4pt,width=4pt]}},
+  signal/.style={above=3pt}]
+  \node[gp] (force) at (41,75) {Force GP};
+  \node[gp] (motion) at (41,29) {Reference GP};
+  \node[sum] (diff) at (170,29) {$\Sigma$};
+  \node[block,minimum width=83pt,minimum height=32pt,draw=warm73!75,fill=warm73!5]
+    (pd) at (238,29) {PD feedback\\[1pt]
+    $\boldsymbol M_H[\boldsymbol K_p\ \boldsymbol K_d]$};
+  \node[sum] (sumforce) at (296,75) {$+$};
+  \node[block,minimum width=80pt,draw=teal73!80,fill=teal73!5] (fe) at (382,75)
+    {Coarse FE step};
+  \draw[flow] (force.east) -- node[signal]
+    {Nominal force $\widehat{\boldsymbol r}_{H,n}$} (sumforce.west);
+  \draw[flow] (motion.east) -- node[signal,pos=.45]
+    {$\widehat{\boldsymbol d}_{H,n}^\star,\;\dot{\widehat{\boldsymbol d}}_{H,n-1/2}^\star$} (diff.west);
+  \node at (156,35) {$+$};
+  \node at (163,16) {$-$};
+  \draw[flow] (diff.east) -- (pd.west);
+  \draw[flow,warm73,rounded corners=2pt] (pd.east) -| (sumforce.south);
+  \draw[flow] (sumforce.east) -- node[signal] {$\boldsymbol r_{H,n}$} (fe.west);
+  \node[block,minimum width=80pt,draw=teal73!80,fill=teal73!5] (delay) at (382,29)
+    {One-step delay};
+  \draw[flow,teal73] (fe.south) -- (delay.north);
+  \draw[flow,teal73,rounded corners=2pt] (delay.south) -- (382,-1)
+    -- node[below=4pt] {Coarse state $\widetilde{\boldsymbol d}_{H,n},\;
+        \dot{\widetilde{\boldsymbol d}}_{H,n-1/2}$} (170,-1) -- (diff.south);
+\end{tikzpicture}
+\caption{Correction at step $n$. The PD term uses the predicted reference
+minus the current coarse state. Setting both gains to zero leaves the
+nominal force as the sole correction.}
+\label{fig:feedback}
+\end{figure}
+
+\paragraph{Feedback from a predicted reference}
+To counter drift, we predict the reference displacement
+$\widehat{\boldsymbol d}_{H,n}^\star$ by applying
+Eq.~\eqref{eq:method-gp-posterior} to the restricted training displacements.
+Given the initial velocity, the incoming reference velocities follow from
+the same displacement update as in Eq.~\eqref{eq:ideal-force},
+\begin{equation}
+  \dot{\widehat{\boldsymbol d}}_{H,n-1/2}^\star
+   =\frac{\widehat{\boldsymbol d}_{H,n}^\star
+           -\widehat{\boldsymbol d}_{H,n-1}^\star}{\Delta t_{H,n-1}},
+   \qquad n\geq 1 .
+  \label{eq:pd-predicted-reference-velocity}
+\end{equation}
+The proportional--derivative (PD) law in Fig.~\ref{fig:feedback}
+adds a force proportional to the deviations in displacement and velocity,
+\begin{equation}
+  \boldsymbol r_{H,n}=\widehat{\boldsymbol r}_{H,n}
+    +\boldsymbol M_H\bigl[
+      \boldsymbol K_p(\widehat{\boldsymbol d}_{H,n}^\star
+                         -\widetilde{\boldsymbol d}_{H,n})
+     +\boldsymbol K_d(\dot{\widehat{\boldsymbol d}}_{H,n-1/2}^\star
+                         -\dot{\widetilde{\boldsymbol d}}_{H,n-1/2})
+    \bigr].
+  \label{eq:pd-reference-feedback}
+\end{equation}
+The nonnegative diagonal gains $\boldsymbol K_p$ and $\boldsymbol K_d$
+have units of $\mathrm{s}^{-2}$ and $\mathrm{s}^{-1}$, respectively.
+Zero entries leave the corresponding components without feedback.
+
+Define the reference prediction error
+$\boldsymbol\varepsilon_{d,n}=\boldsymbol d_{H,n}^\star
+-\widehat{\boldsymbol d}_{H,n}^\star$. The displacement deviation
+in Eq.~\eqref{eq:pd-reference-feedback} is
+$\widetilde{\boldsymbol e}_{H,n}-\boldsymbol\varepsilon_{d,n}$,
+and the velocity deviation is
+$\dot{\widetilde{\boldsymbol e}}_{H,n-1/2}
+-\dot{\boldsymbol\varepsilon}_{d,n-1/2}$.
+Substituting the feedback law into Eq.~\eqref{eq:force-consistency-error}
+and collecting terms gives
+\begin{equation}
+  \begin{aligned}
+    &\boldsymbol M_H\ddot{\widetilde{\boldsymbol e}}_{H,n}
+     +(\boldsymbol C_n+\boldsymbol M_H\boldsymbol K_d)
+       \dot{\widetilde{\boldsymbol e}}_{H,n-1/2}
+     +(\boldsymbol K_n+\boldsymbol M_H\boldsymbol K_p)
+       \widetilde{\boldsymbol e}_{H,n}\\
+    &\qquad=\boldsymbol\varepsilon_{r,n}
+       +\boldsymbol M_H\bigl(
+         \boldsymbol K_d\dot{\boldsymbol\varepsilon}_{d,n-1/2}
+        +\boldsymbol K_p\boldsymbol\varepsilon_{d,n}\bigr)
+       +\boldsymbol\rho_n .
+  \end{aligned}
+  \label{eq:pd-error-propagation}
+\end{equation}
+Compared with Eq.~\eqref{eq:nominal-tracking-balance}, feedback adds
+damping $\boldsymbol M_H\boldsymbol K_d$ and stiffness
+$\boldsymbol M_H\boldsymbol K_p$. The same gains amplify errors in
+the predicted reference. The remainder is evaluated along the trajectory
+for the chosen gains.
+
+\paragraph{Finite-horizon propagation}
+For a fixed gain pair $g=(\boldsymbol K_p,\boldsymbol K_d)$, write
+$\boldsymbol b_n$ for the right-hand side of Eq.~\eqref{eq:pd-error-propagation}.
+To track the effect of a force error across steps, collect the
+displacement and incoming velocity errors in
+$\boldsymbol z_n=(\widetilde{\boldsymbol e}_{H,n}^{\mathsf T},
+\dot{\widetilde{\boldsymbol e}}_{H,n-1/2}^{\mathsf T})^{\mathsf T}$.
+The update is $\boldsymbol z_{n+1}
+=\boldsymbol A_n\boldsymbol z_n+\boldsymbol G_n\boldsymbol b_n$,
+with the matrices given in Eq.~\eqref{eq:app-error-matrix}. Thus
+\begin{equation}
+  \boldsymbol z_n=\mathcal T(n,0)\boldsymbol z_0+
+    \sum_{j=0}^{n-1}\mathcal T(n,j+1)\boldsymbol G_j\boldsymbol b_j,
+  \qquad
+  \mathcal T(n,j)=\boldsymbol A_{n-1}\cdots\boldsymbol A_j,\quad
+  \mathcal T(n,n)=\boldsymbol I .
+  \label{eq:pd-finite-horizon-propagation}
+\end{equation}
+The factor $\mathcal T(n,j+1)$ determines how subsequent steps
+attenuate or amplify the error introduced at step $j$.
+
+\paragraph{Selecting feedback gains}
+We assess tracking over $N$ steps at $N_c$ coarse nodes with displacement
+and velocity tolerances $d_{\rm tol}$ and $v_{\rm tol}$. Restricting
+both norms to the evaluated nodes, we define
+\begin{equation}
+  E_g=\max_{0\le n\le N}\max\left\{
+   \frac{\|\widetilde{\boldsymbol e}_{H,n}\|_2}
+        {\sqrt{N_c}\,d_{\rm tol}},
+   \frac{\|\dot{\widetilde{\boldsymbol e}}_{H,n-1/2}\|_2}
+        {\sqrt{N_c}\,v_{\rm tol}}\right\}.
+  \label{eq:pd-task-score}
+\end{equation}
+A score $E_g\leq 1$ means that both nodal root-mean-square errors
+remain within tolerance throughout the horizon. Computing $E_g$
+requires a fine reference. We therefore select one gain pair offline
+for each prescribed family of conditions.
+
+For a finite set of candidate gains, we first estimate
+$\widehat E_{g,i}$ for each development case $i$. We propagate the
+paired, signed errors of the force and reference predictions using
+Eq.~\eqref{eq:pd-finite-horizon-propagation} and apply
+Eq.~\eqref{eq:pd-task-score} to the resulting state. The local model
+uses centered force differences at fixed time and internal state to
+estimate $\boldsymbol K_n$ and $\boldsymbol C_n$, with
+$\boldsymbol\rho_n=\boldsymbol 0$ for screening. If the feedback
+is held between updates, we use the recurrence in
+\ref{app:sampled-feedback} at the intended refresh interval.
+
+We first run the coarse solver with zero gains on the development
+cases. If $\max_i E_{0,i}\leq 1$, we retain the nominal force alone.
+Otherwise, we test nonzero candidates in ascending order of
+$\max_i\widehat E_{g,i}$ and accept the first for which
+$\max_i E_{g,i}\leq 1$ in the coarse simulations. This check includes
+contact switches and uses the same nominal force and integration
+step for each candidate. If all candidates fail, we report the
+tolerance as unmet. We freeze the accepted gains before prediction
+on new cases.
+
+Exact tracking of the predicted reference would give
+$\widetilde{\boldsymbol e}_{H,n}=\boldsymbol\varepsilon_{d,n}$.
+Thus a small feedback deviation can coexist with a biased trajectory.
+To isolate the contribution of FE integration, the direct GP prediction
+$\widehat{\boldsymbol d}_H^\star$ and the integrated motion
+$\widetilde{\boldsymbol d}_H$ can be passed through the same
+reconstruction.
+
+\subsection{Reconstructing the fine contact boundary}
+\label{sec:boundary-reconstruction}
+
+Even with exact tracking, the coarse shape functions can miss local
+deformation between nodes. We reconstruct this displacement on the
+part $\Gamma$ of the reference boundary where contact can occur.
+Let $\boldsymbol S_\Gamma$ select the corresponding fine nodal components and
+set $\boldsymbol P_\Gamma=\boldsymbol S_\Gamma \boldsymbol P$. By Section~\ref{sec:representation-error},
+\begin{equation}
+  \boldsymbol e_\Gamma^{\mathrm r}
+   =\boldsymbol S_\Gamma\boldsymbol e_h^{\mathrm r}
+   =\boldsymbol d_h^\Gamma-\boldsymbol P_\Gamma\boldsymbol d_H^\star,
+  \qquad \boldsymbol d_h^\Gamma=\boldsymbol S_\Gamma\boldsymbol d_h .
+  \label{eq:boundary-readout-target}
+\end{equation}
+Using $\boldsymbol d_H^\star$ in the training target isolates the
+representation error from the first stage's tracking error.
+
+\paragraph{Geometric correction}
+Let $\boldsymbol X_h^\Gamma$ and $\boldsymbol X_H$ collect the initial
+fine boundary and coarse nodal coordinates. Applying the same rigid
+motion to these two meshes gives a displacement difference at paired
+locations. The shape functions reproduce the translation, leaving
+\begin{equation}
+  \Delta\boldsymbol X_\Gamma
+    =\boldsymbol X_h^\Gamma-\boldsymbol P_\Gamma\boldsymbol X_H,\qquad
+  \boldsymbol b_\Gamma(\boldsymbol Q)=(\boldsymbol Q-\boldsymbol I)\Delta\boldsymbol X_\Gamma .
+  \label{eq:boundary-rotation}
+\end{equation}
+Here $\boldsymbol Q$ applies the rotation of each body to its boundary vectors.
+We fit each planar rotation by least squares to the centered initial
+and current coarse coordinates. With $\boldsymbol Q^\star$ fitted
+to the reference trajectory, we subtract this geometric term and
+express the remainder in the body frames,
+\begin{equation}
+  \boldsymbol\zeta_\Gamma=(\boldsymbol Q^\star)^{\mathsf T}
+    \bigl[\boldsymbol e_\Gamma^{\mathrm r}
+          -\boldsymbol b_\Gamma(\boldsymbol Q^\star)\bigr].
+  \label{eq:boundary-body-target}
+\end{equation}
+
+For pure rotation, any discrepancy between the restricted motion and
+the rotation of the coarse mesh remains in this target.
+
+\paragraph{Learning the residual}
+Within each collision family, we subtract the training mean
+$\overline{\boldsymbol\zeta}_\Gamma$ and compute an arc-length-weighted
+proper orthogonal decomposition (POD). The retained modes $\boldsymbol\Phi$
+describe spatial patterns of the residual. With diagonal arc-length
+weights $\boldsymbol W_\Gamma$ averaged over training cases, their coefficients are
+\begin{equation}
+  \boldsymbol c=\boldsymbol\Phi^{\mathsf T}\boldsymbol W_\Gamma
+     (\boldsymbol\zeta_\Gamma-\overline{\boldsymbol\zeta}_\Gamma),
+  \qquad \boldsymbol\Phi^{\mathsf T}\boldsymbol W_\Gamma\boldsymbol\Phi=\boldsymbol I .
+  \label{eq:boundary-coefficients}
+\end{equation}
+We predict $\boldsymbol c$ by ridge regression on standardized features
+of the reference geometry, relative body motion, deformation and
+velocity in the body frames, and recent deformation increments.
+
+The interpolation and geometry terms in Eqs.~\eqref{eq:representation-bound}
+and~\eqref{eq:app-trace-bound} motivate three additional features.
+At each selected edge midpoint $i$, we fit a quadratic field
+$\boldsymbol u_i^{(2)}$ to nearby coarse nodal deformations in the body
+frame. With adjacent element diameter $H_i$, we use
+\begin{equation}
+  H_i^2\|\nabla_X^2\boldsymbol u_i^{(2)}\|_F,\qquad
+  H_i^2\overline\kappa_i\|\nabla_X\boldsymbol u_i^{(2)}\|_F,\qquad
+  (\nabla_X\boldsymbol u_i^{(2)})\overline{\Delta\boldsymbol X}_{\Gamma,i}.
+  \label{eq:boundary-geometric-features}
+\end{equation}
+The first feature measures second-order variation. The other two couple
+the gradient to the arc averages of absolute curvature $\overline\kappa_i$
+and initial offset $\overline{\Delta\boldsymbol X}_{\Gamma,i}$.
+Curvature vanishes on straight sides. We exclude corners from the
+smooth-arc estimate. \ref{app:output-trace} gives the reconstruction settings.
+
+\paragraph{Reconstruction}
+We compute features and rotations from the restricted trajectory during
+training and from the corrected coarse trajectory at prediction time.
+With the latter rotation $\widetilde{\boldsymbol Q}$ and predicted coefficients
+$\widehat{\boldsymbol c}$, the reconstructed displacement is
+\begin{equation}
+  \widehat{\boldsymbol d}_h^\Gamma
+   =\boldsymbol P_\Gamma\widetilde{\boldsymbol d}_H
+     +\boldsymbol b_\Gamma(\widetilde{\boldsymbol Q})
+     +\widetilde{\boldsymbol Q}\bigl(\overline{\boldsymbol\zeta}_\Gamma
+                          +\boldsymbol\Phi\widehat{\boldsymbol c}\bigr).
+  \label{eq:boundary-readout}
+\end{equation}
+The last two terms in Eq.~\eqref{eq:boundary-readout} give $\widehat{\boldsymbol e}_\Gamma^{\mathrm r}$.
+The predicted positions are $\widehat{\boldsymbol x}_h^\Gamma
+=\boldsymbol X_h^\Gamma+\widehat{\boldsymbol d}_h^\Gamma$.
+Substituting into Eq.~\eqref{eq:error-decomposition} gives
+\begin{equation}
+  \boldsymbol d_h^\Gamma-\widehat{\boldsymbol d}_h^\Gamma
+    =\boldsymbol P_\Gamma\widetilde{\boldsymbol e}_H
+     +\bigl(\boldsymbol e_\Gamma^{\mathrm r}
+                -\widehat{\boldsymbol e}_\Gamma^{\mathrm r}\bigr).
+  \label{eq:boundary-output-error}
+\end{equation}
+The first term is inherited from time integration. The second measures
+the residual prediction error on the trajectory supplied to the
+reconstruction. Evaluating the same predictor on the restricted fine
+trajectory isolates its accuracy under exact tracking. The two terms
+need not be orthogonal on $\Gamma$, so we evaluate their sum against
+the fine displacement.
+
+\paragraph{Contact observables}
+For the surface pair in Section~\ref{sec:contact-task}, we evaluate the
+minimum signed normal gap from the positions returned by
+Algorithm~\ref{alg:forecast}. A contact interval consists of consecutive
+output times with gap at or below a prescribed threshold. We use the
+same threshold and sampling times for the predicted and reference
+geometries, recording the onset and separation times of matched
+intervals and counting missed or spurious events separately.
+Reconstruction acts only on the output. The solver's contact impulse
+comes from integrating the contact force in Eq.~\eqref{eq:nodal-force}
+separately from the learned and feedback forces.
+
+\begin{algorithm}[tbp]
+\caption{Finite-horizon prediction for a prescribed family of interactions}
+\label{alg:forecast}
+\small
+\begin{algorithmic}[1]
+\Statex \textbf{Offline}\quad Paired training trajectories, development cases and tracking tolerances
+\State Sample each fine trajectory on the coarse time grid and restrict it using Eq.~\eqref{eq:transfers}.
+\State Evaluate the native force along this motion and form the force labels \eqref{eq:ideal-force}.
+\State Fit the force and reference GPs on the common phase grid \eqref{eq:method-gp-posterior}.
+\State Fit the residual basis and coefficient regression using the reference motion \eqref{eq:boundary-body-target}--\eqref{eq:boundary-coefficients}.
+\State Select gains on development cases \eqref{eq:pd-task-score}. Stop if no candidate meets both tolerances.
+\Statex \textbf{Online}\quad New inputs $\boldsymbol\mu$, initial meshes and horizon $T$
+\State Initialize the coarse state. Predict the nominal force and, for nonzero gains, the reference motion.
+\For{each coarse step $n$ up to $T$}
+  \State Evaluate the native force at the current coarse state \eqref{eq:nodal-force}.
+\State For nonzero gains, refresh the PD term \eqref{eq:pd-reference-feedback} when scheduled and hold it between updates.
+  \State Advance the coarse state with the native force and the total correction \eqref{eq:explicit-update}.
+\EndFor
+\State Reconstruct fine positions at the requested times from the corrected history \eqref{eq:boundary-readout}.
+\State \Return $\widetilde{\boldsymbol d}_H$ and $\widehat{\boldsymbol x}_h^\Gamma$.
+\end{algorithmic}
+\end{algorithm}
+
+\appendix
+\renewcommand{\theequation}{\Alph{section}.\arabic{equation}}
+
+\section{Native force and solver state}
+\label{app:assembly}
+\setcounter{equation}{0}
+
+The elastic force in Eq.~\eqref{eq:nodal-force} is assembled in the
+current configuration~\cite{radiossFEM}. In the corotating frame,
+\begin{equation}
+  \Delta\boldsymbol\sigma^e
+    =\boldsymbol D\Delta\boldsymbol\varepsilon^e .
+  \label{eq:app-elastic-law}
+\end{equation}
+With a consistent elastic initialization and frame update, the local
+stress satisfies $\boldsymbol\sigma^e=\boldsymbol D\boldsymbol\varepsilon^e$.
+The operator $\boldsymbol B^e$ expresses the strain variation in the
+frame of the stress. The integral uses current volume, including the
+thickness factor in the planar model.
+
+The two-body collision runs use the OpenRadioss QBAT shell formulation
+with linear elasticity. The parsed shell numerical damping parameter
+is $\mathtt{dn}=10^{-3}$, with zero active Rayleigh damping
+groups~\cite{radiossShellProperty}.
+Equation~\eqref{eq:nodal-force} counts its numerical force contribution
+in $\boldsymbol f^s$ in addition to the elastic integral.
+
+The custom contact routine integrates normal penalty tractions at
+quadrature points. The tractions depend on the current normal and
+penetration. Cached projection parameters initialize the closest-point
+search. Since the contact operation also modifies the assembled nodal
+force, $\boldsymbol f^c$ denotes the net change at the contact stage.
+The learned force is added after that stage.
+
+\section{OpenRadioss time stepping and reference probes}
+\label{app:force-consistency}
+\setcounter{equation}{0}
+
+OpenRadioss uses staggered central differences in
+Eq.~\eqref{eq:explicit-update}~\cite{radiossCD,radiossStart}.
+For $n\geq 1$, the times of the velocity samples are
+$t_{\ell,n-1/2}=t_{\ell,n}-\Delta t_{\ell,n-1}/2$ and
+$t_{\ell,n+1/2}=t_{\ell,n}+\Delta t_{\ell,n}/2$. Their separation is
+$\alpha_{\ell,n}=(\Delta t_{\ell,n-1}+\Delta t_{\ell,n})/2$.
+At startup the index $-1/2$ denotes the initial value
+$\dot{\boldsymbol d}_{\ell,-1/2}:=\dot{\boldsymbol d}_\ell(0)$
+and $\alpha_{\ell,0}=\Delta t_{\ell,0}/2$. The tracking error and
+the predicted reference use this same convention.
+
+The two resolutions are run with the same physical initial and loading
+conditions on their respective time grids. We sample fine
+displacements at coincident times and interpolate in physical time
+when the time grids differ. For the stepwise reference, we difference
+the restricted displacements on the coarse
+grid according to Eq.~\eqref{eq:ideal-force}, using the compatible
+initial velocity at startup.
+
+To evaluate $\boldsymbol F_{H,n}^\star$ in Eq.~\eqref{eq:ideal-force},
+we drive a coarse probe along this reference history. The force
+evaluation keeps physical loads and constraints and advances the coarse
+element and contact-search states. It excludes artificial probe forces
+from the sampled force and the input to the contact operation.
+
+When the dataset provides restricted velocities at the endpoints
+$t_a,t_b$ of a force sampling interval, the average correction is
+\[
+  \frac{\boldsymbol M_H\bigl[\dot{\boldsymbol d}_H^\star(t_b)
+     -\dot{\boldsymbol d}_H^\star(t_a)\bigr]
+     -\boldsymbol J_F^\star}{t_b-t_a}.
+\]
+Here $\dot{\boldsymbol d}_H^\star(t)=\boldsymbol R\dot{\boldsymbol d}_h(t)$ denotes
+the sampled restricted velocity, and $\boldsymbol J_F^\star$ is the
+native-force impulse on that interval. This label matches the sampled
+momentum change. Exact stepwise tracking uses Eq.~\eqref{eq:ideal-force}.
+
+When displacements are prescribed, the restricted reference must
+satisfy the same prescription. The solver sets those displacements
+directly. Their reaction is the force implied by the imposed motion in
+the full-vector balance, and the learned force acts only on the remaining
+components.
+
+\paragraph{Example of phase alignment and sampling}
+For a wheel rolling over an obstacle, the prescribed travel defines
+the phase as the time at which a drive at the reference speed
+$1.95\,\mathrm{m/s}$ reaches the same travel. The speed and phase
+kernel length scales are $0.05\,\mathrm{m/s}$ and six phase samples,
+respectively, with a $1\,\mu\mathrm{s}$ phase grid and a diagonal
+regularization of $10^{-10}$ for unit kernel variance.
+The coarse solver advances every $0.5\,\mu\mathrm{s}$, refreshes
+feedback every $1\,\mu\mathrm{s}$ and applies nominal forces over
+$2\,\mu\mathrm{s}$ intervals.
+
+\section{Proof of the global representation estimate}
+\label{app:global-representation}
+\setcounter{equation}{0}
+
+We prove Eq.~\eqref{eq:representation-bound} at a fixed time. The key
+comparison field is the coarse nodal interpolant of the displacement.
+At a paired node, its error splits into a change of position and an
+interpolation error at the coarse position.
+
+\paragraph{Paired nodes and norms}
+Let $\mathcal T_H$ be the planar coarse mesh,
+$H_K=\operatorname{diam}(K)$ and $H=\max_{K\in\mathcal T_H}H_K$.
+Write $\|\cdot\|_D$ for the $L^2(D)$ norm. For each fine node
+$\boldsymbol X_j$, let $\boldsymbol Y_j$ be its paired position from
+Eq.~\eqref{eq:prolongation} and set
+$\delta_g=\max_j|\boldsymbol X_j-\boldsymbol Y_j|$.
+Assign each $\boldsymbol Y_j$ to one coarse cell containing it and
+let $J_K$ be the resulting disjoint index sets. Assume
+$\boldsymbol d_{h,j}=\boldsymbol u(\boldsymbol X_j)$, where
+$\boldsymbol u\in H^{p+1}(\Omega_H)\cap W^{1,\infty}(U)$,
+$p\geq1$ is an integer, and $U$ is open and contains both domains
+and the closed segments joining paired points. We use the continuous
+representative of $\boldsymbol u$.
+
+Let $\varphi_j$ denote the scalar fine nodal basis functions.
+For nodal data $\boldsymbol v$, write
+$\|\boldsymbol v\|_\Omega=\|\sum_j\varphi_j\boldsymbol v_j\|_{L^2(\Omega)}$
+and $\|\boldsymbol v\|_{\boldsymbol W_h}^2=\sum_j m_j|\boldsymbol v_j|^2$
+with $m_j>0$. We require
+\begin{equation}
+  \|\boldsymbol v\|_\Omega\le C_m\|\boldsymbol v\|_{\boldsymbol W_h},
+  \qquad \sum_j m_j\le C_0|\Omega|,\qquad
+  \sum_{j\in J_K}m_j\le C_1|K|\quad(K\in\mathcal T_H).
+  \label{eq:app-volume-weights}
+\end{equation}
+All constants are independent of $h$ and $H$.
+For Q4 elements, the first two bounds follow if
+$c_-\int_\Omega\varphi_j\le m_j\le c_+\int_\Omega\varphi_j$
+for fixed positive $c_-$ and $c_+$. Indeed, $\varphi_j\geq0$ and
+$\sum_j\varphi_j=1$, so convexity gives
+\[
+ \left\|\sum_j\varphi_j\boldsymbol v_j\right\|_\Omega^2
+ \le \int_\Omega\sum_j\varphi_j|\boldsymbol v_j|^2\,\mathrm d\Omega
+ \le c_-^{-1}\sum_j m_j|\boldsymbol v_j|^2,\qquad
+ \sum_jm_j\le c_+|\Omega|.
+\]
+The last bound in Eq.~\eqref{eq:app-volume-weights} is a separate
+condition on the pairing. It limits the fine nodal mass assigned to
+each coarse cell.
+
+\paragraph{Local interpolation}
+Let $I_H$ be the coarse nodal interpolant and let
+$\boldsymbol w=\boldsymbol u-I_H\boldsymbol u$.
+We use the following planar estimates, including the $H^1$ seminorm
+needed in \ref{app:output-trace},
+\begin{equation}
+  \|\boldsymbol w\|_{L^\infty(K)}
+  +H_K^{-1}\|\boldsymbol w\|_K+|\boldsymbol w|_{H^1(K)}
+  \le C_I H_K^p|\boldsymbol u|_{H^{p+1}(K)} .
+  \label{eq:app-local-interpolation}
+\end{equation}
+Here is a derivation for fixed-order nodal elements that reproduce
+physical polynomials of total degree at most $p$. In particular,
+an isoparametric Q4 element reproduces affine functions because its
+shape functions sum to one and interpolate the physical coordinates.
+
+Translate and scale $K$ to the unit-diameter cell
+$\bar K=(K-\boldsymbol X_0)/H_K$, with $\boldsymbol X_0\in K$.
+Use bars for the functions and interpolant on $\bar K$.
+We assume uniform Poincar\'e and $H^2\hookrightarrow C^0$ embedding
+constants on these cells and uniformly bounded $H^1$ and $L^\infty$
+norms of their nodal basis functions. For shape-regular Q4 cells these
+bounds follow by mapping from the unit square when the normalized
+bilinear maps have uniformly bounded first and second derivatives
+and uniformly bounded inverse Jacobians.
+
+Choose a vector polynomial $\boldsymbol q$ of degree at most $p$
+so that $\int_{\bar K}D^\alpha(\bar{\boldsymbol u}-\boldsymbol q)=0$
+for every multi-index $|\alpha|\leq p$. The equations determine the
+coefficients in descending order of degree. At each degree, the
+derivative of the matching monomial is a nonzero constant and lower
+degrees make no contribution. With $\boldsymbol v=\bar{\boldsymbol u}-\boldsymbol q$,
+Poincar\'e's inequality applied to each derivative gives
+$|\boldsymbol v|_{H^k(\bar K)}\le C|\boldsymbol v|_{H^{k+1}(\bar K)}$
+for $k=0,\ldots,p$, where $|\cdot|_{H^0}=\|\cdot\|_{L^2}$. Iteration yields
+\[
+ \|\boldsymbol v\|_{H^{p+1}(\bar K)}
+ \le C|\boldsymbol v|_{H^{p+1}(\bar K)}
+ =C|\bar{\boldsymbol u}|_{H^{p+1}(\bar K)} .
+\]
+Since $\bar I\boldsymbol q=\boldsymbol q$,
+$\bar{\boldsymbol w}=\boldsymbol v-\bar I\boldsymbol v$.
+The nodal expansion bounds both norms of $\bar I\boldsymbol v$ by
+$C\|\boldsymbol v\|_{L^\infty(\bar K)}$. The planar embedding and
+$p+1\geq2$ therefore give
+\[
+ \|\bar{\boldsymbol w}\|_{L^\infty(\bar K)}
+  +\|\bar{\boldsymbol w}\|_{H^1(\bar K)}
+ \le C\|\boldsymbol v\|_{H^{p+1}(\bar K)}
+ \le C|\bar{\boldsymbol u}|_{H^{p+1}(\bar K)} .
+\]
+In two dimensions, the change of variables gives
+$|\bar{\boldsymbol u}|_{H^{p+1}(\bar K)}
+=H_K^p|\boldsymbol u|_{H^{p+1}(K)}$ and
+$\|\bar{\boldsymbol w}\|_{\bar K}=H_K^{-1}\|\boldsymbol w\|_K$.
+The $L^\infty$ norm and the $H^1$ seminorm are unchanged.
+This proves Eq.~\eqref{eq:app-local-interpolation}.
+
+\paragraph{Comparison with the coarse interpolant}
+Let $\boldsymbol d_H^I$ be the nodal vector of $I_H\boldsymbol u$.
+The restriction is assumed to satisfy
+\begin{equation}
+ \|\boldsymbol d_h-\boldsymbol P\boldsymbol R\boldsymbol d_h\|_{\boldsymbol W_h}
+ \le C_R\|\boldsymbol d_h-\boldsymbol P\boldsymbol d_H^I\|_{\boldsymbol W_h}.
+ \label{eq:app-best-approximation}
+\end{equation}
+For full-column-rank $\boldsymbol P$ and the mass-weighted restriction
+$\boldsymbol R=(\boldsymbol P^{\mathsf T}\boldsymbol W_h\boldsymbol P)^{-1}
+                 \boldsymbol P^{\mathsf T}\boldsymbol W_h$,
+Proposition~\ref{prop:minimum} with $\boldsymbol v_H=\boldsymbol d_H^I$
+gives $C_R=1$. If each coarse node coincides with a fine node and
+restriction extracts its displacement, exact sampling gives
+$\boldsymbol R\boldsymbol d_h=\boldsymbol d_H^I$, again with $C_R=1$.
+For a general restriction, Eq.~\eqref{eq:app-best-approximation}
+is an additional hypothesis.
+
+\begin{proof}[Proof of Eq.~\eqref{eq:representation-bound}]
+By Eq.~\eqref{eq:error-decomposition} and
+Eqs.~\eqref{eq:app-volume-weights} and~\eqref{eq:app-best-approximation},
+\[
+ \|\boldsymbol e_h^{\mathrm r}\|_\Omega
+ \le C_m\|\boldsymbol d_h-\boldsymbol P\boldsymbol R\boldsymbol d_h\|_{\boldsymbol W_h}
+ \le C_m C_R\|\boldsymbol d_h-\boldsymbol P\boldsymbol d_H^I\|_{\boldsymbol W_h}.
+\]
+Equation~\eqref{eq:prolongation} evaluates the interpolant at
+$\boldsymbol Y_j$, so
+$(\boldsymbol P\boldsymbol d_H^I)_j=(I_H\boldsymbol u)(\boldsymbol Y_j)$.
+Adding and subtracting $\boldsymbol u(\boldsymbol Y_j)$ gives
+\begin{equation}
+ (\boldsymbol d_h-\boldsymbol P\boldsymbol d_H^I)_j
+  =\underbrace{\boldsymbol u(\boldsymbol X_j)-\boldsymbol u(\boldsymbol Y_j)}
+              _{\boldsymbol g_j}
+   +\underbrace{(\boldsymbol u-I_H\boldsymbol u)(\boldsymbol Y_j)}
+              _{\boldsymbol a_j}.
+ \label{eq:app-volume-split}
+\end{equation}
+The weighted triangle inequality gives
+$\|\boldsymbol e_h^{\mathrm r}\|_\Omega
+ \le C_m C_R(\|\boldsymbol g\|_{\boldsymbol W_h}
+                +\|\boldsymbol a\|_{\boldsymbol W_h})$.
+
+\emph{Geometric mismatch.}
+For smooth $\boldsymbol u$, integration along the segment with
+$\boldsymbol s_j=\boldsymbol X_j-\boldsymbol Y_j$ gives
+\[
+ \boldsymbol g_j=\int_0^1\nabla\boldsymbol u(\boldsymbol Y_j+t\boldsymbol s_j)
+             \boldsymbol s_j\,\mathrm dt,\qquad
+ |\boldsymbol g_j|\le|\boldsymbol s_j|\,|\boldsymbol u|_{W^{1,\infty}(U)} .
+\]
+The same inequality holds for the continuous representative of a
+$W^{1,\infty}(U)$ field. Mollify inside a neighborhood of the closed
+segment contained in $U$. The smooth approximations converge uniformly
+on the segment and their gradient norms there are bounded by
+$\|\nabla\boldsymbol u\|_{L^\infty(U)}$. Passing to the limit and
+summing over nodes gives
+\begin{equation}
+ \|\boldsymbol g\|_{\boldsymbol W_h}^2
+ \le \delta_g^2|\boldsymbol u|_{W^{1,\infty}(U)}^2 \sum_jm_j
+ \le C_0|\Omega|\delta_g^2|\boldsymbol u|_{W^{1,\infty}(U)}^2 .
+ \label{eq:app-volume-geometry}
+\end{equation}
+
+\emph{Interpolation.}
+For $j\in J_K$, the pointwise error is at most
+$\|\boldsymbol w\|_{L^\infty(K)}$. Grouping the nodes by cell and
+using Eqs.~\eqref{eq:app-volume-weights} and~\eqref{eq:app-local-interpolation},
+\begin{equation}
+ \begin{aligned}
+ \|\boldsymbol a\|_{\boldsymbol W_h}^2
+ &=\sum_{K\in\mathcal T_H}\sum_{j\in J_K}m_j|\boldsymbol w(\boldsymbol Y_j)|^2\\
+ &\le \sum_{K\in\mathcal T_H}\biggl(\sum_{j\in J_K}m_j\biggr)
+                    \|\boldsymbol w\|_{L^\infty(K)}^2\\
+ &\le C_1 C_I^2\sum_{K\in\mathcal T_H}|K|H_K^{2p}
+                          |\boldsymbol u|_{H^{p+1}(K)}^2\\
+ &\le C H^{2p+2}|\boldsymbol u|_{H^{p+1}(\Omega_H)}^2 .
+ \end{aligned}
+ \label{eq:app-volume-sum}
+\end{equation}
+The last step uses $|K|\le C H_K^2$, $H_K\le H$ and additivity of
+the squared seminorm over the cells. Taking square roots of
+Eqs.~\eqref{eq:app-volume-geometry} and~\eqref{eq:app-volume-sum}
+and absorbing the mesh-independent factors into $C$ yields
+\[
+ \|\boldsymbol e_h^{\mathrm r}\|_{L^2(\Omega)}
+ \le C H^{p+1}|\boldsymbol u|_{H^{p+1}(\Omega_H)}
+   +C|\Omega|^{1/2}\delta_g|\boldsymbol u|_{W^{1,\infty}(U)} .
+ \qedhere
+\]
+\end{proof}
+
+\paragraph{Scope of the estimate}
+If $\boldsymbol d_h=(\boldsymbol u(\boldsymbol X_j))_j+\boldsymbol\eta_h$,
+the mass-weighted fit gives an additional term
+$C_m\|\boldsymbol\eta_h\|_{\boldsymbol W_h}$. Indeed,
+$\boldsymbol I-\boldsymbol P\boldsymbol R$ is then an orthogonal
+projector in the weighted inner product, so it cannot increase
+$\|\boldsymbol\eta_h\|_{\boldsymbol W_h}$. For Q4 elements the
+interpolation term is of order $H^2$ under uniform $H^2$ regularity.
+The geometric term depends separately on $\delta_g$.
+
+\section{Trace estimate and reconstruction settings}
+\label{app:output-trace}
+\setcounter{equation}{0}
+
+A best fit over the domain need not minimize the error on a contact
+arc. We therefore compare the two traces directly and retain the
+difference between the restricted motion and the interpolant.
+
+\paragraph{Geometry and trace data}
+Let $\Gamma_c\subseteq\Gamma$ be a smooth arc and
+$\pi_{H,c}:\Gamma_c\to\Gamma_{H,c}$ a piecewise $C^1$ bijection onto
+the paired coarse edges, consistent with the nodal pairing.
+Its arc-length Jacobian $J$ satisfies $0<j_0\le J\le j_1$ uniformly.
+Let $\mathcal T_c$ contain the coarse cells adjacent to $\Gamma_{H,c}$
+and let $\Omega_c$ be their union. We use
+$\boldsymbol u\in H^{p+1}(\Omega_c)\cap W^{1,\infty}(U_c)$, where
+the open set $U_c$ contains the closed segments from
+$\boldsymbol X$ to $\pi_{H,c}(\boldsymbol X)$ for $\boldsymbol X\in\Gamma_c$.
+
+Write $\boldsymbol P_{\Gamma_c}=\boldsymbol S_{\Gamma_c}\boldsymbol P$,
+$\boldsymbol d_h^{\Gamma_c}=\boldsymbol S_{\Gamma_c}\boldsymbol d_h$
+and $\boldsymbol e_{\Gamma_c}^{\mathrm r}
+=\boldsymbol S_{\Gamma_c}\boldsymbol e_h^{\mathrm r}$.
+We identify these nodal quantities with their fine trace reconstructions
+on $\Gamma_c$. With $\boldsymbol d_H^I$ as in \ref{app:global-representation},
+define
+\begin{equation}
+ \begin{aligned}
+ \varepsilon_{h,c}
+   &=\|\boldsymbol d_h^{\Gamma_c}-\boldsymbol u|_{\Gamma_c}\|_{\Gamma_c},\\
+ \delta_{R,c}
+   &=\|\boldsymbol P_{\Gamma_c}(\boldsymbol d_H^I-\boldsymbol R\boldsymbol d_h)\|_{\Gamma_c},\\
+ \delta_{g,c}&=\|\mathrm{id}-\pi_{H,c}\|_{L^\infty(\Gamma_c)} .
+ \end{aligned}
+ \label{eq:app-trace-defects}
+\end{equation}
+Suppose the reconstructed trace satisfies
+$\boldsymbol P_{\Gamma_c}\boldsymbol d_H^I
+=(I_H\boldsymbol u)\circ\pi_{H,c}$ throughout the arc.
+Under the local interpolation conditions of \ref{app:global-representation},
+\begin{equation}
+ \begin{aligned}
+ \|\boldsymbol e_{\Gamma_c}^{\mathrm r}\|_{\Gamma_c}
+ \leq{}&\varepsilon_{h,c}+\delta_{R,c}
+       +C H^{p+1/2}|\boldsymbol u|_{H^{p+1}(\Omega_c)}\\
+       &+C|\Gamma_c|^{1/2}\delta_{g,c}|\boldsymbol u|_{W^{1,\infty}(U_c)} .
+ \end{aligned}
+ \label{eq:app-trace-bound}
+\end{equation}
+
+\begin{proof}[Proof of Eq.~\eqref{eq:app-trace-bound}]
+Set $\boldsymbol w=\boldsymbol u-I_H\boldsymbol u$.
+Insert the comparison field, its value at the paired position and its
+paired interpolant into Eq.~\eqref{eq:boundary-readout-target} on $\Gamma_c$.
+Trace compatibility gives
+\[
+ \begin{aligned}
+ \boldsymbol e_{\Gamma_c}^{\mathrm r}
+   ={}&(\boldsymbol d_h^{\Gamma_c}-\boldsymbol u|_{\Gamma_c})
+      +(\boldsymbol u|_{\Gamma_c}-\boldsymbol u\circ\pi_{H,c})\\
+     &+\boldsymbol w\circ\pi_{H,c}
+      +\boldsymbol P_{\Gamma_c}(\boldsymbol d_H^I-\boldsymbol R\boldsymbol d_h).
+ \end{aligned}
+\]
+The first and last terms have norms $\varepsilon_{h,c}$ and $\delta_{R,c}$.
+For the second, the segment estimate in \ref{app:global-representation}
+gives
+\[
+ \|\boldsymbol u|_{\Gamma_c}-\boldsymbol u\circ\pi_{H,c}\|_{\Gamma_c}^2
+ \le |\boldsymbol u|_{W^{1,\infty}(U_c)}^2
+       \int_{\Gamma_c}|\boldsymbol X-\pi_{H,c}(\boldsymbol X)|^2\,\mathrm ds
+ \le |\Gamma_c|\,\delta_{g,c}^2|\boldsymbol u|_{W^{1,\infty}(U_c)}^2 .
+\]
+
+For the third term, the $H^1$ trace inequality on the normalized cell
+gives $\|\bar{\boldsymbol w}\|_{\partial\bar K}
+\le C(\|\bar{\boldsymbol w}\|_{\bar K}+|\bar{\boldsymbol w}|_{H^1(\bar K)})$.
+The constant is uniform by shape regularity, using the reference
+square for Q4 elements. Since boundary length scales by $H_K$,
+rescaling and using Eq.~\eqref{eq:app-local-interpolation} gives
+the local trace estimate (cf.~\cite{guermondTrace})
+\begin{equation}
+ \begin{aligned}
+ \|\boldsymbol w\|_{\partial K}
+  &=H_K^{1/2}\|\bar{\boldsymbol w}\|_{\partial\bar K}\\
+  &\le C\bigl(H_K^{-1/2}\|\boldsymbol w\|_K
+             +H_K^{1/2}|\boldsymbol w|_{H^1(K)}\bigr)\\
+  &\le C H_K^{p+1/2}|\boldsymbol u|_{H^{p+1}(K)} .
+ \end{aligned}
+ \label{eq:app-cell-trace}
+\end{equation}
+Changing variables from $\Gamma_c$ to $\Gamma_{H,c}$ and assigning
+each coarse edge segment to one incident cell yields
+\begin{equation}
+ \begin{aligned}
+ \|\boldsymbol w\circ\pi_{H,c}\|_{\Gamma_c}^2
+ &=\int_{\Gamma_{H,c}}
+   \frac{|\boldsymbol w(\boldsymbol Y)|^2}
+        {J(\pi_{H,c}^{-1}(\boldsymbol Y))}\,\mathrm ds_{\boldsymbol Y}\\
+ &\le j_0^{-1}\sum_{K\in\mathcal T_c}\|\boldsymbol w\|_{\partial K}^2\\
+ &\le C\sum_{K\in\mathcal T_c}H_K^{2p+1}|\boldsymbol u|_{H^{p+1}(K)}^2
+ \le C H^{2p+1}|\boldsymbol u|_{H^{p+1}(\Omega_c)}^2 .
+ \end{aligned}
+ \label{eq:app-arc-sum}
+\end{equation}
+Taking square roots and applying the triangle inequality to the four
+terms proves Eq.~\eqref{eq:app-trace-bound}.
+\end{proof}
+
+If the traces agree only at sampled nodes, the decomposition also
+contains $(I_H\boldsymbol u)\circ\pi_{H,c}
+-\boldsymbol P_{\Gamma_c}\boldsymbol d_H^I$. Its norm
+$\tau_{H,c}=\|(I_H\boldsymbol u)\circ\pi_{H,c}
+-\boldsymbol P_{\Gamma_c}\boldsymbol d_H^I\|_{\Gamma_c}$
+must then be added to the right-hand side of Eq.~\eqref{eq:app-trace-bound}.
+
+\paragraph{Geometric mismatch for chord pairing}
+On a $C^2$ subarc of length $L$, let $\boldsymbol\gamma:[0,L]\to\Gamma_c$
+be its unit-speed parametrization. Suppose the paired point is on the
+chord joining its endpoints at the same normalized arc length,
+\[
+ \boldsymbol\ell(s)=\pi_{H,c}(\boldsymbol\gamma(s))
+       =(1-s/L)\boldsymbol\gamma(0)+(s/L)\boldsymbol\gamma(L).
+\]
+The difference $\boldsymbol r=\boldsymbol\gamma-\boldsymbol\ell$
+satisfies $\boldsymbol r(0)=\boldsymbol r(L)=\boldsymbol 0$ and
+$\boldsymbol r''=\boldsymbol\gamma''$. Integrating twice and
+eliminating $\boldsymbol r'(0)$ with the endpoint condition gives
+\[
+ \boldsymbol r(s)=-\int_0^L G(s,t)\boldsymbol\gamma''(t)\,\mathrm dt,
+ \qquad
+ G(s,t)=\frac{\min(s,t)\,[L-\max(s,t)]}{L}.
+\]
+Since $G\ge0$, $\int_0^L G(s,t)\,\mathrm dt=s(L-s)/2$ and
+$|\boldsymbol\gamma''|$ is the absolute curvature,
+\[
+ |\boldsymbol r(s)|\le \kappa_{\max}\frac{s(L-s)}{2}
+             \le \frac{\kappa_{\max}L^2}{8},
+ \qquad \kappa_{\max}=\max_{0\le t\le L}|\boldsymbol\gamma''(t)|.
+\]
+Also $G(s,t)\le L/4$, so $|\boldsymbol r(s)|\le L^2\overline\kappa/4$
+with $\overline\kappa=L^{-1}\int_0^L|\boldsymbol\gamma''(t)|\,\mathrm dt$.
+This gives the curvature scale used in
+Eq.~\eqref{eq:boundary-geometric-features}. If every paired subarc has
+$L\le C H$, taking the maximum gives
+$\delta_{g,c}\le C H^2\|\kappa\|_{L^\infty(\Gamma_c)}$.
+This argument applies to smooth arcs with the stated chord pairing.
+It supplies no bound at corners or on the volume offset $\delta_g$.
+For Q4 elements, the interpolation term in Eq.~\eqref{eq:app-trace-bound}
+scales as $H^{3/2}$.
+
+\paragraph{Reconstruction settings}
+For the two-body Q4 cases, we use 48 edge midpoints. Each fit uses the
+16 nearest nodes of the same body, or all 49 nodes if the local fit is
+rank deficient. The fit uses scaled reference coordinates and the
+derivatives are converted to the original coordinates. The recent
+deformation increments use lags of $16$ and $48\,\mu\mathrm{s}$.
+The derivative and geometry features add 48 and 144 components to
+the 798 base features. The reconstruction uses 32 POD modes per family
+and a ridge penalty of $10^{-3}$.
+
+\section{Discrete error propagation and sampled feedback}
+\label{app:sampled-feedback}
+\setcounter{equation}{0}
+
+Consider the components advanced by the force update. For feedback
+evaluated at every coarse step, set
+$\boldsymbol K_n^g=\boldsymbol K_n+\boldsymbol M_H\boldsymbol K_p$
+and $\boldsymbol C_n^g=\boldsymbol C_n+\boldsymbol M_H\boldsymbol K_d$.
+Solving Eq.~\eqref{eq:pd-error-propagation} for the outgoing error
+velocity and updating the displacement gives
+\[
+  \dot{\widetilde{\boldsymbol e}}_{H,n+1/2}
+    =\boldsymbol U_n\widetilde{\boldsymbol e}_{H,n}
+      +\boldsymbol V_n\dot{\widetilde{\boldsymbol e}}_{H,n-1/2}
+      +\alpha_{H,n}\boldsymbol M_H^{-1}\boldsymbol b_n,\qquad
+  \widetilde{\boldsymbol e}_{H,n+1}
+    =\widetilde{\boldsymbol e}_{H,n}
+      +\Delta t_{H,n}\dot{\widetilde{\boldsymbol e}}_{H,n+1/2},
+\]
+where $\boldsymbol U_n=-\alpha_{H,n}\boldsymbol M_H^{-1}\boldsymbol K_n^g$
+and $\boldsymbol V_n=\boldsymbol I-\alpha_{H,n}\boldsymbol M_H^{-1}\boldsymbol C_n^g$.
+For the state $\boldsymbol z_n$ defined in Section~\ref{sec:stabilization},
+\begin{equation}
+  \boldsymbol z_{n+1}=\boldsymbol A_n\boldsymbol z_n+\boldsymbol G_n\boldsymbol b_n,
+  \qquad
+  \boldsymbol A_n=\begin{bmatrix}
+      \boldsymbol I+\Delta t_{H,n}\boldsymbol U_n & \Delta t_{H,n}\boldsymbol V_n\\
+      \boldsymbol U_n & \boldsymbol V_n
+    \end{bmatrix},\qquad
+  \boldsymbol G_n=\alpha_{H,n}
+    \begin{bmatrix}\Delta t_{H,n}\boldsymbol I\\\boldsymbol I\end{bmatrix}
+    \boldsymbol M_H^{-1}.
+  \label{eq:app-error-matrix}
+\end{equation}
+The nominal case follows by setting both gains to zero.
+
+For feedback held between updates, let $j\leq n$ be the last refresh
+step. The force held at step $n$ is
+\begin{equation}
+ \boldsymbol f_j^{p}=\boldsymbol M_H\bigl[
+ \boldsymbol K_p(\widetilde{\boldsymbol e}_{H,j}-\boldsymbol\varepsilon_{d,j})
+ +\boldsymbol K_d(\dot{\widetilde{\boldsymbol e}}_{H,j-1/2}
+                  -\dot{\boldsymbol\varepsilon}_{d,j-1/2})\bigr].
+ \label{eq:held-force}
+\end{equation}
+With $\boldsymbol A_n(0)$ denoting the zero-gain matrix in
+Eq.~\eqref{eq:app-error-matrix}, the update is
+\begin{equation}
+ \boldsymbol z_{n+1}=\boldsymbol A_n(0)\boldsymbol z_n+
+ \boldsymbol G_n\bigl(\boldsymbol\varepsilon_{r,n}+\boldsymbol\rho_n
+                       -\boldsymbol f_j^{p}\bigr).
+ \label{eq:held-propagation}
+\end{equation}
+The negative sign follows from the reference-minus-prediction convention
+in Eq.~\eqref{eq:force-consistency-error}. At $j=n$ this expression
+reduces to the stepwise feedback update. During prediction,
+Eq.~\eqref{eq:pd-reference-feedback} evaluates the same feedback
+force using only the predicted reference and current state.
+
+\begin{thebibliography}{99}
+
+\bibitem{li2020ipc}
+M.~Li, Z.~Ferguson, T.~Schneider, T.~Langlois, D.~Zorin, D.~Panozzo,
+C.~Jiang, D.~M.~Kaufman,
+Incremental potential contact: Intersection- and inversion-free,
+large-deformation dynamics,
+\emph{ACM Transactions on Graphics} 39~(4) (2020), Article~49.
+\url{https://doi.org/10.1145/3386569.3392425}.
+
+\bibitem{pfaff2021meshgraphnets}
+T.~Pfaff, M.~Fortunato, A.~Sanchez-Gonzalez, P.~W.~Battaglia,
+Learning mesh-based simulation with graph networks,
+\emph{International Conference on Learning Representations}, 2021.
+\url{https://arxiv.org/abs/2010.03409}.
+
+\bibitem{wang2026worldcontact}
+C.~Wang, M.~Wang, H.~Zhang, S.~Huang, S.~Chen, C.~Liu, A.~Chen,
+Z.~Wang, P.~Y.~Chen, H.~Wang,
+WorldContact: A contact-centric world model for scalable robot learning,
+arXiv preprint arXiv:2609.19600, 2026.
+\url{https://arxiv.org/abs/2609.19600}.
+
+\bibitem{guo2019rom}
+M.~Guo, J.~S.~Hesthaven,
+Data-driven reduced order modeling for time-dependent problems,
+\emph{Computer Methods in Applied Mechanics and Engineering}
+345 (2019), 75--99.
+\url{https://doi.org/10.1016/j.cma.2018.10.029}.
+
+\bibitem{gao2024residualphysics}
+J.~Gao, M.~Y.~Michelis, A.~Spielberg, R.~K.~Katzschmann,
+Sim-to-real of soft robots with learned residual physics,
+\emph{IEEE Robotics and Automation Letters} 9~(10) (2024).
+\url{https://doi.org/10.1109/LRA.2024.3446287}.
+
+\bibitem{yin2026physcore}
+H.~Yin, S.~Tao, Y.~Chen, L.~Gan,
+PhysCoRe: Physics-corrected residual world models for material-aware
+deformable dynamics,
+arXiv:2607.20653, 2026.
+\url{https://arxiv.org/abs/2607.20653}.
+
+\bibitem{fabra2022coarsewave}
+A.~Fabra, J.~Baiges, R.~Codina,
+Finite element approximation of wave problems with correcting terms
+based on training artificial neural networks with fine solutions,
+\emph{Computer Methods in Applied Mechanics and Engineering}
+399 (2022), 115280.
+\url{https://doi.org/10.1016/j.cma.2022.115280}.
+
+\bibitem{venturelli2026solid}
+M.~K.~Venturelli, W.~Celes,
+Fast and accurate simulation of deformable solid dynamics with message passing neural networks,
+\emph{Journal of Computational Physics} 562 (2026), 115007.
+\url{https://doi.org/10.1016/j.jcp.2026.115007}.
+
+\bibitem{romero2021contact}
+C.~Romero, D.~Casas, J.~P\'erez, M.~A.~Otaduy,
+Learning contact corrections for handle-based subspace dynamics,
+\emph{ACM Transactions on Graphics} 40~(4) (2021), Article~131.
+\url{https://doi.org/10.1145/3450626.3459875}.
+
+\bibitem{zhang2023fem}
+X.~Zhang,
+\emph{Youxianyuan Fa Jichu [Fundamentals of the Finite Element Method]},
+Higher Education Press, Beijing, 2023 (in Chinese).
+ISBN: 978-7-04-060241-8.
+
+\bibitem{radiossFEM}
+Altair,
+Finite element formulation,
+\emph{Radioss Theory Manual}, online documentation.
+\url{https://help.altair.com/hwsolvers/rad/topics/solvers/rad/theory_finite_element_formulation_c.htm}
+(accessed 7 December 2026).
+
+\bibitem{radiossShellProperty}
+Altair,
+/PROP/TYPE1 (SHELL),
+\emph{Radioss Reference Guide}, 2025.
+\url{https://2025.help.altair.com/2025/hwsolvers/rad/topics/solvers/rad/prop_type1_shell_starter_r.htm}.
+
+\bibitem{radiossCD}
+Altair,
+Central difference algorithm,
+\emph{Radioss Theory Manual}, online documentation.
+\url{https://help.altair.com/hwsolvers/rad/topics/solvers/rad/theory_dynamic_analysis_central_diff_algorithm_r.htm}
+(accessed 7 December 2026).
+
+\bibitem{radiossStart}
+Altair,
+Numerical starting procedure,
+\emph{Radioss Theory Manual}, online documentation.
+\url{https://help.altair.com/hwsolvers/rad/topics/solvers/rad/theory_dynamic_analysis_numerical_starting_procedure_r.htm}
+(accessed 7 December 2026).
+
+\bibitem{guermondTrace}
+J.-L.~Guermond,
+Local inverse and functional inequalities,
+MATH 661 lecture notes, Chapter~12, 2019,
+Lemma~12.15 and Remark~12.17.
+\url{https://people.tamu.edu/~guermond/M661_FALL_2019/chap12.pdf}.
+
+\bibitem{rasmussen2006gp}
+C.~E. Rasmussen and C.~K.~I. Williams,
+\textit{Gaussian Processes for Machine Learning},
+MIT Press, Cambridge, MA, 2006.
+\url{https://gaussianprocess.org/gpml/}.
+\end{thebibliography}
+\end{document}
