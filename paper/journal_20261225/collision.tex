@@ -1,0 +1,293 @@
+\subsection{Impact of two elastic disks}
+\label{sec:collision}
+
+Two identical elastic disks approach each other horizontally at
+$40$\,m/s each. Varying the vertical offset $b$ changes the
+location and direction of impact. We use this family to compare
+the gap obtained from the reconstructed surfaces with the impulse
+transmitted during the coarse simulation. The initial clearance between the ideal circles
+is $g_0=5$\,mm. With radius $R=80$\,mm the horizontal separation
+of the centers is $\sqrt{(2R+g_0)^2-b^2}$. Each disk has thickness
+$10$\,mm, Young's modulus
+$0.5$\,GPa, Poisson's ratio $0.3$ and density $1200$\,kg/m$^3$.
+The n6, n24 and n120 meshes use 6, 24 and 120 Q4 elements per
+side of each disk's square parametric domain. We advance n6
+and use n120 as the main reference.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{disk.pdf}
+\caption{Near-central impact at a training offset of $1.484\,\mu$m.
+(a) Initial meshes and direction of travel. (b) The same uncorrected
+n6 trajectory sampled every $2\,\mu\mathrm{s}$. The strips mark
+overlap of the 24-edge polygons and activity of the solver's
+Gauss-point-to-surface (GPTS) contact rule.}
+\label{fig:cc-events}
+\end{figure}
+
+\paragraph{Two measures of contact}
+The solver projects eight Gauss points per edge of disk 2 onto a
+quadratic spline on disk 1. For penetration $d\geq 0$, write
+$r=d/(1\,\mathrm{mm})$. The frictionless pressure is $100r^3$\,MPa
+up to $r=1$ and $100(3r-2)$\,MPa thereafter. Integration uses
+the initial edge lengths and disk thickness.
+
+At output we detect contact from the signed gap between polygons.
+We divide each edge into four equal parts, measure distances from
+the sampled points to the opposing segments in both directions
+and assign negative signs to interior points. A contact interval
+runs from the first nonpositive minimum gap to the first positive
+one, excluding the latter. In Fig.~\ref{fig:cc-events} the polygons
+overlap in three intervals and the solver reports active Gauss
+points in two. The two criteria disagree at 18 of 1197 times.
+
+\paragraph{Training and controls}
+We fit both stages at six offsets and freeze the predictions before
+scoring three development cases at $0.627$, $1.876$ and $16.873$\,mm.
+All three are interpolations.\footnote{In mm, the training offsets
+are $0.001484$, $1.250858$, $2.500353$, $8.001148$, $13.500239$
+and $19.999161$. The development offsets are $0.626521$,
+$1.875695$ and $16.872513$.}
+Over $2.4$\,ms, n6 advances every $0.1\,\mu\mathrm{s}$ and n120
+uses variable steps near $0.0275\,\mu\mathrm{s}$. We interpolate
+$\boldsymbol P^{\mathsf T}\boldsymbol M_h\boldsymbol d_h$ linearly
+to the n6 times, solve the mass projection and difference successive
+displacements for the incoming velocity. Prescribing this motion
+on n6 gives correction impulses in blocks of 60 steps.
+The first block has $5.95\,\mu\mathrm{s}$ of impulse weight and
+the rest have $6\,\mu\mathrm{s}$.%
+\footnote{The last n120 training state falls at most $25.32$\,ns
+short of $2.4$\,ms. We extend the last linear segment to this
+endpoint for the final force bin.}
+
+We use physical time without phase smoothing. We select the
+offset length for each GP by minimizing mean squared error over
+all components, leaving out one training trajectory at a time.
+Selection uses 1201 displacement samples through $2.4$\,ms or
+400 bin means of the correction force. Both n120 fits select a
+length of 4 in standardized units. Velocity shares the displacement
+weights.\footnote{We standardize offsets by the training mean and
+population standard deviation, test lengths $\{0.25,0.5,1,2,4\}$
+and add $10^{-8}$ to the unit covariance diagonal. The separate n24
+fit selects 4 for displacement and 1 for force.}
+We switch the nominal GP force and PD feedback on and off
+independently. When enabled, feedback uses the same predicted
+reference at every step with $k_p=10^8\,\mathrm{s}^{-2}$ and
+$k_d=2\times10^4\,\mathrm{s}^{-1}$.
+
+We sample 96 material points per disk, every fifth n120 boundary
+node. Each n6 edge contributes points at fractions $0$, $1/4$,
+$1/2$ and $3/4$ of its material parameter interval.
+The \emph{lift} combines Q4 prolongation with the rotation correction
+in Eq.~\eqref{eq:boundary-rotation}. The \emph{POD} output adds the
+32-mode residual in Eq.~\eqref{eq:boundary-readout}. We apply the
+same fit from restricted training motions to all four n6 runs.
+A separate control refits the basis and regression to the total
+residual of uncorrected n6 training runs. We retain any fitted
+initial displacement error despite the prescribed initial FE state.
+
+\paragraph{Scoring}
+We score 1197 samples from 0 through $2392\,\mu\mathrm{s}$ every
+$2\,\mu\mathrm{s}$. We record n120 boundary positions every 37
+steps (about $1.01\,\mu\mathrm{s}$) and forces at every step,
+interpolating each history linearly in physical time.
+We compute the RMS planar displacement error over both boundaries
+and time with initial arc-length weights. The main comparison uses
+96 vertices per disk for both the predicted and reference gaps.
+A local diagnostic projects the displacement
+error onto normals of the opposing reference segments.%
+\footnote{Using reference vertices, retain frames with minimum
+vertex-to-segment distance at most $1.5$\,mm and vertices within
+$3$\,mm of the opposite boundary. Pool the retained vertex--time
+pairs with initial arc-length weights.
+At a vertex we use the centered tangent for the normal. We added
+this diagnostic after a vertex-to-vertex test selected no frames
+at the middle offset in the preliminary n24 study.}
+The native force is the contact resultant on disk 2. Its planar
+RMS error uses the output times. For native impulse we integrate
+each force vector by the trapezoidal rule at solver resolution
+over the full run and take the norm of the difference.
+
+\begin{table}[!htb]
+\centering
+\caption{Disk impact against n120. Entries are arithmetic means of
+three development errors. The first three columns of errors refer
+to the output geometry. The last two use native contact and repeat
+for different outputs of the same run. The first seven rows use
+n6 with any fitted terms trained on n120.}
+\label{tab:cc-main}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\hline
+& & \multicolumn{3}{c}{RMS ($\mu$m)} & Force RMS & Impulse error\\
+Solver & Output & Boundary & Normal & Gap & (N) & (N\,s)\\
+\hline
+Uncorrected & Lift & 818.11 & 416.59 & 1067.79 & 9774 & 0.393\\
+Uncorrected & POD & 834.19 & 456.71 & 974.28 & 9774 & 0.393\\
+Uncorrected & Refit total & 109.04 & 78.99 & 216.92 & 9774 & 0.393\\
+GP force & POD & 243.33 & 37.18 & 222.36 & 3946 & 2.157\\
+PD only & POD & 136.78 & 271.02 & 320.55 & 2706 & 0.534\\
+GP force + PD & Lift & 135.91 & 263.90 & 410.36 & 3913 & 2.143\\
+GP force + PD & POD & 27.48 & 29.54 & 49.58 & 3913 & 2.143\\
+\hline
+GP force + PD & POD, n24 fit & 84.23 & 37.24 & 103.68 & 3577 & 1.843\\
+n24 FE & Nodes & 87.50 & 37.83 & 114.94 & 1726 & 0.014\\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Contributions of dynamics and reconstruction}
+On the trajectories obtained with the nominal force and PD,
+adding the POD residual to the lift reduces the mean boundary
+error from $135.91$ to $27.48\,\mu$m and the mean gap error from
+$410.36$ to $49.58\,\mu$m (Table~\ref{tab:cc-main}). With the
+same reconstruction, removing either dynamical term increases
+both errors. The effect of reconstruction depends on the motion
+supplied to it. On the uncorrected trajectories the original POD
+model slightly increases the boundary error. Refitting it to the
+total residual on those trajectories reduces the error to
+$109.04\,\mu$m.\footnote{Refitting without the derivative
+and geometry features of Eq.~\eqref{eq:boundary-geometric-features}
+gives boundary and gap errors of $27.89$ and $52.22\,\mu$m.
+With all 990 features, the maximum initial pointwise error is
+$9.47\,\mu$m for GP force + PD with POD and $108.85\,\mu$m for
+the total residual refitted on uncorrected trajectories.}
+
+The lift alone identifies all three geometric contact intervals
+on the corrected trajectories. Reconstruction reduces the number of
+incorrect contact decisions from seven to two in 3591 samples.
+Each reconstructed interval is $[64,856)\,\mu\mathrm{s}$.
+The 96-vertex references start at $64\,\mu\mathrm{s}$ and end at
+$856$, $854$ and $854\,\mu\mathrm{s}$ in order of increasing offset. The two
+remaining errors occur at separation. Doubling the edge subdivisions
+preserves these decisions on the same polygons.
+
+\begin{table}[!htb]
+\centering
+\caption{Disk gap RMS error ($\mu$m) by offset and contact status.
+The sign of the n120 gap on the 96-vertex polygons defines the
+two subsets for every run. Contact includes 396, 395 and 395 samples
+in order of increasing offset. Each full record contains 1197 samples.}
+\label{tab:gap-windows}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{rlrrrrrr}
+\hline
+& & \multicolumn{2}{c}{Contact} & \multicolumn{2}{c}{Separated}
+& \multicolumn{2}{c}{Full record}\\
+\cline{3-4}\cline{5-6}\cline{7-8}
+$b$ (mm) & Correction & Lift & POD & Lift & POD & Lift & POD\\
+\hline
+0.627 & GP force & 669.30 & 43.89 & 170.62 & 43.22 & 409.49 & 43.44\\
+ & GP force + PD & 668.75 & 44.11 & 174.14 & 36.37 & 410.18 & 39.10\\
+1.876 & GP force & 653.32 & 39.71 & 149.60 & 31.26 & 394.77 & 34.28\\
+ & GP force + PD & 651.33 & 38.20 & 150.79 & 28.40 & 393.99 & 31.97\\
+16.873 & GP force & 717.79 & 97.02 & 148.98 & 716.78 & 429.99 & 589.36\\
+ & GP force + PD & 720.45 & 55.63 & 127.89 & 86.48 & 426.89 & 77.66\\
+\hline
+\end{tabular}
+\end{table}
+
+Restricting the comparison to reference contact, reconstruction
+reduces the mean gap error with PD from $680.18$ to $45.98\,\mu$m
+(Table~\ref{tab:gap-windows}). The benefit of feedback varies
+with offset. At the smallest offset, the reconstructed error during
+contact increases slightly with PD. At the largest offset, the
+nominal force alone gives a trajectory on which reconstruction
+improves the gap during contact but worsens it over the full record.
+Samples from separation at $854\,\mu\mathrm{s}$ onward account
+for $99.1\%$ of the squared error of that POD output. The large
+decrease in full-record error with feedback at this offset
+therefore reflects primarily the motion after separation.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{disk_cases.pdf}
+\caption{Disk impact at the three development offsets. Top, signed
+gap, magnified to $\pm2.5$\,mm about contact. The uncorrected
+and GP force + PD curves use the lift. Short dashes in all rows
+denote the POD surface of the GP force + PD run.
+Middle, horizontal force on disk 2 from native contact or
+the n24 contact rule on that surface (short dashes). Bottom, cumulative
+horizontal impulse error relative to n120, integrated from force
+samples at $2\,\mu\mathrm{s}$ intervals. Only the impact is shown.}
+\label{fig:disk-cases}
+\end{figure}
+
+\paragraph{Sensitivity to boundary sampling}
+We reran the three n120 impacts to record all 480 boundary nodes
+per disk. The common nodal histories and native contact records
+matched the original runs over the replay. We kept the predictions
+fixed and rescored the 451 samples from 0 through
+$900\,\mu\mathrm{s}$, covering all three contacts.
+The mean RMS difference between the gaps on the 96- and
+480-vertex reference polygons was $18.50\,\mu$m.
+For GP force + PD, the lift and POD errors were $640.56$ and
+$44.12\,\mu$m against the sampled reference over this window.
+Against the full boundary they were $638.60$ and $45.77\,\mu$m.
+All three full reference intervals were $[64,858)\,\mu\mathrm{s}$.
+The POD output therefore predicted separation one sample early
+in every case. The n24 solution gave a larger mean gap error
+($76.56\,\mu$m) but only one misclassified sample across the three runs.
+
+\paragraph{Force history and net impulse}
+The two dynamical terms together reduce native force RMS error
+relative to uncorrected n6, yet the mean impulse error rises from
+$0.393$ to $2.143$\,N\,s. PD alone gives a smaller native force
+error than the pair. At the largest development offset the n120
+horizontal contact impulse is $18.738$\,N\,s. Disk 2 on n6 receives
+$15.366$\,N\,s through contact, $+3.157$\,N\,s from the nominal
+force and $-0.012$\,N\,s from feedback. The three contributions
+account for its momentum change of $18.511$\,N\,s.
+
+This partition already appears during inversion. At the largest
+training offset, contact transfers $18.608$\,N\,s on n120 and
+$14.378$\,N\,s on n6 along the restricted motion. The target n6
+momentum change is $18.390$\,N\,s, so inversion supplies
+$4.012$\,N\,s. The disk masses differ ($0.23846$\,kg on n6 and
+$0.24127$\,kg on n120), and the momentum difference in
+Eq.~\eqref{eq:contact-budget} persists even under prescribed motion.
+
+We combine the six training differences in horizontal contact
+impulse (n6 minus n120) using the nominal force GP weights for each
+development offset. The estimates $+1.668$, $+1.351$ and
+$-3.377$\,N\,s closely follow the observed errors $+1.668$,
+$+1.350$ and $-3.372$\,N\,s. Two changes nearly cancel at the
+largest development offset. Prescribing the predicted motion adds $1.302$\,N\,s
+to the weighted n6 impulse and releasing the model with feedback
+subtracts $1.290$\,N\,s. The weighted n120 training impulse differs
+from its development value by $-0.0075$\,N\,s.
+
+\paragraph{Recomputing contact on the output}
+We apply the n24 contact rule to the 96 points per disk and use
+the $2\,\mu\mathrm{s}$ output times for both forces and trapezoidal
+impulses in this comparison (Fig.~\ref{fig:disk-cases}). The rule
+reproduces the sampled n24 native forces on n24 positions. Even
+with sampled n120 positions, it gives a mean force RMS error of
+$881$\,N and impulse errors of $1.041$--$1.061$\,N\,s against n120.
+On the corrected n6 trajectories, reconstruction reduces the
+recomputed force error from $24624$\,N for the lift to $1567$\,N.
+The reconstructed force improves on the native waveform in all
+three cases. At the middle offset the sampled impulse error
+increases from $1.356$\,N\,s for native contact to $1.471$\,N\,s
+for the reconstructed surface.
+
+\paragraph{Sensitivity to the training reference}
+The last two rows of Table~\ref{tab:cc-main} use the same n120
+scoring reference. Repeating both stages with n24 training data
+raises the reconstructed boundary error and slightly reduces the
+native force error. A separate n24 FE solution gives the smallest
+native impulse error in the table. Moving from n120 to n24 changes
+the mesh and the time step, the latter to $0.1\,\mu\mathrm{s}$.
+
+The n24 records also provide the full velocity projection at each
+development offset. We prescribe the restricted motion and then
+the predicted reference on n6 to evaluate Eq.~\eqref{eq:contact-path}
+against n24 itself. At the largest development offset, restriction
+and coarse contact account for $-4.372$\,N\,s of horizontal impulse error.
+Reference prediction adds $+1.223$\,N\,s and free integration adds
+$-1.381$\,N\,s. The total from unrounded terms is $-4.529$\,N\,s.
+At the smaller offsets the first term changes sign to $+0.639$
+and $+0.338$\,N\,s. Even with exact tracking, the contact rule on
+the restricted motion can transfer too much or too little impulse.

@@ -1,0 +1,785 @@
+% Numerical examples for the finite-horizon manuscript.
+\section{Numerical examples}
+\label{sec:contact-diagnostics}
+
+We first assess how much each stage contributes to the accuracy
+of the predicted gap in a disk impact. The remaining examples
+examine why improvements in motion and surface geometry can have
+different effects on the predicted load. Table~\ref{tab:cases}
+summarizes the role of each example. All comparisons use fine
+FE solutions as references. Development cases could inform the
+analysis, and held-out inputs were excluded from fitting.
+
+\begin{table}[!htb]
+\centering
+\caption{Scope of the comparisons. The training column counts parameter
+settings per fit. Indentation uses a separate full-field reconstruction.
+The wheel and coupling use separate surface fits.}
+\label{tab:cases}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrlp{.38\linewidth}}
+\hline
+Problem & Training & Cases reported & Comparison\\
+\hline
+Disk impact & 6 & 3 development offsets & Corrected motion and surface recovery\\
+Indentation & 12 & 6 interior, 2 exterior & Training targets and probe reactions\\
+Wheel & 2 & 1 development speed & Rim resolution and feedback terms\\
+Coupling & 21, 4 & 2 archived speeds & Reversal, torque and insert boundary\\
+Landing & 10 & 2 held-out angles & Regional and whole-foot support\\
+\hline
+\end{tabular}
+\end{table}
+
+Throughout this section, \emph{GP force} denotes the nominal force
+predicted by the GP. \emph{PD} denotes feedback relative to the
+predicted reference trajectory. In the disk and wheel experiments
+we vary the active feedback terms at fixed gains. These comparisons
+assess the effect of feedback for the chosen gains. Prospective
+selection of gains as proposed in Section~\ref{sec:stabilization}
+remains open.
+
+We distinguish three ways of evaluating a load. The \emph{native
+load} is the force transmitted through contact during time integration.
+The \emph{recomputed load} is obtained by applying a specified
+contact law to the reconstructed surface. The \emph{support estimate}
+combines the native contact impulse with the signed impulse of
+the applied corrections over a specified interval
+(Eq.~\eqref{eq:support-estimate}). Each is compared with the fine
+native load at the same temporal resolution.
+
+\input{collision.tex}
+
+\subsection{Indentation of silicone with a stiff inclusion}
+\label{sec:indentation}
+
+In displacement-controlled indentation, the reaction depends on
+how the coarse surface conforms to the probe. We vary the transfer
+of the fine solution to that surface while keeping the probe
+motion, contact law and learning procedure fixed.
+
+The specimen is a $48\times19$\,mm silicone block
+of thickness $10$\,mm with a fixed base. A circular inclusion of
+radius $4.5$\,mm lies at the center. For the matrix and inclusion
+respectively the shear moduli are 60 and 300\,kPa, Poisson ratios
+0.45 and 0.40, and densities 1080 and 1200\,kg/m$^3$. For the
+in-plane deformation gradient $\boldsymbol F$ and $J=\det\boldsymbol F$,
+the compressible neo-Hookean energy in plane strain is
+\[
+ W=\frac{\mu}{2}\bigl(\operatorname{tr}(\boldsymbol F^{\mathsf T}\boldsymbol F)
+                         -2-2\log J\bigr)
+    +\frac{\lambda}{2}(J-1)^2 .
+\]
+Here $\mu$ is the shear modulus and $\lambda$ the first Lam\'e
+parameter. We use $2\times2$ Gauss quadrature in each Q4 element.
+The frictionless circular probe has radius $4$\,mm.
+We integrate the linear penalty of
+$4\times10^9$\,N/m$^3$ over the compressed part of each segment
+using four Gauss points and the undeformed length of that part.
+
+Starting at tangency, the probe loads, holds, retracts and rests for
+$2$, $0.4$, $2$ and $0.4$\,ms, respectively. The ramps use
+$10s^3-15s^4+6s^5$ in normalized time $s$. Coarse, fine and refined
+meshes have 304, 4864 and 19456 quadrilaterals, with steps of
+$4$, $1$ and $0.5\,\mu\mathrm{s}$. We train on the product of four
+horizontal offsets $\{3.25,3.50,3.75,4.00\}$\,mm and three depths
+$\{4.8,5.0,5.2\}$\,mm. We froze the original predictions before
+computing the eight query solutions.\footnote{The six interior (offset, depth)
+pairs in mm are $(3.293,4.937)$, $(3.411,5.131)$, $(3.537,4.873)$,
+$(3.691,5.067)$, $(3.829,5.149)$ and $(3.953,4.919)$. Two offsets
+lie outside the training interval, $(3.147,5.043)$ and $(4.113,4.967)$.}
+
+\paragraph{Training with a reaction constraint}
+For each fine training snapshot we first sample the common nodes.
+On the upper edge we replace both displacement components by their
+$L^2$ projections onto the coarse piecewise linear basis, using
+the consistent edge mass matrix. We adjust the projected vertical displacement at
+material coordinate $X$ by
+\[
+ a\,\exp\!\left[-\tfrac12\left(\frac{X-x_p}{2.4\,\mathrm{mm}}\right)^4\right],
+\]
+where $x_p$ is the probe offset. We choose $a$ by 32 bisection
+steps within $\pm80\,\mu\mathrm{m}$ to match the fine vertical reaction.
+For zero reaction we restrict $a$ to the nonpositive half of this
+interval. This supervised restriction changes both learning targets.
+The additive error split applies, while Proposition~\ref{prop:minimum}
+requires a mass projection. Replaying the inverted nodal forces on
+the 12 training cases reproduced the target displacements to within
+$1.87\times10^{-14}$\,m and reactions to within $7\times10^{-9}$\,N.
+
+At prediction time only offset and depth enter the zero-mean GP.
+We scale each by its training range and use a unit-length Gaussian kernel with
+$10^{-8}$ added to the covariance diagonal. Feedback uses gains
+$10^8\,\mathrm{s}^{-2}$ and $2\times10^4\,\mathrm{s}^{-1}$ at each
+coarse step. We measure relative $L^2$ errors over 1201 times
+spaced by $4\,\mu\mathrm{s}$, using the vertical component for the
+reaction and lumped masses on free nodes for displacement.
+
+\begin{table}[!htb]
+\centering
+\caption{Silicone indentation. Mean relative error (\%) in the
+native vertical reaction with GP force and PD. Each row uses a
+separate inversion and fit of the force and motion targets. The
+kernel, training cases, gains and contact law are fixed.}
+\label{tab:palp-restriction}
+\small
+\begin{tabular}{lrr}
+\hline
+Upper surface in training & Interpolation (6) & Offset extrapolation (2)\\
+\hline
+Common nodes & 74.602 & 79.115\\
+$L^2$ projection & 6.577 & 11.078\\
+$L^2$ projection with reaction matching & 1.126 & 3.315\\
+\hline
+\end{tabular}
+\end{table}
+
+The choice of reference had a marked effect on the native reaction
+(Table~\ref{tab:palp-restriction}). At the six interior points,
+projecting the surface displacement reduced the mean error from
+$74.602\%$ to $6.577\%$. Matching the training reactions reduced it
+further to $1.126\%$. Both changes improved the reaction in all
+eight cases. Evaluating the coarse contact law at the exact common
+fine positions still gave a mean error of $75.39\%$ for the
+interior cases. Thus even exact tracking of the sampled nodes
+would have left a large reaction error.%
+\footnote{The projection-only comparison was added after the
+initial analysis. All three predictions were recomputed before
+rescoring against the archived references. The two original
+settings reproduced their archived reactions at every sample.}
+
+\paragraph{Surface reconstruction at fixed coarse motion}
+We compare Q4 prolongation, a local linear residual and a template
+that combines training residuals with the GP weights.
+At each free fine node the local fit uses both displacement components
+at the 20 nearest coarse nodes. We sample every eighth training
+frame ($32\,\mu\mathrm{s}$ apart) and add
+$10^{-4}\operatorname{tr}(G)/40$ to the diagonal of the
+$40\times40$ feature Gram matrix $G$ in the normal equations.
+We apply the fine contact
+law to each output surface at the prescribed probe positions. The
+reference surface reproduces the recorded reaction to within
+$10^{-9}$\,N.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{palp.pdf}
+\caption{Silicone indentation. (a) Fine reference at the end of
+loading for the first interior case. (b) Positive radial overlap
+at surface nodes versus undeformed position. The Q4 and local
+outputs use the same GP force + PD trajectory.
+(c)--(e) Mean relative errors against the 4864-element reference.
+The three shaded rows share one trajectory trained with reaction
+matching. The last row refits both stages to common nodes and uses
+the local reconstruction.}
+\label{fig:palp-surface}
+\end{figure}
+
+On the six interior cases the local output reduces displacement
+error from $3.854\%$ to $0.288\%$ relative to the Q4 output of the
+same trajectory. Its recomputed reaction error increases from
+$1.126\%$ to $3.594\%$ (Fig.~\ref{fig:palp-surface}). The template
+gives $0.198\%$ and $1.313\%$, respectively. All three outputs
+share the same native reaction. Changing the scoring reference
+to 19456 elements while keeping the output surfaces and contact
+operator fixed gives recomputed errors of $1.116\%$, $3.768\%$
+and $1.238\%$ in the same order. This refinement changes both
+mesh and step size.
+
+\paragraph{Cancellation of local force errors}
+At the end of loading in Fig.~\ref{fig:palp-surface}b, local
+reconstruction reduces the RMS error in positive radial overlap
+at 193 surface nodes from $8.21$ to $1.86\,\mu\mathrm{m}$.
+The vertical force follows an integral over the compressed parts
+of the edges. For each of the 192 fine edges let $\delta f_e(t)$
+be its recomputed vertical force minus the corresponding reference
+value. We compare
+\[
+ E_{\mathrm{local}}(t)=\sum_e|\delta f_e(t)|,\qquad
+ E_{\mathrm{net}}(t)=\left|\sum_e\delta f_e(t)\right|.
+\]
+We take the time RMS of each measure, then average over the six
+interior cases. Local reconstruction reduces the first measure from
+$2.272$ to $0.572$\,N and increases the second from $0.072$ to
+$0.225$\,N. All six cases show both changes. The Q4 surface
+produces larger errors along the contact patch that cancel more
+completely in the resultant.
+
+\paragraph{Contribution of each stage}
+To interpret the velocity errors, we apply the same decomposition as
+in Eq.~\eqref{eq:boundary-output-error} to the full field and take
+backward differences $D_t$ at $4\,\mu\mathrm{s}$ intervals. We
+compute the diagnostic target $\boldsymbol d_H^\star$ from the fine
+query solution only after freezing all predictions. With the free-node
+lumped-mass space--time norm $V=\|D_t\boldsymbol d_h\|$, define
+\[
+ A=\boldsymbol P D_t(\boldsymbol d_H^\star-\widetilde{\boldsymbol d}_H)/V,
+ \qquad
+ B=D_t(\boldsymbol d_h-\widehat{\boldsymbol d}_h)/V-A .
+\]
+Table~\ref{tab:palp-split} averages the squared norms and signed cross
+term over cases. For the two extrapolations, adding feedback reduces
+the mean squared contribution from coarse tracking by a factor of
+$14.9$. The residual term then accounts for most of the remaining
+squared error. The cross term changes sign in this group, so the
+total error depends on how the two contributions interact.
+
+\begin{table}[H]
+\centering
+\caption{Velocity error decomposition for silicone indentation.
+Entries are means of normalized quadratic terms multiplied by $10^4$.
+Each pair uses the same fitted local reconstruction.
+The last column equals the sum of the preceding three up to rounding.}
+\label{tab:palp-split}
+\small
+\begin{tabular}{llrrrr}
+\hline
+Queries & Coarse history & $\|A\|^2$ & $\|B\|^2$ &
+$2\langle A,B\rangle$ & $\|A+B\|^2$ \\
+\hline
+Interpolation & GP force & 1.3721 & 4.4050 & $-0.2775$ & 5.4996 \\
+ & GP force + PD & 0.4146 & 4.3399 & $-0.3174$ & 4.4371 \\
+\hline
+Extrapolation & GP force & 36.2952 & 7.0929 & $1.3861$ & 44.7741 \\
+ & GP force + PD & 2.4317 & 4.7278 & $-0.5961$ & 6.5634 \\
+\hline
+\end{tabular}
+\end{table}
+
+\input{wheel.tex}
+
+\subsection{Star-shaped coupling under reversal}
+\label{sec:coupling}
+
+When a coupling reverses, the load shifts from one set of faces
+to the opposite set. We compare the local motion of the insert
+and the torque transmitted to the output shaft during this
+transition and over the full cycle. Three input jaws drive a free
+six-lobed insert against three output jaws (Fig.~\ref{fig:coupling}a).
+The output inertia is $0.02001$\,kg\,m$^2$. The insert is
+$16$\,mm thick. Its NBR80 model uses an Ogden term
+($\mu_1=2.4468$\,MPa, $\alpha_1=2$, $\nu=0.495$),
+four shear relaxation terms and $\rho=1310$\,kg/m$^3$.
+Frictionless contact on the flanks and roots uses a $60\,\mu$m
+penalty gap. Each face distributes the line stiffness by node
+spacing with half weight at the ends. The coarse insert (C144)
+has 144 quadrilaterals and the reference (F3) has 11520.
+Their time steps are $1$ and $0.25\,\mu\mathrm{s}$.
+
+The drive reverses through a fixed stroke of $11.23^\circ$ with
+a final dwell of about $19$\,ms. The first stage uses 21 training speeds
+from $4$ to $5.5$\,rad/s. The two evaluation speeds were excluded from fitting but had
+previously been used to compare models trained at seven and
+21 speeds. Paired results were unavailable at two further
+speeds in the original design.
+
+\paragraph{Motion and torque}
+The archived inverse probes adjust the restricted motion to target
+the signed torque on each flank using an elastic penalty approximation.
+The two available projection records specify a $10\,\mu$m bound
+on normal shifts. These probes use fine data offline. At prediction
+time the prescribed peak speed determines the input histories.
+The fit aligns the histories using three events predicted by
+affine regression in reciprocal speed. These are initial flank
+engagement, dominance of the reverse flanks and reversal of
+the output shaft. A cubic Hermite time map uses these events
+and the drive phases for the insert. The shaft impulse instead
+uses the speed ratio during driving. Weights for the aligned
+histories come from a Mat\'ern-$3/2$ GP with affine trend,
+length $0.35$\,rad/s and diagonal regularization $10^{-8}$.
+
+Both corrected runs use the same archived $2\,\mu\mathrm{s}$
+nominal impulses for 216 nodal force pairs and one output torque.
+PD uses $k_p=4\times10^8\,\mathrm{s}^{-2}$ and
+$k_d=3.2\times10^4\,\mathrm{s}^{-1}$ at every coarse step, with
+the incoming velocity from successive reference positions.
+The solver input tables are sampled every $2\,\mu\mathrm{s}$
+without feedback and every $1\,\mu\mathrm{s}$ with feedback.
+The comparison therefore includes a change in sampling interval.
+We verified the predicted inputs and integrated the stored torque
+histories. Table~\ref{tab:joint-motion} reports archived errors
+because the F3 trajectories required to recompute them were
+unavailable.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{coupling.pdf}
+\caption{Star-shaped coupling. (a) Initial C144 mesh with rigid jaws.
+(b) Native torque on the output hub for GP force + PD at the two
+peak drive speeds. (c) Full-record displacement RMS error over
+1152 F3 boundary nodes, with and without the learned residual on
+each trajectory. GP denotes nominal force alone.}
+\label{fig:coupling}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Star-shaped coupling. Archived full-record RMS errors
+relative to F3. Insert errors use 72 shared interior nodes after
+area-weighted removal of rigid motion. The last two columns use native output
+torque and its cumulative angular impulse $J_\theta$.}
+\label{tab:joint-motion}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rlrrrrr}
+\hline
+Peak speed & Coarse solver & Insert motion & Insert velocity & Shaft speed & Torque & $J_\theta$\\
+(rad/s) & & ($\mu$m) & (mm/s) & (mrad/s) & (mN\,m) & (mN\,m\,s)\\
+\hline
+4.125 & Uncorrected & 45.800 & 25.026 & 294.603 & 869.699 & 5.896\\
+ & GP force & 4.555 & 21.339 & 6.917 & 66.430 & 0.140\\
+ & GP force + PD & 4.677 & 22.078 & 12.614 & 70.558 & 0.259\\
+\hline
+5.375 & Uncorrected & 51.415 & 49.981 & 214.976 & 598.400 & 4.303\\
+ & GP force & 7.726 & 38.280 & 4.794 & 107.812 & 0.093\\
+ & GP force + PD & 8.310 & 40.571 & 13.537 & 113.421 & 0.394\\
+\hline
+\end{tabular}
+\end{table}
+
+The records span $168.6$ and $133.8$\,ms, respectively. Motion
+errors use the F3 position and incoming velocity clocks at about
+$50\,\mu\mathrm{s}$ spacing, linear interpolation and trapezoidal
+time averaging. Native torque is the increment of contact angular
+impulse on the output hub divided by $0.2$\,ms
+(Fig.~\ref{fig:coupling}b). Full-record torque errors use the
+843 and 669 bin centers. For each $15$\,ms window around the
+change of loaded faces we include both interpolated endpoints
+along with 75 bin centers.
+The cumulative impulse error is piecewise linear between bin
+edges and its squared value is integrated exactly.
+
+Both corrected configurations finish. With 21 training speeds the
+nominal force alone gives smaller full-record errors in all five
+columns (Table~\ref{tab:joint-motion}). The torque ranking depends
+on the fit. At $5.375$\,rad/s the earlier seven-speed fit gave
+$212.15$\,mN\,m without feedback and $192.81$\,mN\,m with PD.
+The average can also obscure peaks. At $4.125$\,rad/s the maximum
+over time of the spatial RMS insert velocity error increases from
+$94.12$\,mm/s before correction to $122.94$ and $123.68$\,mm/s
+for the two corrected runs in the table.
+
+Over the change of loaded faces,
+the ranking depends on the output. The archived windows extend
+from $5$\,ms before to $10$\,ms after reverse flank dominance
+in F3, at $51.8$ and $44.2$\,ms. With PD the local velocity
+RMS errors fall from $5.305$ to $3.928$ and from $15.674$ to
+$14.161$\,mm/s. Over the same windows the torque RMS errors rise
+from $10.36$ to $23.79$ and from $34.88$ to $71.12$\,mN\,m.
+
+\paragraph{Boundary reconstruction}
+A separate output fit uses four F3 training speeds
+($4$, $4.1875$, $5.25$ and $5.417$\,rad/s). It takes the 216
+coincident nodal values directly from F3 to construct training pairs.
+A single linear map predicts the residual from Q4 edge interpolation
+for global displacement and velocity. We remove affine fields
+from the inputs, normalize the two training blocks by their
+feature RMS and weight the four cases equally. The ridge penalty
+is $10^{-3}$ times the mean diagonal of the feature Gram matrix.
+The residual vanishes at all 144 shared boundary nodes.
+Over all 1152 boundary nodes, displacement RMS errors decrease
+by $30.2$--$35.2\%$ on the four corrected trajectories
+(Fig.~\ref{fig:coupling}c). Velocity RMS errors increase by
+$0.2$--$0.7\%$. Reconstruction acts after integration and
+therefore leaves the transmitted torque in Table~\ref{tab:joint-motion}
+unchanged.
+
+\subsection{Landing on heel and forefoot pads}
+\label{sec:landing}
+
+In landing, the heel and forefoot can carry load simultaneously.
+This allows us to test whether an accurate estimate of the total
+vertical force also captures the load on each pad. A $2$\,kg rigid plate of section $160\times4$\,mm
+carries two $40\times15$\,mm pads with lower corner radius $6$\,mm
+and centers $90$\,mm apart (Fig.~\ref{fig:pad-failure}a).
+The plate's moment of inertia about its center is
+$4.26933\times10^{-3}$\,kg\,m$^2$ before adding the bonded nodes.
+The thickness is $50$\,mm. The one-term Ogden model uses $\mu_1=0.427064$\,MPa,
+$\alpha_1=2$, $\nu=0.49$ and $\rho=1020$\,kg/m$^3$. The foot
+falls under gravity with initial downward speed $0.20$\,m/s.
+At release the plate center is at $x=0$ and the continuous heel
+outline clears the frictionless plane $y=0$ by $0.5$\,mm.
+The forefoot meets a fixed bump through a node-to-surface penalty
+(OpenRadioss TYPE24). In mm the terrain linearly interpolates
+$y=1.25[1-((x-54)/7)^2]^3$ at $0.25$\,mm spacing on $[47,61]$
+and is flat outside.
+
+The 52-element model (C52) uses $13\times2$ quadrilaterals per pad
+and a $0.4\,\mu\mathrm{s}$ step. The 26624-element reference (F16)
+uses $208\times64$ elements per pad and the same 58 terrain faces.
+The two held-out F16 runs took adaptive steps of about
+$0.235$--$0.245\,\mu\mathrm{s}$, within the $0.4\,\mu\mathrm{s}$
+cap.
+
+\paragraph{Constructing the inverse and feedback targets}
+The ten training angles in degrees are
+$18$, $18.3$, $18.5$, $18.75$, $18.95$, $19.2$, $19.45$,
+$19.7$, $19.85$ and $20$. We sample F16 at the plate center
+and the common material nodes, retaining every 16th column
+and 32nd row of each pad. We interpolate positions and incoming
+velocities on their respective clocks to $20\,\mu\mathrm{s}$ intervals.
+The feedback targets use these samples in the plate frame.
+
+The C52 inverse probe requires a compatible motion at each native
+step. We use cubic Hermite interpolation of the positions and
+plate angle to $0.4\,\mu\mathrm{s}$ spacing and enforce rigid
+attachment at the top of each pad. We raise heel nodes below
+the plane to zero height, by at most $1.063\,\mu$m, then difference
+successive positions and angles. When the next heel height is
+at most $0.35\,\mu$m and the absolute vertical speed is below
+$20\,\mu\mathrm{m/s}$, the native wall handles that component
+during inversion. These adjustments apply only to the inverse probe.
+
+\paragraph{Predicting the motion and correction}
+For each training angle we extract five times from F16 vertical
+contact impulses. A contact interval requires at least two consecutive
+$100\,\mu\mathrm{s}$ bins with mean force at least $2$\,N. We use
+the first heel contact and release, the first forefoot contact and
+the endpoints of the first overlap of at least two bins between
+forefoot contact and a returning heel contact.
+We select the event, correction and motion models by leaving
+out each of the eight interior training angles in turn. All three
+select the same angle weights, with an affine trend, a
+Mat\'ern-$3/2$ kernel of length $0.15^\circ$ and diagonal
+regularization $10^{-6}$.%
+\footnote{For event times we minimize the mean fold RMS over an
+affine fit and lengths $\{0.15,0.30,0.60,1.20,2.40\}^\circ$.
+For motion and correction separately, we test each length with
+physical time, all five events or all except the end of shared
+support. The full record, forefoot onset ($-0.3$ to $+0.6$\,ms)
+and shared support carry weights $0.2,0.4,0.4$. Each window
+averages relative RMS errors for displacement and velocity or for
+the 114 force components and the plate moment. Correction errors
+use $100\,\mu\mathrm{s}$ bins. Both fits select all five events.}
+
+With $0$ and $74$\,ms fixed, a shape-preserving piecewise cubic
+Hermite interpolant $\phi_i$ maps the predicted event times to
+those of training case $i$. Its displacement spline $q_i$ in the
+plate frame contributes $q_i(\phi_i(t))$ and
+$q_i'(\phi_i(t))\phi_i'(t)$ to the weighted motion prediction.
+We linearly interpolate cumulative correction impulses at the
+mapped bin edges, combine them with the GP weights and difference
+the result over $2\,\mu\mathrm{s}$ bins. Each bin spans five
+steps with an impulse weight of $1.8\,\mu\mathrm{s}$ in the first
+bin and $2\,\mu\mathrm{s}$ thereafter. The nominal
+correction supplies 112 nodal force components, two plate forces
+and a plate moment in global coordinates. We interpolate the
+predicted plate-frame motion from $20\,\mu\mathrm{s}$ samples
+by cubic Hermite polynomials, evaluating velocity at the incoming
+half step. The gains are $10^8\,\mathrm{s}^{-2}$ and
+$2\times10^4\,\mathrm{s}^{-1}$. Starting at $0.8\,\mu\mathrm{s}$,
+we refresh feedback on the 56 free pad nodes every two steps
+and hold the rotated global forces between updates.
+
+We checked reproducibility by repeating model selection and
+prediction from the ten archived training records.%
+\footnote{The available predictor differs from the frozen version
+in its source hash. For both held-out angles, the refit reproduced
+the nominal force components to within $2\times10^{-9}$\,N and
+the moment to within $5\times10^{-11}$\,N\,m. The maximum differences
+in reference displacement and velocity were below $4\times10^{-17}$\,m
+and $10^{-12}$\,m/s, respectively.}
+
+\paragraph{Evaluation at the two held-out angles}
+The acceptance criteria were an energy residual below $2\%$ and
+a minimum forefoot nodal clearance above $-5\,\mu\mathrm{m}$.
+The uncorrected runs failed both checks at both angles.
+Both corrected runs at each angle passed.
+The nodal check leaves inter-node geometry unresolved. For
+example, at $68.7$\,ms and $19.75^\circ$ a C52 edge with PD cuts
+$0.273$\,mm into the bump (Fig.~\ref{fig:pad-failure}b). Both
+endpoints have positive geometric clearances ($19.33$ and
+$18.17\,\mu\mathrm{m}$) within the $20\,\mu\mathrm{m}$ penalty gap.
+
+At $18.25^\circ$ and $19.75^\circ$ the frozen predictions place
+shared support at $[67.065,70.194)$ and $[68.464,73.400)$\,ms.
+We computed the F16 references after completing the coarse
+predictions. For scoring, we
+interpolate cumulative contact impulses to the edges of
+$100\,\mu\mathrm{s}$ bins and divide each increment by the bin
+width. Applying the same event rule to F16 gives common scoring
+windows of $[67.0,70.2)$ and $[68.4,73.4)$\,ms for all methods.
+The force RMS errors use 32 and 50
+equally weighted bin means. For velocity we average the squared
+planar error over the 56 free nodes in the plate frame, then use
+trapezoidal time averaging at $20\,\mu\mathrm{s}$ spacing, including
+both endpoints (161 and 251 frames), before taking the square root.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=.975\linewidth]{pad.pdf}
+\caption{Heel-first landing. (a) C52 at release. (b) Vertical gap to
+the terrain along each mesh boundary. Dots mark C52 nodes.
+(c)--(e) RMS errors during shared support. Velocities use 56 nodes
+in the plate frame. (f,g) Native forefoot forces and the correction
+on the forefoot in $100\,\mu\mathrm{s}$ bins. Shading marks shared
+support in F16. (h,i) Mean effective penetration per node in the
+uncorrected peak bin. Both runs have zero feedback.}
+\label{fig:pad-failure}
+\end{figure}
+
+\paragraph{Forefoot load error before regression}
+To separate errors in the inverse targets from those introduced
+by regression, we examine free C52 runs driven by the binned
+inverse loads for each training angle, with feedback disabled. During shared support the local velocity RMS errors
+fall from $227.15$--$235.97$ to $0.44$--$6.47$\,mm/s across
+the ten angles. Heel force RMS errors fall from $11.09$--$13.81$
+to $2.21$--$2.90$\,N, while native forefoot force RMS errors
+rise from $3.63$--$5.11$ to $107.28$--$231.37$\,N. The forefoot error therefore arose before regression. All ten
+cases met the physical and motion criteria for training, but
+none met the additional requirement that motion improve without
+increasing either pad's force error in any of the three
+validation windows.
+
+\paragraph{Loss of forefoot support at the held-out angles}
+With PD the shared-support velocity error falls by $63.3\%$
+and $68.5\%$ relative to uncorrected C52. Native forefoot
+force errors increase from $3.83$ and $5.02$\,N to $135.18$
+and $228.17$\,N (Fig.~\ref{fig:pad-failure}c--e). The nominal
+force alone already gives errors of $135.01$ and $225.76$\,N.
+In all four corrected runs the native forefoot force stays
+at or below the F16 value in every bin. With PD, even the best
+integer-bin shift with zero extension removes less than $0.06\%$
+of the squared error. The peak with PD is about $6\%$ of the
+reference peak (Table~\ref{tab:pad-load}).
+
+\begin{table}[!htb]
+\centering
+\caption{Landing over $[0,74)$\,ms. Peak refers to the binned native
+forefoot force in N. All other columns are vertical impulses in N\,s.
+$J_f$ denotes native forefoot contact, $J^c$ native contact on
+both pads and $J^r$ the total correction including the plate.}
+\label{tab:pad-load}
+\small
+\begin{tabular}{rlrrrr}
+\hline
+Angle & Run & Peak & $J_f$ & $J^c$ & $J^r$\\
+\hline
+$18.25^\circ$ & F16 & 354.72 & 1.76161 & 2.96540 & 0\\
+ & C52 & 357.76 & 1.75316 & 2.98325 & 0\\
+ & GP force & 25.36 & 0.11122 & 1.43303 & 1.53021\\
+ & GP force + PD & 23.16 & 0.11165 & 1.43063 & 1.53405\\
+\hline
+$19.75^\circ$ & F16 & 372.11 & 1.82556 & 2.84384 & 0\\
+ & C52 & 375.03 & 1.81807 & 2.89127 & 0\\
+ & GP force & 24.98 & 0.11592 & 1.25704 & 1.58556\\
+ & GP force + PD & 22.26 & 0.09937 & 1.24358 & 1.60123\\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Partition of the vertical impulse}
+At $19.75^\circ$ the forefoot impulse with PD falls short of F16 by
+$1.72619$\,N\,s. The heel supplies only $0.12593$\,N\,s more than
+F16. Of the remaining $1.60026$\,N\,s deficit, the nominal force
+supplies $1.58556$\,N\,s and feedback contributes $0.01567$\,N\,s.
+At $18.25^\circ$ the corresponding deficit is $1.53477$\,N\,s and
+the two terms supply $1.53021$ and $0.00385$\,N\,s.
+The first velocity update has half weight, so the initial
+$2\,\mu\mathrm{s}$ force packet contributes $1.8\,\mu\mathrm{s}$
+of impulse weight.
+
+In the peak F16 bin at $19.75^\circ$ ($68.7$--$68.8$\,ms),
+the native C52 forefoot force with PD is $21.67$\,N against
+$372.11$\,N. The nominal and feedback forces on the forefoot
+are $352.27$ and $2.16$\,N. Across the full record, the uncentered
+cosine between the forefoot contact deficit and the added force
+on those nodes exceeds $0.9996$ at both angles. The correction
+supplies most of the missing support in the
+foot's momentum balance. This motivates testing the signed sum
+against F16 (Table~\ref{tab:pad-support}). The terrain receives
+only the native contact force.
+
+\paragraph{Dependence on contact sampling}
+C52 and F16 have 14 and 209 nodes along the forefoot base.
+The TYPE24 setup assigns a nominal normal stiffness of
+$2.5\times10^6$\,N/m per secondary node from the terrain modulus
+($100$\,MPa), shell thickness ($50$\,mm) and a factor of one half.
+Each side has a $10\,\mu\mathrm{m}$ gap cap. The contact calculation
+sums node contributions without an additional factor for tributary
+edge length. The history of penetration and numerical damping also
+enter the force.
+
+We isolated sampling by prescribing vertical motion with the
+$18.25^\circ$ model rotated to horizontal and gravity removed.
+We retained the original terrain and contact settings, selecting
+nodes over a flat part of the base, $31\leq x<47$\,mm. Starting
+at a clearance of $21\,\mu\mathrm{m}$, we moved the pad down by
+$2\,\mu\mathrm{m}$ in $0.2\,\mu\mathrm{s}$ and held it still.
+The combined gap of $20\,\mu\mathrm{m}$ gives an effective
+penetration of $1\,\mu\mathrm{m}$. Each node then carried $2.5$\,N.
+The four C52 nodes and the four coincident F16 nodes each gave
+a resultant of $10$\,N. Activating all 64 F16 nodes in the same
+interval gave $160$\,N. During entry, the three assembled forces
+were $129.29$, $15.28$ and $247.28$\,N, respectively.
+
+The ratio in static compression is close to the ratios of forefoot
+impulse with the nominal correction alone, $6.31\%$ and $6.35\%$.
+With feedback these ratios become $6.34\%$ and $5.44\%$.
+Multiplying the native forefoot force with PD by 16 still leaves a
+shared-support RMS error of $49.84$\,N at $19.75^\circ$.
+
+\paragraph{Compression in the moving contact patch}
+We reran C52 with and without the frozen nominal force, keeping
+feedback off. We applied each packet for five steps before the
+solver summed forces and moments on the rigid plate. We reproduced
+all 2960 archived uncorrected heel and forefoot bin values exactly.
+The largest difference with nominal forcing was $0.00015$\,N.
+For node $i$ let $g_i$ denote its vertical
+clearance above the local terrain facet in $\mu\mathrm{m}$ and $n_i$
+the vertical component of the upward unit normal. We estimate the
+elastic contribution in N from recorded positions using
+\[
+ F^{\mathrm{el}}_y=2.5\sum_i n_i\max(20-n_i g_i,0).
+\]
+This estimate omits damping and contact history. Averaging it over
+the 250 steps in each bin gives relative $L^2$ errors of $0.077\%$
+and $0.081\%$ against the uncorrected native forces, and $0.226\%$
+and $0.253\%$ with nominal forcing.
+
+For each run we count the pairs of node and time step for which
+the estimated penetration is positive. With nominal forcing,
+this count retains $78.7\%$ and $85.4\%$ of its uncorrected value.
+The mean vertical projection of penetration over these pairs falls
+from $11.25$ to $0.91\,\mu\mathrm{m}$ and from $11.51$ to
+$0.86\,\mu\mathrm{m}$, respectively. The drop in force is mainly
+due to shallower compression of the loaded nodes.
+
+At the two uncorrected peaks, the sums of effective penetration
+over the patch are $144.90$ and $151.99\,\mu\mathrm{m}$. With
+nominal forcing they fall to $8.25$ and $9.21\,\mu\mathrm{m}$
+in the same bins (Fig.~\ref{fig:pad-failure}h,i).
+At $19.75^\circ$, for example, node 52 contributes $34.04$
+and $2.27\,\mu\mathrm{m}$, respectively. The native force drops
+from $375.03$ to $22.72$\,N. The change spans the contact patch.
+Clipping the uncorrected clearances at $-5\,\mu\mathrm{m}$ while
+holding the horizontal positions fixed reduces the estimated
+impulses by only $3.85\%$ and $3.81\%$.
+
+To test sensitivity to plate motion we exchange the plate position
+and orientation between the two recorded trajectories at each time,
+retaining the pad coordinates in the plate frame. At $19.75^\circ$,
+the uncorrected local shape gives estimated impulses of $1.818$ and
+$3.827$\,N\,s with the uncorrected and corrected poses, respectively.
+The corrected local shape gives $0.912$ and $0.116$\,N\,s with the
+same two poses. The effect of pose thus changes sign with the local
+shape. These exchanged states are geometric diagnostics.
+
+\begin{table}[!t]
+\centering
+\caption{Whole-foot vertical support over $[0,74)$\,ms. The peak is
+the largest $100\,\mu\mathrm{s}$ mean. Bias compares each peak with
+the F16 peak. Time denotes the left edge of the peak bin. RMS
+compares the full force histories. Each estimate adds the signed
+corrections applied in the corresponding run.}
+\label{tab:pad-support}
+\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{rllrrrrr}
+\hline
+Angle & Run & Output & Peak (N) & Bias (\%) & Time (ms) & Impulse (N\,s) & RMS (N)\\
+\hline
+$18.25^\circ$ & F16 & Native & 354.72 & 0 & 65.5 & 2.965397 & 0.000\\
+ & C52 & Native & 357.76 & $+0.86$ & 65.4 & 2.983251 & 4.001\\
+ & GP force & Native & 153.19 & $-56.81$ & 71.8 & 1.433026 & 74.524\\
+ & GP force & Estimate & 356.60 & $+0.53$ & 65.6 & 2.963231 & 2.654\\
+ & GP force + PD & Native & 153.21 & $-56.81$ & 71.8 & 1.430630 & 74.473\\
+ & GP force + PD & Estimate & 356.96 & $+0.63$ & 65.6 & 2.964680 & 2.724\\
+\hline
+$19.75^\circ$ & F16 & Native & 376.48 & 0 & 68.7 & 2.843839 & 0.000\\
+ & C52 & Native & 391.86 & $+4.09$ & 69.3 & 2.891274 & 5.189\\
+ & GP force & Native & 151.50 & $-59.76$ & 73.7 & 1.257045 & 77.459\\
+ & GP force & Estimate & 379.06 & $+0.69$ & 69.3 & 2.842603 & 2.335\\
+ & GP force + PD & Native & 151.80 & $-59.68$ & 73.7 & 1.243584 & 78.004\\
+ & GP force + PD & Estimate & 378.68 & $+0.59$ & 69.3 & 2.844816 & 2.277\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.91\linewidth]{support.pdf}
+\caption{Whole-foot vertical load near forefoot contact. (a,b) Native
+contact and estimated support from the same C52 run with PD compared
+with F16. (c,d) Estimated support minus F16 in each $100\,\mu\mathrm{s}$
+bin. Filled circles mark the largest absolute errors. In (a)--(d) the
+times are bin centers and shading denotes shared support in F16.
+(e,f) Bin means near the peaks, plotted at bin starts as in
+Table~\ref{tab:pad-support}. The circle and diamond identify the
+F16 and estimated peaks, respectively.}
+\label{fig:pad-support}
+\end{figure}
+
+\paragraph{Sampling the recorded F16 motion}
+We repeated the elastic estimate on $801$ frames from $58$ to
+$74$\,ms, using trapezoidal integration at a nominal spacing of
+$20\,\mu\mathrm{s}$. We first used all F16 candidates, then retained only
+the 14 base and two side nodes common to C52. The side nodes
+contributed zero. Holding the F16 motion fixed in this calculation
+reduced the estimated forefoot impulse from $1.763238$ to
+$0.111754$\,N\,s at $18.25^\circ$ and from $1.826857$ to
+$0.116059$\,N\,s at $19.75^\circ$. These values retain $6.338\%$
+and $6.353\%$ of the respective full estimates.
+
+Using the recorded C52 motion with PD at the same nodes then gave
+$0.111851$ and $0.099459$\,N\,s. In the F16 peak bin at
+$19.75^\circ$, the mean number of nodes with positive estimated
+penetration fell from 154 to 10 on subsampling and stayed at 10
+with the C52 motion. The
+corresponding force estimates were $372.32$, $23.66$ and $21.67$\,N.
+Over $58$--$74$\,ms, the relative $L^2$ errors against the native
+binned histories were below $0.11\%$ for full F16 and $1.24\%$
+for C52 with PD. Subsampling isolates the effect of node density
+in the elastic estimate at the recorded F16 positions.
+Changing the contact set in a free run would also change the motion.
+
+\paragraph{Whole-foot support and regional load sharing}
+We evaluated Eq.~\eqref{eq:support-estimate} retrospectively on
+these two frozen predictions. For each $100\,\mu\mathrm{s}$ bin
+we added the signed vertical corrections at the 56 pad nodes and
+the plate master node to the two native contact forces. We used
+the actual feedback applied during integration. The plate moment
+contributes only to the angular balance. We retained negative
+values and used the full $74$\,ms record, including flight.
+For both runs with PD we repeated the integration using the
+original feedback routine. The estimate agreed with the sum from
+the archived force records to within $0.00008$\,N in every bin.
+
+On the two trajectories with PD, the native whole-foot peaks
+fell below F16 by $56.81\%$ and $59.68\%$
+(Table~\ref{tab:pad-support}). Including the signed corrections
+on those same trajectories gave peak estimates $0.631\%$ and
+$0.586\%$ above F16. The peaks occurred $0.1$ and $0.6$\,ms
+late, and the signed impulse errors were $-0.024\%$ and
+$+0.034\%$. The estimates without feedback already had peak
+errors of $0.53\%$ and $0.69\%$.
+
+We sum forces within each bin before taking the maximum.
+At $19.75^\circ$ the estimate with PD peaked at $69.3$\,ms,
+when $36.7551$\,N of native contact, $340.1715$\,N of nominal
+correction and $1.7567$\,N of feedback summed to $378.6833$\,N.
+Native C52 contact in this run peaked $4.4$\,ms after the
+estimate. In the bin starting at $69.8$\,ms a spurious local
+maximum exceeded F16 by $20.92$\,N (Fig.~\ref{fig:pad-support}).
+
+Among bins with zero F16 support, the estimate reached at least
+$2$\,N in 15 of 428 bins at $18.25^\circ$ and 12 of 460 at
+$19.75^\circ$. None of these bins were consecutive. The estimate
+fell as low as $-6.03$\,N. We use native contact to detect events.
+
+We also averaged consecutive bins in groups of 2, 5 and 10.
+For each group size we tested all possible starting offsets on
+the original grid, using the same complete groups for both signals.
+Across the 34 comparisons at the two angles, the largest absolute
+relative peak error was $0.474\%$. These checks cover coarser
+averages of the same predictions.
+
+For the forefoot alone we added only the corrections on its 28
+free nodes. With PD the estimated peaks were $360.14$ and $376.10$\,N,
+respectively $1.53\%$ and $1.07\%$ above F16. In the shared-support
+windows the forefoot RMS errors fell to $4.144$ and $5.084$\,N,
+slightly above the uncorrected $3.827$ and $5.025$\,N.
+Both heel and forefoot impulses were overestimated at
+each angle. The negative plate correction nearly canceled their
+combined error. An accurate whole-foot impulse therefore leaves uncertainty
+in how the pads share the load.

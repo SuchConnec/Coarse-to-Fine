@@ -1,0 +1,260 @@
+\subsection{Elastic wheel rolling onto a bump (W01)}
+\label{sec:wheel}
+
+A coarse wheel can track the motion of the rim nodes while
+misrepresenting the shape of the rim between them. We examine how
+this geometric error affects the force exerted by the road on the
+wheel during approach and ascent, over $[76,88)$\,ms. The vertical
+force is positive upward. The hub starts at $(-65,50.2)$\,mm. Its horizontal
+coordinate increases from $-35.16$ to $-12.78$\,mm over this
+window, with the crest at $x=0$. In mm the road nodes sample
+$y=6[1-(x/24)^2]^3$ every $2.4$\,mm on $[-24,24]$ and lie
+at $y=0$ elsewhere. Contact uses a quadratic spline. The wheel has
+inner and outer radii of 32 and 50\,mm and thickness 10\,mm.
+The compressible one-term Ogden material has $\mu_1=0.600$\,MPa,
+$\alpha_1=2$, $\nu=0.45$ and $\rho=1100$\,kg/m$^3$.
+The rigid hub contributes $0.2$\,kg in addition to the mass of
+the attached inner nodes. The downward preload reaches $30$\,N
+at $30$\,ms. Vertical mass-proportional damping at the hub
+($600\,\mathrm{s}^{-1}$) ends at $50$\,ms. We ramp the horizontal
+and angular speeds from zero at $55$\,ms to $1.865$\,m/s and
+$-37.3$\,rad/s at $65$\,ms.
+
+\paragraph{Comparisons at a development speed}
+The two coarse meshes have one radial layer and either 64 or 256
+circumferential elements. The reference (F2) has $256\times16$
+elements. The coarse and F2 steps are $0.5$ and $0.25\,\mu\mathrm{s}$.
+We use F2 solutions at $1.850$ and $1.875$\,m/s for training.
+The intermediate speed $1.865$\,m/s has been used in development.
+We repeat inversion and fitting for each coarse mesh. Within a
+mesh, we hold the nominal force fixed when switching feedback.
+
+We restrict to common nodes and interpolate recorded positions to
+the $0.25\,\mu\mathrm{s}$ grid for inversion. We bin correction
+impulses over $2\,\mu\mathrm{s}$, fit held mean forces and
+displacements on a $1\,\mu\mathrm{s}$ grid aligned by travel,
+and approximate the nominal force by $2\,\mu\mathrm{s}$ bin means
+(see \ref{app:force-consistency}). A velocity update spanning
+two bins uses their overlap fractions. The nominal force acts on
+both rim coordinates and the vertical hub coordinate. Feedback
+acts on the rim with $k_p=8.2\times10^9\,\mathrm{s}^{-2}$ and
+$k_d=1.28\times10^5\,\mathrm{s}^{-1}$. We update it every
+$1\,\mu\mathrm{s}$ and hold it for two steps. For reporting,
+we group complete updates by force time $t_n\in B$ and use
+the corresponding staggered velocities as momentum endpoints.
+
+\begin{table}[p]
+\centering
+\caption{W01 free runs covering $[76,88)$\,ms. Native contact
+columns give the vertical peak at solver resolution, vertical
+impulse, planar force RMS error in impulse-preserving
+$1\,\mu\mathrm{s}$ bins and norm of the planar impulse error.
+The last two columns give peak vertical bin means after adding
+the applied correction (Eq.~\eqref{eq:support-estimate}). For
+F2 and uncorrected runs these are binned contact peaks.}
+\label{tab:wheel-load}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rlrrrrrr}
+\hline
+& & \multicolumn{4}{c}{Native contact}
+& \multicolumn{2}{c}{Support peak (N)}\\
+\cline{3-6}\cline{7-8}
+Mesh & Correction & Peak (N) & $J_y$ (N\,s) & RMS (N) & $\|\Delta J\|$ (N\,s)
+& $1\,\mu\mathrm{s}$ & $100\,\mu\mathrm{s}$\\
+\hline
+$256\times16$ & F2 reference & 61.99 & 0.552952 & 0 & 0 & 61.95 & 60.81\\
+$64\times1$ & None & 227.83 & 0.566025 & 43.918 & 0.016822 & 227.64 & 71.84\\
+ & GP force + PD & $81\,892$ & 492.113 & $51\,866$ & 507.510 & 171.83 & 62.79\\
+$256\times1$ & None & 78.71 & 0.567954 & 5.036 & 0.017129 & 78.71 & 63.71\\
+ & GP force & 90.31 & 0.552855 & 5.303 & 0.000113 & 118.85 & 62.37\\
+ & GP force + PD & 61.17 & 0.551969 & 1.091 & 0.001058 & 114.37 & 62.15\\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Motion and native contact}
+With 64 edges and PD, the RMS displacement error at the shared
+rim nodes is only $1.126\,\mu$m, yet the native contact peak
+reaches $81.89$\,kN against $61.99$\,N for F2
+(Table~\ref{tab:wheel-load}). The nominal force alone fails to
+reach $88$\,ms. With 256 edges both corrected runs finish.
+The nominal force alone improves the impulse but raises the peak
+above that of the uncorrected wheel. Adding PD brings the peak to
+$61.17$\,N and reduces the planar force RMS error from $5.303$ to
+$1.091$\,N. The planar impulse error increases almost tenfold.
+Integrating the norm of the binned force error gives $0.0349$\,N\,s
+without feedback and $0.0061$\,N\,s with PD. Errors of opposite
+sign cancel more strongly in the nominal run.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{wheel_load.pdf}
+\caption{W01 at $1.865$\,m/s. (a) Native contact and signed
+correction on the 64-edge wheel. (b) Penetration along one chord
+joining exact F2 positions and on the F2 rim at the same material
+coordinates. Dots mark the eight coarse Gauss sites. (c) Peak
+vertical force on prescribed shapes. The legend gives the number
+of reference edges and Gauss points per edge. (d) Native vertical
+force minus F2 for two 256-edge runs with the same nominal force.
+Panels (a) and (d) use $20\,\mu\mathrm{s}$ averages for display.
+(e,f) Sensitivity to bin width with GP force + PD. Lines start
+the first bin at $76$\,ms. Shading spans all origins on the
+$1\,\mu\mathrm{s}$ grid. Bias compares the estimated vertical
+peak with the F2 peak at the same width and origin.}
+\label{fig:wheel-load}
+\end{figure}
+
+\paragraph{Effects of rim geometry and quadrature}
+We prescribe the F2 motion and evaluate contact at instantaneous
+$1\,\mu\mathrm{s}$ samples. We vary the current rim shape
+independently of the integration rule, which specifies Gauss
+sites and reference lengths. With 64 straight chords joining
+every fourth F2 node, increasing the rule from $64\times8$ to
+$256\times8$ sites changes the peak from $81.87$ to $81.58$\,kN.
+Restoring the full F2 rim gives $69.27$ and $61.99$\,N with the
+same two rules (Fig.~\ref{fig:wheel-load}c). The current shape
+accounts for most of the discrepancy.
+
+Each Gauss site projects onto the fixed road spline. For penetration
+$d$ and $r=d/(20\,\mu\mathrm{m})$, normal pressure is $100r^3$\,MPa
+up to $r=1$ and $100(3r-2)$\,MPa thereafter. At the sampled peak
+of the 64-chord calculation ($86.780$\,ms), one site penetrates
+$122.75\,\mu$m on the chord and $3.91\,\mu$m on F2
+(Fig.~\ref{fig:wheel-load}b). This moves the site across the
+pressure transition and increases pressure by a factor of 2191.
+The offset from the chord to the fine point projects to
+$118.83\,\mu$m along the road normal at the coarse site's
+projection. Rigidly rotating the initial offset contributes
+$-54.69\,\mu$m. Local deformation contributes $+173.53\,\mu$m.
+
+The three terms of Eq.~\eqref{eq:contact-path} for the 64-edge
+PD run have planar RMS magnitudes of $51\,862$, $156$ and
+$39$\,N on this sampling grid. The last term measures departure
+from the predicted motion. The largest error is present even
+at exact common positions. Both training speeds reveal the same
+resolution problem. Using each shape's own rule, the peaks span
+$79.60$--$83.46$\,kN for 64 edges, $11.60$--$11.63$\,kN for
+128 and $61.62$--$61.84$\,N for 256. This prescribed-motion
+check can guide rim resolution before the mesh-specific inversion.
+
+\paragraph{Cancellation between contact and correction impulses}
+For the 64-edge PD run, contact supplies $+492.112802$\,N\,s
+vertically while the nominal force supplies $-491.563862$\,N\,s
+and feedback $+0.003931$\,N\,s (Fig.~\ref{fig:wheel-load}a).
+The resulting estimate of support impulse is $0.552872$\,N\,s
+against $0.552952$\,N\,s for F2. The road receives the full
+native contact impulse with opposite sign.%
+\footnote{We sum actual signed rim and hub corrections at every
+step. The constant preload contributes a separate $-0.36$\,N\,s,
+giving a vertical momentum change of $+0.192872$\,N\,s. Counting
+each mass once, including attached nodes through the hub, closes
+the balance to within $10^{-12}$\,N\,s in each $1\,\mu\mathrm{s}$ bin.}
+
+At $1\,\mu\mathrm{s}$ resolution the estimated peak is $171.83$\,N
+at $78.895$\,ms, $3.076$\,ms before the F2 peak. In that bin F2
+gives $44.22$\,N. The preload is the same on both meshes, so
+Eq.~\eqref{eq:support-estimate} attributes the $127.61$\,N difference
+to a change of only $1.2761\times10^{-4}$\,N\,s in the vertical
+momentum error. Of the 12000 estimates, 305 are negative, with a
+minimum of $-65.21$\,N.
+
+We regrouped these histories into bins of each integer width
+$m=1,\ldots,100$ in $\mu\mathrm{s}$. For each width we shifted
+the first bin by $0,\ldots,m-1$ microseconds from $76$\,ms, using
+only complete bins on the same grid for each comparison.
+The 64-edge peak bias ranged from $+29.95\%$ to $+72.50\%$
+at $10\,\mu\mathrm{s}$ and from $+1.95\%$ to $+4.12\%$ at
+$100\,\mu\mathrm{s}$ (Fig.~\ref{fig:wheel-load}e).
+
+With 256 edges and PD, the vertical impulse error drops
+from $0.000983$ to $0.000006$\,N\,s when we include the
+correction. The planar impulse error rises to $0.008003$\,N\,s. The
+vertical RMS error rises from $1.014$ to $8.365$\,N at
+$1\,\mu\mathrm{s}$ and from $0.261$ to $1.349$\,N at
+$100\,\mu\mathrm{s}$. Native contact gives the smaller vertical
+RMS error for all 5050 choices of width and origin on this
+trajectory (Fig.~\ref{fig:wheel-load}f).
+
+\paragraph{Recomputing contact on a reconstructed rim}
+To isolate the effect of the unresolved rim deformation, we
+recompute contact on the same trajectory after reconstructing
+the surface between the 64 nodes. Let $S$ retain every fourth F2 rim
+node and $C$ interpolate the chords to 256 stations. At matched
+travel we interpolate $\boldsymbol x-CS\boldsymbol x$ from the
+two training speeds with weights $0.4$ and $0.6$. This offset
+includes the initial geometry and vanishes at the common nodes.
+We add it to $C\boldsymbol x_H$ and apply the F2 contact rule at
+the same instantaneous $1\,\mu\mathrm{s}$ samples.
+
+On the PD trajectory the sampled peak is $61.49$\,N and the planar
+force RMS error is $1.845$\,N. The same offset on the uncorrected
+trajectory gives $429.20$\,N RMS. Substituting exact F2 positions
+only at the common nodes gives $4.070$\,N RMS. Substituting only
+the exact offset gives $5.496$\,N RMS. The two errors partially
+cancel under the nonlinear contact law. This output calculation
+leaves the original impulse in the 64-edge solver.
+
+\paragraph{Effect of removing each feedback term}
+On the 64-edge mesh we keep the initial state, nominal force and
+predicted reference fixed and set one or both gains to zero.
+Of the four runs with the same nominal force, only the full PD
+pair completes $90$\,ms (Fig.~\ref{fig:wheel-ablation}).
+With P alone, penetration
+reaches $178.17\,\mu$m during preload. With D alone it reaches
+$162.81\,\mu$m during approach. Both exceed the solver limit of
+$160\,\mu$m. With both gains zero, rim errors grow before the
+solver fails its clock check on the step following the last
+recorded force at $83.2135$\,ms.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{applications.pdf}
+\caption{W01 feedback tests at $1.865$\,m/s. (a) The 64-edge mesh,
+loading and travel. (b) Circles denote completion and crosses
+early termination. (c,d) RMS displacement errors over 64 shared rim
+nodes and successive $50\,\mu\mathrm{s}$ intervals, using the line
+styles in (b). The last interval of an interrupted run is shortened.
+The P-only run ends during preload.}
+\label{fig:wheel-ablation}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\caption{Rim motion on the 64-edge mesh. RMS vector errors relative
+to F2 over shared nodes and time, in $\mu$m for displacement $d$
+and mm/s for velocity $v$. Intervals in ms exclude their right
+endpoint. Dashes denote incomplete coverage.}
+\label{tab:wheel-rim}
+\small
+\begin{tabular}{lrrrrrr}
+\hline
+& \multicolumn{2}{c}{$0$--$22.367$}
+& \multicolumn{2}{c}{$76$--$80.692$}
+& \multicolumn{2}{c}{$76$--$88$}\\
+Correction & $d$ & $v$ & $d$ & $v$ & $d$ & $v$\\
+\hline
+None & 40.194 & 8.73 & 140.568 & 151.67 & 247.729 & 161.56\\
+GP force & 0.174 & 1.23 & 1371.724 & 3938.79 & --- & ---\\
+GP force + P & 32.202 & 3015.22 & --- & --- & --- & ---\\
+GP force + D & 0.083 & 0.11 & 138.258 & 2584.65 & --- & ---\\
+GP force + PD & 0.001 & 0.10 & 0.694 & 33.71 & 1.126 & 23.03\\
+\hline
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:wheel-rim} compares complete microseconds up to
+the P-only stop, the interval from $76$\,ms to the D-only
+stop and the full scoring window.\footnote{We sample inertial-frame
+positions and incoming half-step velocities every $1\,\mu\mathrm{s}$.
+To match coarse velocity times, we interpolate the F2 observations
+$0.125\,\mu\mathrm{s}$ earlier, retaining the prescribed initial velocity.}
+From $76$ to $80.692$\,ms, adding PD reduces the
+displacement error from $1371.724$ to $0.694\,\mu$m. The native
+peak drops from $62.85$ to $49.40$\,kN, still far above the
+$58.16$\,N F2 peak over that interval.
+
+The completion result applies to this force table and gain pair.
+The uncorrected model also completes the run, as does the same
+64-edge model at zero gains with a nominal force fitted from
+$64\times4$ training meshes. Separate tuning of P or D could change these comparisons.

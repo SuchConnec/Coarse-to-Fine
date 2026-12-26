@@ -4,6 +4,12 @@
 
 > 本仓库为**研究存档**，不是开箱即用的产品。算例复算需要自行构建求解器；历史轨迹、GP 模型缓存和大规模求解输出不入库，详见 `docs/DATA_INVENTORY.md`。
 
+## 两阶段接触预测论文修订稿（2026-12-25）
+
+[英文稿 PDF](paper/journal_20261225/preview.pdf) · [LaTeX 主文件](paper/journal_20261225/main.tex) · [改动说明与编译方法](paper/journal_20261225/README.md) · [全部 11 张图](paper/journal_20261225/figures.pdf)
+
+本版重写了引言，展开式 (13) 的几何错位项，在附录 C 补充 Q4 几何插值的二阶估计，并统一了黑白图件。四个 TeX 文件与八张矢量算例图均可在修订稿目录中直接查看。
+
 ## 两阶段接触预测论文工作稿（2026-12-24）
 
 [英文稿 PDF](paper/arxiv_closeout_20261224/preview.pdf) · [LaTeX 源码包](paper/arxiv_closeout_20261224/preview_source.zip) · [八张结果图](paper/arxiv_closeout_20261224/figures.pdf)
@@ -23,7 +29,8 @@
 ├── .gitignore
 ├── paper/
 │   ├── main.tex                   2026-12-20 英文稿（自包含，源自 paper/main7.4.tex）
-│   └── arxiv_closeout_20261224/   2026-12-24 英文稿、源码包、结果图和作者备答
+│   ├── arxiv_closeout_20261224/   2026-12-24 英文稿、源码包、结果图和作者备答
+│   └── journal_20261225/          2026-12-25 英文修订稿、可编译源码、黑白图件和改动说明
 ├── OPENRADIOSS_SOURCE.json        上游版本与本次修改/新增文件清单
 ├── provenance/
 │   ├── OPENRADIOSS_PATCH.diff     5 个修改文件的完整 diff
